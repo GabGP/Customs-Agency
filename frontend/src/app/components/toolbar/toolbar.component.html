@@ -1,0 +1,20 @@
+<div id="toolbar">
+
+    <div class="title" (click)="goTo('tasks-view')">
+        Customs Agency | Import - Export (EU)
+    </div>
+
+    <div class="middle" (click)="goTo('account')">
+        <mat-icon>account_circle</mat-icon>
+        <div>
+            Signed in as (<span class="email">{{getEmail()}}</span>)
+        </div>
+    </div>
+
+    <div class="logout" (click)="logout()">
+
+        <mat-icon>logout</mat-icon>
+        <div>Log Out</div>
+    </div>
+
+</div>
