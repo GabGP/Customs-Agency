@@ -1,5 +1,5 @@
 #signup-screen {
-    height: 65vh;
+    height: 80vh;
 
     display: flex;
     flex-direction: column;
@@ -9,7 +9,7 @@
     .title {
         font-weight: bold;
         font-size: xx-large;
-        color: #00dddd;
+        color: deepskyblue;
 
         display: flex;
         align-items: center;
@@ -23,7 +23,7 @@
 
     #signup-box {
         width: 500px;
-        height: 600px;
+        height: 750px;
 
         padding-top: 20px;
         padding-bottom: 20px;
@@ -64,7 +64,7 @@
         }
     
         .goback {
-            color: #00dddd;
+            //color: #00dddd;
             text-decoration: underline;
             cursor: pointer;
         }

@@ -33,11 +33,14 @@ export class Signup {
 
   readonly passwordFieldStatus = signal(false); // Default: Not visible
 
+  name_: string = '';
+  last_name: string = '';
+  country: string = '';
+  personal_id: number = 0;
+
+  phone: number = 0;
   email: string = '';
   password_: string = '';
-  name_: string = '';
-  date_of_birth: string = '';
-  sex: string = '';
 
   goTo(route: string) {
     this.router.navigateByUrl(route);
@@ -61,11 +64,14 @@ export class Signup {
   }
 
   clearData() {
+    this.name_ = '';
+    this.last_name = '';
+    this.country = '';
+    this.personal_id = 0;
+
+    this.phone = 0;
     this.email = '';
     this.password_ = '';
-    this.name_ = '';
-    this.date_of_birth = '';
-    this.sex = '';
     //console.log("login credentials have been cleared");
   }
 
