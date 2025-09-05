@@ -6,7 +6,7 @@ import { Signup } from './components/user/signup/signup';
 import { Account } from './components/user/account/account';
 
 export const routes: Routes = [
-    { path: '', pathMatch: 'full', redirectTo: 'overview' },
+    { path: '', pathMatch: 'full', redirectTo: 'usr/login' }, // Add the landing page later
     { path: 'usr/login', component: Login },
     { path: 'usr/signup', component: Signup },
     { path: 'usr/account', component: Account },
