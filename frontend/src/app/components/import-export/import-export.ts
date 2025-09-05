@@ -1,9 +1,9 @@
 import { Component } from '@angular/core';
-import { ToolbarComponent } from "../toolbar/toolbar.component";
+import { Toolbar } from "../toolbar/toolbar";
 
 @Component({
   selector: 'app-import-export',
-  imports: [ToolbarComponent],
+  imports: [Toolbar],
   templateUrl: './import-export.html',
   styleUrl: './import-export.scss'
 })

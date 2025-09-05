@@ -1,10 +1,10 @@
 import { Component } from '@angular/core';
-import { ToolbarComponent } from "../toolbar/toolbar.component";
+import { Toolbar } from "../toolbar/toolbar";
 import { MatButtonModule } from '@angular/material/button';
 
 @Component({
   selector: 'app-overview',
-  imports: [ToolbarComponent, MatButtonModule],
+  imports: [Toolbar, MatButtonModule],
   templateUrl: './overview.html',
   styleUrl: './overview.scss'
 })

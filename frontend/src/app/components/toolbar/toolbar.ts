@@ -1,4 +1,5 @@
 import { Component, computed, inject } from '@angular/core';
+import { MatButtonModule } from '@angular/material/button';
 //import { StateService } from '../../services/state.service';
 import { MatIconModule } from '@angular/material/icon';
 import { Router } from '@angular/router';
@@ -6,11 +7,11 @@ import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-toolbar',
-  imports: [MatIconModule],
-  templateUrl: './toolbar.component.html',
-  styleUrl: './toolbar.component.scss'
+  imports: [MatIconModule, MatButtonModule],
+  templateUrl: './toolbar.html',
+  styleUrl: './toolbar.scss'
 })
-export class ToolbarComponent {
+export class Toolbar {
   //private status = inject(StateService);
   private router = inject(Router);
   //private session = inject(SessionService);
