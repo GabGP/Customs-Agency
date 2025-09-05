@@ -1,0 +1,105 @@
+@if (!isAuthenticated()) {
+{{this.goTo('login')}}
+}
+
+<div id="account-management">
+
+    <div class="title">
+        Account Management
+    </div>
+
+    <div id="account-box">
+
+        <span class="sub-title">User Information</span>
+
+        <form class="account-form">
+
+            <mat-form-field class="input">
+                <mat-label>Name (Optional)</mat-label>
+                <input type="text" matInput [(ngModel)]="name_" maxlength="32" name="name_">
+            </mat-form-field>
+
+            <mat-form-field class="input">
+                <mat-label>Date of Birth (Optional)</mat-label>
+                <input type="date" matInput [(ngModel)]="date_of_birth" name="date_of_birth">
+            </mat-form-field>
+
+        </form>
+
+        <mat-label class="radio-group">Select your sex (optional)</mat-label>
+        <mat-radio-group [(ngModel)]="sex" name="sex">
+            <mat-radio-button value="1">Male</mat-radio-button>
+            <mat-radio-button value="2">Female</mat-radio-button>
+            <mat-radio-button value="3">Other</mat-radio-button>
+        </mat-radio-group>
+
+        <button mat-flat-button class="button" (click)="openDialog(0, templateDialog)">Update Information</button>
+
+    </div>
+
+    <div id="account-box">
+
+        <span class="sub-title">Login Information</span>
+
+        <form class="account-form">
+            <mat-form-field class="input">
+                <mat-label>Email</mat-label>
+                <input type="email" matInput [(ngModel)]="email" maxlength="32" name="email">
+            </mat-form-field>
+
+            <mat-form-field class="input">
+                <mat-label>Password</mat-label>
+                <input type="{{passwordFieldStatus()? 'text' : 'password'}}" matInput [(ngModel)]="password_"
+                    maxlength="32" name="password_">
+                <button mat-icon-button matSuffix (click)="changePasswordFieldStatus()">
+                    <mat-icon>{{passwordFieldStatus()? "visibility" : "visibility_off"}}</mat-icon>
+                </button>
+            </mat-form-field>
+
+        </form>
+
+        <p class="note"><b>Note:</b> Leaving the password field empty will not change the password.</p>
+
+        <button mat-flat-button class="button" (click)="openDialog(1, templateDialog)">Update Login Information</button>
+
+    </div>
+
+    <div id="deletion-box">
+
+        <span class="sub-title">Account Deletion</span>
+
+
+        <div class="information">
+            Deleting your account will also permanently delete all your data.
+        </div>
+
+        <div class="buttons">
+            <button mat-flat-button class="delete-button" (click)="openDialog(2, templateDialog)">Delete My Account</button>
+        </div>
+
+    </div>
+
+</div>
+
+<ng-template #templateDialog>
+    <h2 mat-dialog-title>{{dialogData.title}}</h2>
+    <mat-dialog-content>{{dialogData.message}}</mat-dialog-content>
+    <mat-dialog-actions>
+        <button mat-button mat-dialog-close>No</button>
+        @switch (dialogData.function) {
+            @case (0) {
+                <button mat-button mat-dialog-close cdkFocusInitial (click)="updateInformation()">Yes</button>
+                
+            }
+            @case (1) {
+                <button mat-button mat-dialog-close cdkFocusInitial (click)="updateLoginInformation()">Yes</button>
+
+            }
+            @case (2) {
+                <button mat-button mat-dialog-close cdkFocusInitial (click)="deleteAccount()">Yes</button>
+
+            }
+        }
+    </mat-dialog-actions>
+
+</ng-template>

@@ -1,0 +1,52 @@
+@if (isAuthenticated()) {
+    {{this.goTo('overview')}}
+}
+
+<div id="signup-screen">
+
+    <div class="title">
+        ToDoList | &nbsp; <span class="signup-title">Sign Up</span>
+    </div>
+
+    <div id="signup-box">
+
+        <form class="signup-form">
+            <mat-form-field class="input">
+                <mat-label>Email</mat-label>
+                <input type="email" matInput [(ngModel)]="email" maxlength="32" name="email">
+            </mat-form-field>
+
+            <mat-form-field class="input">
+                <mat-label>Name (Optional)</mat-label>
+                <input type="text" matInput [(ngModel)]="name_" maxlength="32" name="name_">
+            </mat-form-field>
+
+            <mat-form-field class="input">
+                <mat-label>Date of Birth (Optional)</mat-label>
+                <input type="date" matInput [(ngModel)]="date_of_birth" name="date_of_birth">
+            </mat-form-field>
+
+            <mat-form-field class="input">
+                <mat-label>Password</mat-label>
+                <input type="{{passwordFieldStatus()? 'text' : 'password'}}" matInput [(ngModel)]="password_" maxlength="32" name="password_">
+                <button mat-icon-button matSuffix (click)="changePasswordFieldStatus()">
+                    <mat-icon>{{passwordFieldStatus()? "visibility" : "visibility_off"}}</mat-icon>
+                </button>
+            </mat-form-field>
+
+        </form>
+
+        <mat-label class="radio-group">Select your sex (optional)</mat-label>
+        <mat-radio-group [(ngModel)]="sex" name="sex">
+            <mat-radio-button value="1">Male</mat-radio-button>
+            <mat-radio-button value="2">Female</mat-radio-button>
+            <mat-radio-button value="3">Other</mat-radio-button>
+        </mat-radio-group>
+
+        <button mat-flat-button class="button" (click)="createUser()">Sign Up</button>
+
+        <p class="goback" (click)="goTo('login')">Return</p>
+
+    </div>
+
+</div>
