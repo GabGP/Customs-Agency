@@ -1,9 +1,15 @@
 import { Routes } from '@angular/router';
 import { ImportExport } from './components/import-export/import-export';
 import { Overview } from './components/overview/overview';
+import { Login } from './components/user/login/login';
+import { Signup } from './components/user/signup/signup';
+import { Account } from './components/user/account/account';
 
 export const routes: Routes = [
     { path: '', pathMatch: 'full', redirectTo: 'overview' },
+    { path: 'usr/login', component: Login },
+    { path: 'usr/signup', component: Signup },
+    { path: 'usr/account', component: Account },
     { path: 'overview', component: Overview },
     { path: 'import_export', component: ImportExport }
 ];
