@@ -50,7 +50,7 @@ CREATE TABLE paquetes
 CREATE TABLE status_imp_exp
 (
 	id INT NOT NULL,
-    descripcion VARCHAR(16),
+    descripcion VARCHAR(16) NOT NULL,
     PRIMARY KEY (id)
 );
 

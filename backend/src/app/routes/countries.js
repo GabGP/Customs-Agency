@@ -9,8 +9,8 @@ module.exports = (app) => {
         try {
             connection = await pool.getConnection();
             await connection.query(
-                "INSERT INTO codigo_pais (nombre_pais) VALUES (?)",
-                [req.body.nombre_pais]);
+                "INSERT INTO codigo_pais (nombre_pais, codigo_iso) VALUES (?, ?)",
+                [req.body.nombre_pais, req.body.codigo_iso]);
 
             res.json({
                 status: 0,
@@ -37,7 +37,7 @@ module.exports = (app) => {
 
         try {
             connection = await pool.getConnection();
-            const data = await connection.query(`SELECT id, nombre_pais FROM codigo_pais`);
+            const data = await connection.query(`SELECT id, nombre_pais, codigo_iso FROM codigo_pais`);
 
             if (data != "") {
                 res.json({
@@ -73,8 +73,8 @@ module.exports = (app) => {
 
         try {
             connection = await pool.getConnection();
-            await connection.query("UPDATE codigo_pais SET nombre_pais = ? WHERE id = ?",
-                [req.body.nombre_pais, req.body.id]);
+            await connection.query("UPDATE codigo_pais SET nombre_pais = ?, codigo_iso = ? WHERE id = ?",
+                [req.body.nombre_pais, req.body.codigo_iso, req.body.id]);
 
             res.json({
                 status: 0,

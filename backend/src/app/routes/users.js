@@ -9,7 +9,7 @@ module.exports = (app) => {
         try {
             connection = await pool.getConnection();
             await connection.query(
-                "INSERT INTO usuarios (nombre, apellido, pais, documento_id, telefono, correo, codigo) VALUES (?, ?, ?, ?, ?, ?, SHA2(?, 256))",
+                "INSERT INTO usuarios (nombre, apellido, pais, documento_id, telefono, correo, codigo, rol) VALUES (?, ?, ?, ?, ?, ?, SHA2(?, 256), ?)",
                 [
                     req.body.nombre, 
                     req.body.apellido, 
@@ -18,7 +18,8 @@ module.exports = (app) => {
                     req.body.documento_id,
                     req.body.telefono,
                     req.body.correo,
-                    req.body.codigo
+                    req.body.codigo,
+                    req.body.rol
                 ]);
 
             res.json({
@@ -46,7 +47,7 @@ module.exports = (app) => {
 
         try {
             connection = await pool.getConnection();
-            const user = await connection.query(`SELECT id, nombre, apellido, pais, documento_id, telefono, correo, codigo
+            const user = await connection.query(`SELECT id, nombre, apellido, pais, documento_id, telefono, correo, codigo, rol
                                                 FROM usuarios
                                                 WHERE correo = ? 
                                                 AND codigo = SHA2(?, 256)`,
@@ -87,7 +88,7 @@ module.exports = (app) => {
 
         try {
             connection = await pool.getConnection();
-            const data = await connection.query(`SELECT id, nombre, apellido, pais, documento_id, telefono, correo, codigo
+            const data = await connection.query(`SELECT id, nombre, apellido, pais, documento_id, telefono, correo, codigo, rol
                                                 FROM usuarios
                                                 WHERE correo = ?`,
                                                 [req.body.correo]
@@ -129,6 +130,34 @@ module.exports = (app) => {
             connection = await pool.getConnection();
             await connection.query("UPDATE usuarios SET nombre = ?, apellido = ?, pais = ?, documento_id = ?, telefono = ? WHERE id = ?",
                 [req.body.nombre, req.body.apellido, req.body.pais, req.body.documento_id, req.body.telefono, req.body.id]);
+
+            res.json({
+                status: 0,
+                message: "Information succesfully updated!"
+            });
+
+        } catch (error) {
+            res.json({
+                status: 1,
+                message: `${error}`
+            });
+
+        } finally {
+            if (connection) {
+                connection.release();
+            }
+        }
+
+    });
+
+    // UPDATE ACCOUNT ROLE
+    app.post("/account-role", async (req, res) => {
+        let connection = null;
+
+        try {
+            connection = await pool.getConnection();
+            await connection.query("UPDATE usuarios SET rol = ? WHERE id = ?",
+                [req.body.rol, req.body.id]);
 
             res.json({
                 status: 0,

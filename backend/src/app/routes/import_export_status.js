@@ -31,7 +31,7 @@ module.exports = (app) => {
 
     });
 
-    // GET COUNTRIES
+    // GET STATUS
     app.post("/status", async (res) => {
         let connection = null;
 
