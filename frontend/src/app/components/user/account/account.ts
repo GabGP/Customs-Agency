@@ -12,6 +12,7 @@ import { MatSnackBar } from '@angular/material/snack-bar';
 //import { Users } from '../../models/users.model';
 import { DatePipe } from '@angular/common';
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
+import { Toolbar } from '../../toolbar/toolbar';
 
 @Component({
   selector: 'app-account',
@@ -23,6 +24,7 @@ import { MatDialog, MatDialogModule } from '@angular/material/dialog';
     MatRadioModule,
     MatIconModule,
     MatDialogModule,
+    Toolbar
   ],
   templateUrl: './account.html',
   styleUrl: './account.scss',
