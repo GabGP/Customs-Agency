@@ -3,7 +3,17 @@ USE eu_customs_agency;
 CREATE TABLE codigo_pais
 (
 	id INT NOT NULL,
-    nombre_pais VARCHAR(16),
+    nombre_pais VARCHAR(50) NOT NULL,
+    codigo_iso VARCHAR(10) NOT NULL,
+    UNIQUE(nombre_pais, codigo_iso),
+    PRIMARY KEY(id)
+);
+
+CREATE TABLE rol
+(
+	id INT NOT NULL,
+    nombre_rol VARCHAR(50) NOT NULL,
+    UNIQUE(nombre_rol),
     PRIMARY KEY(id)
 );
 
@@ -13,24 +23,26 @@ CREATE TABLE usuarios
     nombre VARCHAR(16) NOT NULL,
     apellido VARCHAR(16) NOT NULL,
     pais INT NOT NULL,
-    documento_id INT NOT NULL,
+    documento_id INT NOT NULL, -- DUI
     telefono INT NOT NULL,
     correo VARCHAR(16) NOT NULL,
-    codigo VARCHAR(16) NOT NULL, -- MD5
+    codigo VARCHAR(16) NOT NULL,
+    rol INT NOT NULL,
     UNIQUE(documento_id, correo),
     PRIMARY KEY(id),
-	FOREIGN KEY(pais) REFERENCES codigo_pais (id)    
+	FOREIGN KEY(pais) REFERENCES codigo_pais (id),
+    FOREIGN KEY(rol) REFERENCES rol (id)
 );
 
 CREATE TABLE paquetes
 (
 	id INT NOT NULL, 
-    usuario_id INT NOT NULL, -- UPDATE
+    usuario_id INT NOT NULL,
     fecha_carga_sistema DATE,
     peso_kg INT NOT NULL,
-    volumen_m3 INT NOT NULL, -- UPDATE
+    volumen_m3 INT NOT NULL,
     precio_cont_$ INT NOT NULL,
-    categoria INT NOT NULL, -- UPDATE
+    categoria INT NOT NULL,
     PRIMARY KEY(id),
     FOREIGN KEY(usuario_id) REFERENCES usuarios (id)
 );
@@ -44,12 +56,12 @@ CREATE TABLE status_imp_exp
 
 CREATE TABLE exportaciones_importaciones
 (
-	id INT,
+	id INT NOT NULL,
     codigo_paquete INT NOT NULL,
     pais_origen INT NOT NULL,
     pais_destino INT NOT NULL,
     tracking_number VARCHAR(16) NOT NULL,
-    status_id INT NOT NULL, -- UPDATE
+    status_id INT NOT NULL,
     UNIQUE(tracking_number),
     PRIMARY KEY(id),
     FOREIGN KEY(codigo_paquete) REFERENCES paquetes (id),
@@ -57,6 +69,3 @@ CREATE TABLE exportaciones_importaciones
     FOREIGN KEY(pais_destino) REFERENCES codigo_pais (id),
     FOREIGN KEY(status_id) REFERENCES status_imp_exp (id)
 );
-
--- discutir de la tabla precios
-
