@@ -7,7 +7,7 @@ const DOMAIN = "http://localhost:3333"
 @Injectable({
   providedIn: 'root'
 })
-export class Backend {
+export class BackendService {
   private http = inject(HttpClient);
 
   private getHeaders(): HttpHeaders {
