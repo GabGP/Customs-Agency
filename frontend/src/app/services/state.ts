@@ -13,12 +13,12 @@ export class StateService {
   private _status = signal<State>({ countries: [] }); // Default values
   status = computed(() => this._status());
 
-  clearTasks() {
-    this._status.set({...this.status(), countries: []}); // clears the tasks
+  clearCountriesTable() {
+    this._status.set({...this.status(), countries: []}); // clears the countries
   }
 
   updateCountriesTable(updatedCountries: Countries[]) {
-    this.clearTasks();
+    this.clearCountriesTable();
     this._status.set({...this.status(), countries: updatedCountries });
   }
 
