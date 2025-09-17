@@ -32,7 +32,7 @@ module.exports = (app) => {
     });
 
     // GET COUNTRIES
-    app.post("/countries", async (res) => {
+    app.post("/countries", async (req, res) => {
         let connection = null;
 
         try {
