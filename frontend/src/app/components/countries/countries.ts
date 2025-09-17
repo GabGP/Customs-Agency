@@ -1,8 +1,10 @@
-import { Component } from '@angular/core';
+import { Component, computed, inject } from '@angular/core';
 import { ToolbarComponent } from '../toolbar/toolbar';
 import { MatTableModule } from '@angular/material/table';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
+import { BackendService } from '../../services/backend';
+import { StateService } from '../../services/state';
 
 @Component({
   selector: 'app-countries',
@@ -11,24 +13,41 @@ import { MatIconModule } from '@angular/material/icon';
   styleUrl: './countries.scss'
 })
 export class CountriesComponent {
+  private backend = inject(BackendService);
+  private status = inject(StateService);
+
+  // SIGNAl
+  countries = computed(() => this.status.status().countries);
+
   displayedColumns = ['code_iso', 'name', 'edit', 'delete'];
-  dataSource = ELEMENT_DATA;
-}
 
-export interface PeriodicElement {
-  name: string;
-  position: number;
-}
+  ngOnInit(): void {
 
-const ELEMENT_DATA: PeriodicElement[] = [
-  {position: 1, name: 'Hydrogen'},
-  {position: 2, name: 'Helium'},
-  {position: 3, name: 'Lithium'},
-  {position: 4, name: 'Beryllium'},
-  {position: 5, name: 'Boron'},
-  {position: 6, name: 'Carbon'},
-  {position: 7, name: 'Nitrogen'},
-  {position: 8, name: 'Oxygen'},
-  {position: 9, name: 'Fluorine'},
-  {position: 10, name: 'Neon'}
-];
+    this.backend.getCountries().subscribe(x => {
+      //console.log(`Countries: ${JSON.stringify(x)}`);
+
+      switch (x.status) {
+        case 1:
+          console.log("ERROR! Tasks couldn't be retrieved");
+          //console.log(x);
+          this.status.clearCountriesTable(); // Clear
+          break;
+
+        case 2:
+          //console.log(x); // No tasks
+          this.status.clearCountriesTable(); // Clear
+          break;
+
+        default:
+          //console.log(x); // Success
+
+          if (x.data != null) {
+            this.status.updateCountriesTable(x.data);
+          }
+          break;
+      }
+
+    });
+  }
+
+}
