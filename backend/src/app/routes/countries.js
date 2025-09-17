@@ -37,7 +37,7 @@ module.exports = (app) => {
 
         try {
             connection = await pool.getConnection();
-            const data = await connection.query(`SELECT id, nombre_pais, codigo_iso FROM codigo_pais`);
+            const data = await connection.query(`SELECT id, nombre_pais, codigo_iso FROM codigo_pais ORDER BY codigo_iso`);
 
             if (data != "") {
                 res.json({
