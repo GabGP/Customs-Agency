@@ -2,7 +2,7 @@ USE eu_customs_agency;
 
 CREATE TABLE codigo_pais
 (
-	id INT NOT NULL,
+	id INT NOT NULL AUTO_INCREMENT,
     nombre_pais VARCHAR(50) NOT NULL,
     codigo_iso VARCHAR(10) NOT NULL,
     UNIQUE(nombre_pais, codigo_iso),
@@ -11,7 +11,7 @@ CREATE TABLE codigo_pais
 
 CREATE TABLE rol
 (
-	id INT NOT NULL,
+	id INT NOT NULL AUTO_INCREMENT,
     nombre_rol VARCHAR(50) NOT NULL,
     UNIQUE(nombre_rol),
     PRIMARY KEY(id)
@@ -36,7 +36,7 @@ CREATE TABLE usuarios
 
 CREATE TABLE paquetes
 (
-	id INT NOT NULL, 
+	id INT NOT NULL AUTO_INCREMENT, 
     usuario_id INT NOT NULL,
     fecha_carga_sistema DATE,
     peso_kg INT NOT NULL,
@@ -49,14 +49,14 @@ CREATE TABLE paquetes
 
 CREATE TABLE status_imp_exp
 (
-	id INT NOT NULL,
+	id INT NOT NULL AUTO_INCREMENT,
     descripcion VARCHAR(16) NOT NULL,
     PRIMARY KEY (id)
 );
 
 CREATE TABLE exportaciones_importaciones
 (
-	id INT NOT NULL,
+	id INT NOT NULL AUTO_INCREMENT,
     codigo_paquete INT NOT NULL,
     pais_origen INT NOT NULL,
     pais_destino INT NOT NULL,
