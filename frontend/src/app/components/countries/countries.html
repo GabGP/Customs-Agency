@@ -70,7 +70,7 @@
                     }
 
                     @else {
-                    <button matIconButton aria-label="delete">
+                    <button matIconButton (click)="deleteCountry(element.id)" aria-label="delete">
                         <mat-icon>delete</mat-icon>
                     </button>
                     }
