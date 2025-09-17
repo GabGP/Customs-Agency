@@ -5,10 +5,13 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { BackendService } from '../../services/backend';
 import { StateService } from '../../services/state';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
+import { FormsModule } from "@angular/forms";
 
 @Component({
   selector: 'app-countries',
-  imports: [ToolbarComponent, MatTableModule, MatButtonModule, MatIconModule],
+  imports: [ToolbarComponent, MatTableModule, MatButtonModule, MatIconModule, MatFormFieldModule, MatInputModule, FormsModule],
   templateUrl: './countries.html',
   styleUrl: './countries.scss'
 })
@@ -19,6 +22,10 @@ export class CountriesComponent {
   // SIGNAl
   countries = computed(() => this.status.status().countries);
 
+  country_name: string = "";
+  iso_code: string = "";
+  onEditMode = false;
+  countryOnEdit: number | null = null;
   displayedColumns = ['code_iso', 'name', 'edit', 'delete'];
 
   ngOnInit(): void {
@@ -82,9 +89,11 @@ export class CountriesComponent {
   }
 
   updateCountry(country_id: number, country_name: string, iso_code: string) {
+    this.editModeOff();
 
     this.backend.updateCountry(country_id, country_name, iso_code).subscribe(x => {
       //console.log(`Tasks: ${JSON.stringify(x)}`);
+      this.clearAttributes();
 
       switch (x.status) {
         case 1:
@@ -119,6 +128,21 @@ export class CountriesComponent {
       }
 
     });
+  }
+
+  clearAttributes() {
+    this.country_name = "";
+    this.iso_code = "";
+  }
+
+  editModeOn(country_id: number) {
+    this.onEditMode = true;
+    this.countryOnEdit = country_id;
+  }
+
+  editModeOff() {
+    this.onEditMode = false;
+    this.countryOnEdit = null;
   }
 
 }
