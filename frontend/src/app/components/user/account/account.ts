@@ -6,13 +6,13 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
 import { MatRadioModule } from '@angular/material/radio';
 import { Router } from '@angular/router';
-//import { BackendService } from '../../services/backend.service';
 import { MatSnackBar } from '@angular/material/snack-bar';
-//import { SessionService } from '../../services/session.service';
 //import { Users } from '../../models/users.model';
 import { DatePipe } from '@angular/common';
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { ToolbarComponent } from '../../toolbar/toolbar';
+import { LocalService } from '../../../services/local';
+import { BackendService } from '../../../services/backend';
 
 @Component({
   selector: 'app-account',
@@ -31,10 +31,10 @@ import { ToolbarComponent } from '../../toolbar/toolbar';
 })
 export class AccountComponent {
   private router = inject(Router);
-  //private backend = inject(BackendService);
-  private snackbar = inject(MatSnackBar);
-  //private session = inject(SessionService);
+  private backend = inject(BackendService);
+  private local = inject(LocalService);
   private dialog = inject(MatDialog);
+  private snackbar = inject(MatSnackBar);
 
   readonly passwordFieldStatus = signal(false); // Default: Not visible
 
@@ -65,7 +65,7 @@ export class AccountComponent {
         this.sex = y.data[0].sex != null ? y.data[0].sex : '';
       }
     });
-    */
+    */    
   }
 
   goTo(route: string) {
@@ -81,8 +81,7 @@ export class AccountComponent {
   }
 
   isAuthenticated() {
-    //return this.session.isAuthenticated();
-    return true;
+    return this.local.isAuthenticated();
   }
 
   getUserID() {
