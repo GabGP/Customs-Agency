@@ -28,7 +28,7 @@ export class CountriesComponent {
 
       switch (x.status) {
         case 1:
-          console.log("ERROR! Tasks couldn't be retrieved");
+          console.log("ERROR! Countries couldn't be retrieved");
           //console.log(x);
           this.status.clearCountriesTable(); // Clear
           break;
@@ -44,6 +44,77 @@ export class CountriesComponent {
           if (x.data != null) {
             this.status.updateCountriesTable(x.data);
           }
+          break;
+      }
+
+    });
+
+  }
+
+  refreshTable() {
+
+    this.backend.getCountries().subscribe(x => {
+      //console.log(`Tasks: ${JSON.stringify(x)}`);
+
+      switch (x.status) {
+        case 1:
+          console.log("ERROR! Countries couldn't be retrieved");
+          //console.log(x);
+          this.status.clearCountriesTable(); // Clear
+          break;
+
+        case 2:
+          //console.log(x); // No tasks
+          this.status.clearCountriesTable(); // Clear
+          break;
+
+        default:
+          //console.log(x); // Success
+
+          if (x.data != null) {
+            this.status.updateCountriesTable(x.data);
+          }
+          break;
+      }
+
+    });
+
+  }
+
+  updateCountry(country_id: number, country_name: string, iso_code: string) {
+
+    this.backend.updateCountry(country_id, country_name, iso_code).subscribe(x => {
+      //console.log(`Tasks: ${JSON.stringify(x)}`);
+
+      switch (x.status) {
+        case 1:
+          console.log("ERROR! The country couldn't be updated.");
+          //console.log(x);
+          break;
+
+        default:
+          //console.log(x); // Success
+          this.refreshTable();
+          break;
+      }
+
+    });
+
+  }
+
+  deleteCountry(country_id: number) {
+    this.backend.deleteCountry(country_id).subscribe(x => {
+      //console.log(`Tasks: ${JSON.stringify(x)}`);
+
+      switch (x.status) {
+        case 1:
+          console.log("ERROR! The country couldn't be deleted.");
+          //console.log(x);
+          break;
+
+        default:
+          //console.log(x); // Success
+          this.refreshTable();
           break;
       }
 
