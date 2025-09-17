@@ -11,7 +11,7 @@ import { Router } from '@angular/router';
   templateUrl: './toolbar.html',
   styleUrl: './toolbar.scss'
 })
-export class Toolbar {
+export class ToolbarComponent {
   //private status = inject(StateService);
   private router = inject(Router);
   //private session = inject(SessionService);

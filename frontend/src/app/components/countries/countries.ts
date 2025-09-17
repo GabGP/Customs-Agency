@@ -1,16 +1,16 @@
 import { Component } from '@angular/core';
-import { Toolbar } from '../toolbar/toolbar';
+import { ToolbarComponent } from '../toolbar/toolbar';
 import { MatTableModule } from '@angular/material/table';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 
 @Component({
   selector: 'app-countries',
-  imports: [Toolbar, MatTableModule, MatButtonModule, MatIconModule],
+  imports: [ToolbarComponent, MatTableModule, MatButtonModule, MatIconModule],
   templateUrl: './countries.html',
   styleUrl: './countries.scss'
 })
-export class Countries {
+export class CountriesComponent {
   displayedColumns = ['code_iso', 'name', 'edit', 'delete'];
   dataSource = ELEMENT_DATA;
 }

@@ -25,7 +25,7 @@ import { MatIconModule } from '@angular/material/icon';
   templateUrl: './signup.html',
   styleUrl: './signup.scss',
 })
-export class Signup {
+export class SignupComponent {
   private router = inject(Router);
   //private backend = inject(BackendService);
   private snackbar = inject(MatSnackBar);

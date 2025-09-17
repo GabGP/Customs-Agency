@@ -12,7 +12,7 @@ import { MatSnackBar } from '@angular/material/snack-bar';
 //import { Users } from '../../models/users.model';
 import { DatePipe } from '@angular/common';
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
-import { Toolbar } from '../../toolbar/toolbar';
+import { ToolbarComponent } from '../../toolbar/toolbar';
 
 @Component({
   selector: 'app-account',
@@ -24,12 +24,12 @@ import { Toolbar } from '../../toolbar/toolbar';
     MatRadioModule,
     MatIconModule,
     MatDialogModule,
-    Toolbar
+    ToolbarComponent
   ],
   templateUrl: './account.html',
   styleUrl: './account.scss',
 })
-export class Account {
+export class AccountComponent {
   private router = inject(Router);
   //private backend = inject(BackendService);
   private snackbar = inject(MatSnackBar);
