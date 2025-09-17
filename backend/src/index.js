@@ -1,6 +1,10 @@
 const app = require("./config/server");
+require("./app/routes/countries")(app);
+require("./app/routes/import_export_status")(app);
+require("./app/routes/import_export")(app);
+require("./app/routes/packages")(app);
+require("./app/routes/roles")(app);
 require("./app/routes/users")(app);
-require("./app/routes/tasks")(app);
 
 const port = 3333;
 
