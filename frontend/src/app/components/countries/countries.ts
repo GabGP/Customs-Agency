@@ -22,12 +22,15 @@ export class CountriesComponent {
   // SIGNAl
   countries = computed(() => this.status.status().countries);
 
+  // Table Attributes
+  displayedColumns = ['code_iso', 'name', 'edit', 'delete'];
   country_name: string = "";
   iso_code: string = "";
+
+  // Edit States
   onEditMode = false;
   countryToEdit: number | null = null;
-  displayedColumns = ['code_iso', 'name', 'edit', 'delete'];
-
+  
   ngOnInit(): void {
 
     this.backend.getCountries().subscribe(x => {
@@ -88,26 +91,35 @@ export class CountriesComponent {
 
   }
 
-  updateCountry(country_id: number, country_name: string, iso_code: string) {
+  updateCountry(country_id: number, new_country_name: string, new_iso_code: string, old_country_name: string, old_iso_code: string) {
+    // If the new attribute is empty, then use the old string
+    let country_name = (new_country_name == '')? old_country_name : new_country_name;
+    let iso_code = (new_iso_code == '')? old_iso_code : new_iso_code;
+
     this.editModeOff();
 
-    this.backend.updateCountry(country_id, country_name, iso_code).subscribe(x => {
-      //console.log(`Tasks: ${JSON.stringify(x)}`);
-      this.clearAttributes();
+    // If any new attribute contains a non-empty string, then there has to be an update.
+    if (new_country_name != '' || new_iso_code != '') {
 
-      switch (x.status) {
-        case 1:
-          console.log("ERROR! The country couldn't be updated.");
-          //console.log(x);
-          break;
+      this.backend.updateCountry(country_id, country_name, iso_code).subscribe(x => {
+        //console.log(`Tasks: ${JSON.stringify(x)}`);
+        this.clearAttributes();
 
-        default:
-          //console.log(x); // Success
-          this.refreshTable();
-          break;
-      }
+        switch (x.status) {
+          case 1:
+            console.log("ERROR! The country couldn't be updated.");
+            //console.log(x);
+            break;
 
-    });
+          default:
+            //console.log(x); // Success
+            this.refreshTable();
+            break;
+        }
+
+      });
+
+    }
 
   }
 

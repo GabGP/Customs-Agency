@@ -44,7 +44,7 @@
                 <td mat-cell *matCellDef="let element">
 
                     @if (onEditMode && countryToEdit == element.id) {
-                    <button matIconButton (click)="updateCountry(element.id, (country_name == '')? element.nombre_pais : country_name, (iso_code == '')? element.codigo_iso : iso_code)" aria-label="confirm">
+                    <button matIconButton (click)="updateCountry(element.id, country_name, iso_code, element.nombre_pais, element.codigo_iso)" aria-label="confirm">
                         <mat-icon>check_circle</mat-icon>
                     </button>
                     }
