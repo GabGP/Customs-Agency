@@ -1,4 +1,4 @@
-import { Component, computed, inject } from '@angular/core';
+import { Component, computed, inject, TemplateRef } from '@angular/core';
 import { ToolbarComponent } from '../toolbar/toolbar';
 import { MatTableModule } from '@angular/material/table';
 import { MatButtonModule } from '@angular/material/button';
@@ -8,16 +8,28 @@ import { StateService } from '../../services/state';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { FormsModule } from "@angular/forms";
+import { MatDialog, MatDialogModule } from '@angular/material/dialog';
+import { ConfirmationDialog } from '../../dialogs/confirmation-dialog/confirmation-dialog';
 
 @Component({
   selector: 'app-countries',
-  imports: [ToolbarComponent, MatTableModule, MatButtonModule, MatIconModule, MatFormFieldModule, MatInputModule, FormsModule],
+  imports: [
+    ToolbarComponent,
+    MatTableModule,
+    MatButtonModule,
+    MatIconModule,
+    MatFormFieldModule,
+    MatInputModule,
+    FormsModule,
+    MatDialogModule
+  ],
   templateUrl: './countries.html',
   styleUrl: './countries.scss'
 })
 export class CountriesComponent {
   private backend = inject(BackendService);
   private status = inject(StateService);
+  private dialog = inject(MatDialog);
 
   // SIGNAl
   countries = computed(() => this.status.status().countries);
@@ -30,7 +42,7 @@ export class CountriesComponent {
   // Edit States
   onEditMode = false;
   countryToEdit: number | null = null;
-  
+
   ngOnInit(): void {
 
     this.backend.getCountries().subscribe(x => {
@@ -93,53 +105,70 @@ export class CountriesComponent {
 
   updateCountry(country_id: number, new_country_name: string, new_iso_code: string, old_country_name: string, old_iso_code: string) {
     // If the new attribute is empty, then use the old string
-    let country_name = (new_country_name == '')? old_country_name : new_country_name;
-    let iso_code = (new_iso_code == '')? old_iso_code : new_iso_code;
+    let country_name = (new_country_name == '') ? old_country_name : new_country_name;
+    let iso_code = (new_iso_code == '') ? old_iso_code : new_iso_code;
 
-    this.editModeOff();
+    const dialogRef = this.dialog.open(ConfirmationDialog);
 
-    // If any new attribute contains a non-empty string, then there has to be an update.
-    if (new_country_name != '' || new_iso_code != '') {
+    dialogRef.afterClosed().subscribe(dialogResult => {
 
-      this.backend.updateCountry(country_id, country_name, iso_code).subscribe(x => {
-        //console.log(`Tasks: ${JSON.stringify(x)}`);
-        this.clearAttributes();
+      if (dialogResult == true) {
+        // If any new attribute contains a non-empty string, then there has to be an update.
+        if (new_country_name != '' || new_iso_code != '') {
 
-        switch (x.status) {
-          case 1:
-            console.log("ERROR! The country couldn't be updated.");
-            //console.log(x);
-            break;
+          this.backend.updateCountry(country_id, country_name, iso_code).subscribe(x => {
+            //console.log(`Tasks: ${JSON.stringify(x)}`);
 
-          default:
-            //console.log(x); // Success
-            this.refreshTable();
-            break;
+            switch (x.status) {
+              case 1:
+                console.log("ERROR! The country couldn't be updated.");
+                //console.log(x);
+                break;
+
+              default:
+                //console.log(x); // Success
+                this.refreshTable();
+                break;
+            }
+
+          });
+
         }
 
-      });
+      }
+    });
 
-    }
+    this.editModeOff();
+    this.clearAttributes();
 
   }
 
   deleteCountry(country_id: number) {
-    this.backend.deleteCountry(country_id).subscribe(x => {
-      //console.log(`Tasks: ${JSON.stringify(x)}`);
+    const dialogRef = this.dialog.open(ConfirmationDialog);
 
-      switch (x.status) {
-        case 1:
-          console.log("ERROR! The country couldn't be deleted.");
-          //console.log(x);
-          break;
+    dialogRef.afterClosed().subscribe(dialogResult => {
 
-        default:
-          //console.log(x); // Success
-          this.refreshTable();
-          break;
+      if (dialogResult == true) {
+        this.backend.deleteCountry(country_id).subscribe(x => {
+          //console.log(`Tasks: ${JSON.stringify(x)}`);
+
+          switch (x.status) {
+            case 1:
+              console.log("ERROR! The country couldn't be deleted.");
+              //console.log(x);
+              break;
+
+            default:
+              //console.log(x); // Success
+              this.refreshTable();
+              break;
+          }
+
+        });
       }
 
     });
+
   }
 
   clearAttributes() {
