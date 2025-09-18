@@ -3,9 +3,10 @@ USE eu_customs_agency;
 CREATE TABLE codigo_pais
 (
 	id INT NOT NULL AUTO_INCREMENT,
-    nombre_pais VARCHAR(50) NOT NULL,
-    codigo_iso VARCHAR(10) NOT NULL,
-    UNIQUE(nombre_pais, codigo_iso),
+    nombre_pais VARCHAR(200) NOT NULL,
+    codigo_iso VARCHAR(3) NOT NULL,
+    UNIQUE(nombre_pais),
+    UNIQUE(codigo_iso),
     PRIMARY KEY(id)
 );
 
@@ -28,7 +29,8 @@ CREATE TABLE usuarios
     correo VARCHAR(16) NOT NULL,
     codigo VARCHAR(16) NOT NULL,
     rol INT NOT NULL,
-    UNIQUE(documento_id, correo),
+    UNIQUE(documento_id), 
+    UNIQUE(correo),
     PRIMARY KEY(id),
 	FOREIGN KEY(pais) REFERENCES codigo_pais (id),
     FOREIGN KEY(rol) REFERENCES rol (id)
