@@ -10,6 +10,7 @@ import { MatInputModule } from '@angular/material/input';
 import { FormsModule } from "@angular/forms";
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { ConfirmationDialog } from '../../dialogs/confirmation-dialog/confirmation-dialog';
+import { CountryAdd } from "./country-add/country-add";
 
 @Component({
   selector: 'app-countries',
@@ -21,8 +22,9 @@ import { ConfirmationDialog } from '../../dialogs/confirmation-dialog/confirmati
     MatFormFieldModule,
     MatInputModule,
     FormsModule,
-    MatDialogModule
-  ],
+    MatDialogModule,
+    CountryAdd
+],
   templateUrl: './countries.html',
   styleUrl: './countries.scss'
 })
@@ -39,9 +41,25 @@ export class CountriesComponent {
   country_name: string = "";
   iso_code: string = "";
 
+  resetAttributes() {
+    this.country_name = "";
+    this.iso_code = "";
+  }
+
   // Edit States
+  
   onEditMode = false;
   countryToEdit: number | null = null;
+
+  editModeOn(country_id: number) {
+    this.onEditMode = true;
+    this.countryToEdit = country_id;
+  }
+
+  editModeOff() {
+    this.onEditMode = false;
+    this.countryToEdit = null;
+  }
 
   ngOnInit(): void {
 
@@ -139,7 +157,7 @@ export class CountriesComponent {
     });
 
     this.editModeOff();
-    this.clearAttributes();
+    this.resetAttributes();
 
   }
 
@@ -169,21 +187,6 @@ export class CountriesComponent {
 
     });
 
-  }
-
-  clearAttributes() {
-    this.country_name = "";
-    this.iso_code = "";
-  }
-
-  editModeOn(country_id: number) {
-    this.onEditMode = true;
-    this.countryToEdit = country_id;
-  }
-
-  editModeOff() {
-    this.onEditMode = false;
-    this.countryToEdit = null;
   }
 
 }
