@@ -25,7 +25,7 @@ export class CountriesComponent {
   country_name: string = "";
   iso_code: string = "";
   onEditMode = false;
-  countryOnEdit: number | null = null;
+  countryToEdit: number | null = null;
   displayedColumns = ['code_iso', 'name', 'edit', 'delete'];
 
   ngOnInit(): void {
@@ -137,12 +137,12 @@ export class CountriesComponent {
 
   editModeOn(country_id: number) {
     this.onEditMode = true;
-    this.countryOnEdit = country_id;
+    this.countryToEdit = country_id;
   }
 
   editModeOff() {
     this.onEditMode = false;
-    this.countryOnEdit = null;
+    this.countryToEdit = null;
   }
 
 }
