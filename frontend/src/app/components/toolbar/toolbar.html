@@ -1,19 +1,21 @@
 <div id="toolbar">
 
     <div class="left">
-        <span (click)="goTo('overview')">
+        <button mat-button (click)="goTo('overview')">
+            <mat-icon>home</mat-icon>
             Customs Agency | Import - Export (EU)
-        </span>
+        </button>
 
-        <button matButton>Client View</button>
+        <button matButton>
+            Client View
+        </button>
     </div>
 
     <div class="right" [mat-menu-trigger-for]="menu">
-        
 
         <div>
             <button matButton>Welcome, <span class="email">{{getEmail()}}</span>!</button>
-            
+
         </div>
 
         <mat-menu #menu="matMenu">
