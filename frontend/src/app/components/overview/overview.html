@@ -1,47 +1,38 @@
 <app-toolbar></app-toolbar>
 
 <div id="overview">
-  <div class="row">
+  <div class="column">
     <span>Users</span>
 
-    <div class="option">
-      <button matButton="tonal">View Users</button>
+    <div class="options">
+      <button matButton="tonal">Manage Users</button>
     </div>
     <!-- Users and roles are seen in the same table -->
   </div>
 
-  <div class="row">
+  <div class="column">
     <span>Countries</span>
 
-    <div class="option">
-      <button matButton="tonal">Add Country</button>
-    </div>
-
-    <div class="option">
-      <button matButton="tonal" (click)="goTo('countries')">View Countries</button>
+    <div class="options">
+      <button matButton="tonal" (click)="goTo('countries')">Manage Countries</button>
     </div>
     <!-- Later add ability to add, view and edit countries on one page -->
   </div>
 
-  <div class="row">
+  <div class="column">
     <span>Packages</span>
 
-    <div class="option">
-      <button matButton="tonal">Add Packages</button>
+    <div class="options">
+      <div class="option">
+        <button matButton="tonal">Manage Packages</button>
+      </div>
+
+      <div class="option">
+        <button matButton="tonal">Manage Status</button>
+      </div>
     </div>
 
-    <div class="option">
-      <button matButton="tonal">View Packages</button>
-    </div>
 
-    <div class="option">
-      <button matButton="tonal">Register Packages</button>
-    </div>
-    <!-- Later unify view and register packages -->
-
-    <div class="option">
-      <button matButton="tonal">View Status</button>
-    </div>
     <!-- Option to edit, add, delete status -->
   </div>
 
