@@ -1,22 +1,32 @@
 <div id="toolbar">
 
-    <div class="title" (click)="goTo('overview')">
-        Customs Agency | Import - Export (EU)
+    <div class="left">
+        <span (click)="goTo('overview')">
+            Customs Agency | Import - Export (EU)
+        </span>
 
         <button matButton>Client View</button>
     </div>
 
-    <div class="middle" (click)="goTo('usr/account')">
-        <mat-icon>account_circle</mat-icon>
+    <div class="right" [mat-menu-trigger-for]="menu">
+        
+
         <div>
-            Signed in as (<span class="email">{{getEmail()}}</span>)
+            <button matButton>Welcome, <span class="email">{{getEmail()}}</span>!</button>
+            
         </div>
-    </div>
 
-    <div class="logout" (click)="logout()">
+        <mat-menu #menu="matMenu">
+            <button mat-menu-item (click)="goTo('usr/account')">
+                <mat-icon>account_circle</mat-icon>
+                My Account
+            </button>
 
-        <mat-icon>logout</mat-icon>
-        <div>Log Out</div>
+            <button mat-menu-item>
+                <mat-icon>logout</mat-icon>
+                Log Out
+            </button>
+        </mat-menu>
     </div>
 
 </div>

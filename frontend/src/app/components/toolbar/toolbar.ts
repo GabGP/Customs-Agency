@@ -2,12 +2,13 @@ import { Component, computed, inject } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 //import { StateService } from '../../services/state.service';
 import { MatIconModule } from '@angular/material/icon';
+import { MatMenuModule } from '@angular/material/menu';
 import { Router } from '@angular/router';
 //import { SessionService } from '../../services/session.service';
 
 @Component({
   selector: 'app-toolbar',
-  imports: [MatIconModule, MatButtonModule],
+  imports: [MatIconModule, MatButtonModule, MatMenuModule],
   templateUrl: './toolbar.html',
   styleUrl: './toolbar.scss'
 })

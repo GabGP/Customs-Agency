@@ -8,36 +8,28 @@
     align-items: center;
     justify-content: space-between;
 
-    .title {
+    .left {
         font-weight: bold;
         margin-left: 20px;
         cursor: pointer;
 
-        .button {
-            color: white;
-        }
     }
 
-    .middle {
-        cursor: pointer;
-
-        display: flex;
-        flex-direction: row;
-        align-items: center;
-
-        .email {
-            text-decoration: underline;
-        }
-    }
-
-    .logout {
-        font-weight: 500;
+    .right {
         margin-right: 20px;
         cursor: pointer;
 
         display: flex;
         flex-direction: row;
         align-items: center;
+
+        button {
+            color: black;
+        }
+
+        .email {
+            text-decoration: underline;
+        }
     }
 
 }
