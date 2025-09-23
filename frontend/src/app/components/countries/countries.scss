@@ -5,27 +5,50 @@
     flex-direction: column;
     align-items: center;
 
+    .title {
+        margin-top: 20px;
+        width: 450px;
+
+        font-size: x-large;
+        font-weight: bold;
+
+        text-align: left;
+        
+    }
+
     app-country-add {
         width: 100%;
     }
 
-    .table {
-        height: 600px;
-        overflow: auto;
+    .country-card {
+        margin-top: 20px;
+        width: 450px;
 
-        display: flex;
-        flex-direction: column;
         align-items: center;
 
-        .code-iso-field {
-            margin: 20px 0px 20px 0px;
-            width: 60px;
-        }
+        .table {
+            width: 400px;
+            height: 600px;
+            padding-right: 12px;
+            padding-left: 12px;
+            overflow: auto;
 
-        .name-field {
-            width: 100px;
-        }
+            display: flex;
+            flex-direction: column;
+            align-items: center;
 
+            .code-iso-field {
+                margin: 20px 0px 20px 0px;
+                width: 60px;
+            }
+
+            .name-field {
+                width: 100px;
+            }
+
+        }
     }
+
+
 
 }

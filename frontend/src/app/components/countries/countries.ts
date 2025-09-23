@@ -11,6 +11,7 @@ import { FormsModule } from "@angular/forms";
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { ConfirmationDialog } from '../../dialogs/confirmation-dialog/confirmation-dialog';
 import { CountryAdd } from "./country-add/country-add";
+import { MatCardModule } from '@angular/material/card';
 
 @Component({
   selector: 'app-countries',
@@ -23,6 +24,7 @@ import { CountryAdd } from "./country-add/country-add";
     MatInputModule,
     FormsModule,
     MatDialogModule,
+    MatCardModule,
     CountryAdd
 ],
   templateUrl: './countries.html',
