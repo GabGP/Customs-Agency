@@ -1,13 +1,13 @@
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { MatInputModule } from '@angular/material/input';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { FormsModule } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
 import { Router } from '@angular/router';
-//import { BackendService } from '../../services/backend.service';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { MatIconModule } from '@angular/material/icon';
-//import { SessionService } from '../../services/session.service';
+import { LocalService } from '../../../services/local';
+import { BackendService } from '../../../services/backend';
 
 @Component({
   selector: 'app-login',
@@ -17,9 +17,9 @@ import { MatIconModule } from '@angular/material/icon';
 })
 export class LoginComponent {
   private router = inject(Router);
-//  private backend = inject(BackendService);
+  private backend = inject(BackendService);
   private snackbar = inject(MatSnackBar);
-  //private session = inject(SessionService);
+  private local = inject(LocalService);
 
   readonly passwordFieldStatus = signal(false); // Default: Not visible
 
@@ -45,7 +45,7 @@ export class LoginComponent {
   }
 
   authUser() {
-    /*
+    
     this.backend.authUser(this.email, this.password_).subscribe(x => {
       //console.log(`User: ${JSON.stringify(x)}`);
 
@@ -64,22 +64,21 @@ export class LoginComponent {
           this.openSnackbarTimed(x.message, 5); // Success
           
           if (x.data != null) {
-            let user_id = x.data[0].user_id;
-            let email = x.data[0].email;
-            this.session.setSession(user_id, email);
-            this.goTo('tasks-view');
+            let user_id = x.data[0].id;
+            let email = x.data[0].correo;
+            this.local.setCurrentUser(user_id, email);
+            this.goTo('overview');
           }
           
           break;
       }
 
     });
-    */
+    
   }
 
   isAuthenticated() {
-    //return this.session.isAuthenticated();
-    return true;
+    return this.local.isAuthenticated();
   }
 
   changePasswordFieldStatus() {

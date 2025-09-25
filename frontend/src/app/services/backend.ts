@@ -1,6 +1,6 @@
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
-import { CountriesResponse } from '../models/response.model';
+import { CountriesResponse, UsersResponse } from '../models/response.model';
 
 const DOMAIN = "http://localhost:3333"
 
@@ -44,6 +44,46 @@ export class BackendService {
     let body = { "id": country_id };
 
     return this.http.post<CountriesResponse>(`${DOMAIN}/country-delete`, body, { headers });
+  }
+
+  // USERS
+
+  signupUser(
+    name: string,
+    last_name: string,
+    country_id: number,
+    document_id: number,
+    phone_number: number,
+    email: string,
+    password: string
+  ) {
+    let headers = this.getHeaders();
+
+    let body = {
+      "nombre": name,
+      "apellido": last_name,
+      "pais": country_id,
+      "documento_id": document_id,
+      "telefono": phone_number,
+      "correo": email,
+      "codigo": password
+    };
+
+    return this.http.post<UsersResponse>(`${DOMAIN}/signup`, body, { headers });
+  }
+
+  authUser(
+    email: string,
+    password: string
+  ) {
+    let headers = this.getHeaders();
+
+    let body = {
+      "correo": email,
+      "codigo": password
+    };
+
+    return this.http.post<UsersResponse>(`${DOMAIN}/auth`, body, { headers });
   }
 
 

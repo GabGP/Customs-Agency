@@ -1,34 +1,35 @@
 @if (isAuthenticated()) {
-    {{this.goTo('overview')}}
+{{this.goTo('overview')}}
 }
 
 <div id="login-screen">
 
-    <div class="title">
-        Customs Agency | &nbsp; <span class="login-title">Login</span>
-    </div>
+    <div class="screen-limit">
 
-    <div id="login-box">
-        
-        <form class="login-form">
-            <mat-form-field class="input">
-                <mat-label>Email</mat-label>
-                <input type="email" matInput [(ngModel)]="email" maxlength="32" name="email">
-            </mat-form-field>
-        
-            <mat-form-field class="input">
-                <mat-label>Password</mat-label>
-                <input type="{{passwordFieldStatus()? 'text' : 'password'}}" matInput [(ngModel)]="password_"  maxlength="32" name="password_">
-                <button mat-icon-button matSuffix (click)="changePasswordFieldStatus()">
-                    <mat-icon>{{passwordFieldStatus()? "visibility" : "visibility_off"}}</mat-icon>
-                </button>
-            </mat-form-field>
-        </form>
-    
-        <button mat-flat-button class="button" (click)="authUser()">Enter</button>
-    
-        <p class="signup" (click)="goTo('usr/signup')">Create User</p>
-        
+        <div class="title">
+            Customs Agency | &nbsp; <span class="login-title">Login</span>
+        </div>
+
+        <div id="login-box">
+
+            <form class="login-form">
+                <mat-form-field class="input">
+                    <mat-label>Email</mat-label>
+                    <input type="email" matInput [(ngModel)]="email" maxlength="32" name="email">
+                </mat-form-field>
+
+                <mat-form-field class="input">
+                    <mat-label>Password</mat-label>
+                    <input type="password" matInput [(ngModel)]="password_" maxlength="32" name="password_">
+                </mat-form-field>
+            </form>
+
+            <button mat-flat-button class="button" (click)="authUser()">Enter</button>
+
+            <p class="signup" (click)="goTo('usr/signup')">Create User</p>
+
+        </div>
+
     </div>
 
 </div>
