@@ -76,7 +76,7 @@ export class CountriesComponent {
           break;
 
         case 2:
-          //console.log(x); // No tasks
+          //console.log(x); // No countries
           this.status.clearCountriesTable(); // Clear
           break;
 
