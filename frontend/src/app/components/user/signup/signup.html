@@ -3,53 +3,62 @@
 }
 
 <div id="signup-screen">
-    <div class="title">Customs Agency | &nbsp; <span class="signup-title">Sign Up</span></div>
 
-    <div id="signup-box">
-        <form class="signup-form">
-            <h2>Personal Information</h2>
+    <div class="screen-limit">
 
-            <mat-form-field class="input">
-                <mat-label>First Name</mat-label>
-                <input type="text" matInput [(ngModel)]="name_" maxlength="32" name="name_" />
-            </mat-form-field>
+        <div class="title">Customs Agency | &nbsp; <span class="signup-title">Sign Up</span></div>
 
-            <mat-form-field class="input">
-                <mat-label>Last Name</mat-label>
-                <input type="text" matInput [(ngModel)]="last_name" maxlength="32" name="last_name" />
-            </mat-form-field>
+        <div id="signup-box">
+            <form class="signup-form">
+                <h2>Personal Information</h2>
 
-            <mat-form-field class="input">
-                <mat-label>Country</mat-label>
-                <input type="text" matInput [(ngModel)]="country" maxlength="32" name="country" />
-            </mat-form-field>
+                <mat-form-field class="input">
+                    <mat-label>First Name</mat-label>
+                    <input type="text" matInput [(ngModel)]="name_" maxlength="32" name="name_" />
+                </mat-form-field>
 
-            <mat-form-field class="input">
-                <mat-label>Official ID</mat-label>
-                <input type="number" matInput [(ngModel)]="personal_id" maxlength="32" name="personal_id" />
-            </mat-form-field>
+                <mat-form-field class="input">
+                    <mat-label>Last Name</mat-label>
+                    <input type="text" matInput [(ngModel)]="last_name" maxlength="32" name="last_name" />
+                </mat-form-field>
 
-            <h2>Login Information</h2>
+                <mat-form-field class="input">
+                    <mat-label>Country</mat-label>
+                    <mat-select matInput [(ngModel)]="country_id" name="country">
+                        @for (country of countries(); track country) {
+                        <mat-option [value]="country.id">{{country.nombre_pais}}</mat-option>
+                        }
+                    </mat-select>
+                </mat-form-field>
 
-            <mat-form-field class="input">
-                <mat-label>Email</mat-label>
-                <input type="email" matInput [(ngModel)]="email" maxlength="32" name="email" />
-            </mat-form-field>
+                <mat-form-field class="input">
+                    <mat-label>Official ID</mat-label>
+                    <input type="number" matInput [(ngModel)]="personal_id" maxlength="32" name="personal_id" />
+                </mat-form-field>
 
-            <mat-form-field class="input">
-                <mat-label>Phone Number</mat-label>
-                <input type="number" matInput [(ngModel)]="phone" maxlength="32" name="phone" />
-            </mat-form-field>
+                <mat-form-field class="input">
+                    <mat-label>Phone Number</mat-label>
+                    <input type="number" matInput [(ngModel)]="phone" maxlength="32" name="phone" />
+                </mat-form-field>
 
-            <mat-form-field class="input">
-                <mat-label>Password</mat-label>
-                <input type="password" matInput [(ngModel)]="password_"
-                    maxlength="32" name="password_" />
-            </mat-form-field>
-        </form>
+                <h2>Login Information</h2>
 
-        <button mat-flat-button class="button" (click)="createUser()">Sign Up</button>
+                <mat-form-field class="input">
+                    <mat-label>Email</mat-label>
+                    <input type="email" matInput [(ngModel)]="email" maxlength="32" name="email" />
+                </mat-form-field>
 
-        <p class="goback" (click)="goTo('usr/login')">Return</p>
+                <mat-form-field class="input">
+                    <mat-label>Password</mat-label>
+                    <input type="password" matInput [(ngModel)]="password_" maxlength="32" name="password_" />
+                </mat-form-field>
+            </form>
+
+            <button mat-flat-button class="button" (click)="createUser()">Sign Up</button>
+
+            <p class="goback" (click)="goTo('usr/login')">Return</p>
+        </div>
+
     </div>
+
 </div>
