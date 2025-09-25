@@ -9,17 +9,15 @@ module.exports = (app) => {
         try {
             connection = await pool.getConnection();
             await connection.query(
-                "INSERT INTO usuarios (nombre, apellido, pais, documento_id, telefono, correo, codigo, rol) VALUES (?, ?, ?, ?, ?, ?, SHA2(?, 256), ?)",
+                "INSERT INTO usuarios (nombre, apellido, pais, documento_id, telefono, correo, codigo, rol) VALUES (?, ?, ?, ?, ?, ?, SHA2(?, 256), 2)",
                 [
                     req.body.nombre, 
                     req.body.apellido, 
                     req.body.pais, 
-                    req.body.pais, 
                     req.body.documento_id,
                     req.body.telefono,
                     req.body.correo,
-                    req.body.codigo,
-                    req.body.rol
+                    req.body.codigo
                 ]);
 
             res.json({

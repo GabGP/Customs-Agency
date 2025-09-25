@@ -5,12 +5,10 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatRadioModule } from '@angular/material/radio';
 import { Router } from '@angular/router';
-//import { BackendService } from '../../services/backend.service';
-//import { Users } from '../../models/users.model';
 import { MatSnackBar } from '@angular/material/snack-bar';
-//import { StateService } from '../../services/state.service';
 import { MatIconModule } from '@angular/material/icon';
-//import { SessionService } from '../../services/session.service';
+import { BackendService } from '../../../services/backend';
+import { LocalService } from '../../../services/local';
 
 @Component({
   selector: 'app-signup',
@@ -27,9 +25,9 @@ import { MatIconModule } from '@angular/material/icon';
 })
 export class SignupComponent {
   private router = inject(Router);
-  //private backend = inject(BackendService);
+  private backend = inject(BackendService);
   private snackbar = inject(MatSnackBar);
-  //private session = inject(SessionService);
+  private local = inject(LocalService);
 
   readonly passwordFieldStatus = signal(false); // Default: Not visible
 
@@ -51,8 +49,7 @@ export class SignupComponent {
   }
 
   isAuthenticated() {
-    //return this.session.isAuthenticated();
-    return true;
+    return this.local.isAuthenticated();
   }
 
   getUserID() {

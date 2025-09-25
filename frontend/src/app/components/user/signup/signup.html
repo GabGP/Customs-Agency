@@ -10,7 +10,7 @@
             <h2>Personal Information</h2>
 
             <mat-form-field class="input">
-                <mat-label>Name</mat-label>
+                <mat-label>First Name</mat-label>
                 <input type="text" matInput [(ngModel)]="name_" maxlength="32" name="name_" />
             </mat-form-field>
 
@@ -29,7 +29,7 @@
                 <input type="number" matInput [(ngModel)]="personal_id" maxlength="32" name="personal_id" />
             </mat-form-field>
 
-            <h2>Contact Information</h2>
+            <h2>Login Information</h2>
 
             <mat-form-field class="input">
                 <mat-label>Email</mat-label>
@@ -43,11 +43,8 @@
 
             <mat-form-field class="input">
                 <mat-label>Password</mat-label>
-                <input type="{{ passwordFieldStatus() ? 'text' : 'password' }}" matInput [(ngModel)]="password_"
+                <input type="password" matInput [(ngModel)]="password_"
                     maxlength="32" name="password_" />
-                <button mat-icon-button matSuffix (click)="changePasswordFieldStatus()">
-                    <mat-icon>{{ passwordFieldStatus() ? 'visibility' : 'visibility_off' }}</mat-icon>
-                </button>
             </mat-form-field>
         </form>
 
