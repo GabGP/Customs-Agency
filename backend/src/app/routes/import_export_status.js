@@ -9,7 +9,7 @@ module.exports = (app) => {
         try {
             connection = await pool.getConnection();
             await connection.query(
-                "INSERT INTO status_imp_exp (descripcion) VALUES (?)",
+                "INSERT INTO status_imp_exp (id, descripcion) VALUES (?, ?)",
                 [req.body.descripcion]);
 
             res.json({
@@ -32,7 +32,7 @@ module.exports = (app) => {
     });
 
     // GET STATUS
-    app.post("/status", async (res) => {
+    app.post("/status", async (req, res) => {
         let connection = null;
 
         try {
@@ -42,7 +42,7 @@ module.exports = (app) => {
             if (data != "") {
                 res.json({
                     status: 0,
-                    message: "Statuses obtained!",
+                    message: "States obtained!",
                     data: data
                 });
 
@@ -73,8 +73,8 @@ module.exports = (app) => {
 
         try {
             connection = await pool.getConnection();
-            await connection.query("UPDATE status_imp_exp SET descripcion = ? WHERE id = ?",
-                [req.body.descripcion, req.body.id]);
+            await connection.query("UPDATE status_imp_exp SET id = ?, descripcion = ? WHERE id = ?",
+                [req.body.id, req.body.descripcion, req.body.new_id]);
 
             res.json({
                 status: 0,

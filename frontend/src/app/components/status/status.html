@@ -1,0 +1,100 @@
+<app-toolbar></app-toolbar>
+
+<div id="status">
+
+    <div class="title">
+        Status
+        <hr>
+    </div>
+
+    <app-status-add></app-status-add>
+
+    <mat-card appearance="outlined" class="status-card">
+
+        <div class="table">
+
+            <table mat-table [dataSource]="states()">
+
+                <!-- Code Column -->
+                <ng-container matColumnDef="code">
+                    <th mat-header-cell *matHeaderCellDef> Code </th>
+                    <td mat-cell *matCellDef="let element">
+
+                        @if (onEditMode && statusToEdit == element.id) {
+                        <mat-form-field appearance="outline" class="code-field">
+                            <input type="number" matInput [(ngModel)]="status_id" placeholder="{{element.id}}">
+                        </mat-form-field>
+                        }
+
+                        @else { {{element.id}} }
+
+                    </td>
+                </ng-container>
+
+                <!-- Status Column -->
+                <ng-container matColumnDef="status">
+                    <th mat-header-cell *matHeaderCellDef> Status </th>
+                    <td mat-cell *matCellDef="let element">
+
+                        @if (onEditMode && statusToEdit == element.id) {
+                        <mat-form-field appearance="outline" class="status-field">
+                            <input matInput [(ngModel)]="description" placeholder="{{element.descripcion}}">
+                        </mat-form-field>
+                        }
+
+                        @else { {{element.descripcion}} }
+
+                    </td>
+                </ng-container>
+
+                <!-- Edit Column -->
+                <ng-container matColumnDef="edit">
+                    <th mat-header-cell *matHeaderCellDef> Edit </th>
+                    <td mat-cell *matCellDef="let element">
+
+                        @if (onEditMode && statusToEdit == element.id) {
+                        <button matIconButton
+                            (click)="updateStatus(status_id, description, element.id, element.descripcion)"
+                            aria-label="confirm">
+                            <mat-icon>check_circle</mat-icon>
+                        </button>
+                        }
+
+                        @else {
+                        <button matIconButton (click)="editModeOn(element.id)" aria-label="edit">
+                            <mat-icon>edit</mat-icon>
+                        </button>
+                        }
+
+                    </td>
+                </ng-container>
+
+                <!-- Delete Column -->
+                <ng-container matColumnDef="delete">
+                    <th mat-header-cell *matHeaderCellDef> Delete </th>
+                    <td mat-cell *matCellDef="let element">
+
+                        @if (onEditMode && statusToEdit == element.id) {
+                        <button matIconButton (click)="editModeOff()" aria-label="cancel">
+                            <mat-icon>cancel</mat-icon>
+                        </button>
+                        }
+
+                        @else {
+                        <button matIconButton (click)="deleteStatus(element.id)" aria-label="delete">
+                            <mat-icon>delete</mat-icon>
+                        </button>
+                        }
+
+                    </td>
+                </ng-container>
+
+                <tr mat-header-row *matHeaderRowDef="displayedColumns; sticky: true"></tr>
+                <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+            </table>
+
+        </div>
+
+    </mat-card>
+
+</div>

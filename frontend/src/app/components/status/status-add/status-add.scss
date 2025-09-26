@@ -1,0 +1,42 @@
+#country-add {
+    margin-top: 20px;
+
+    display: flex;
+    justify-content: center;
+
+    .add-button {
+        width: 450px;
+    }
+
+    .country-add-card {
+        width: 450px;
+
+        align-items: center;
+
+        .country-form {
+            width: 60%;
+
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+
+            .input-field {
+                margin: 10px;
+            }
+
+        }
+
+        .footer {
+            width: 100%;
+            margin-top: 10px;
+            margin-bottom: 10px;
+
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            justify-content: space-evenly;
+
+        }
+
+    }
+}

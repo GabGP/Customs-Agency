@@ -1,6 +1,6 @@
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
-import { CountriesResponse, UsersResponse } from '../models/response.model';
+import { CountriesResponse, ImportExportResponse, ImportExportStatusResponse, UsersResponse } from '../models/response.model';
 
 const DOMAIN = "http://localhost:3333"
 
@@ -86,5 +86,36 @@ export class BackendService {
     return this.http.post<UsersResponse>(`${DOMAIN}/auth`, body, { headers });
   }
 
+  // STATUS
+
+  addStatus(status_id: number, description: string) {
+    let headers = this.getHeaders();
+
+    let body = { "id": status_id, "descripcion": description };
+
+    return this.http.post<ImportExportStatusResponse>(`${DOMAIN}/status-add`, body, { headers });
+  }
+
+  getStates() {
+    let headers = this.getHeaders();
+
+    return this.http.post<ImportExportStatusResponse>(`${DOMAIN}/status`, null, { headers });
+  }
+
+  updateStatus(status_id: number, description: string, new_status_id: number) {
+    let headers = this.getHeaders();
+
+    let body = { "id": status_id, "descripcion": description, "new_id": new_status_id };
+
+    return this.http.post<ImportExportStatusResponse>(`${DOMAIN}/status-update`, body, { headers });
+  }
+
+  deleteStatus(status_id: number) {
+    let headers = this.getHeaders();
+
+    let body = { "id": status_id };
+
+    return this.http.post<ImportExportStatusResponse>(`${DOMAIN}/status-delete`, body, { headers });
+  }
 
 }
