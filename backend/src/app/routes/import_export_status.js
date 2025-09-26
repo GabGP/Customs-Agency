@@ -10,7 +10,7 @@ module.exports = (app) => {
             connection = await pool.getConnection();
             await connection.query(
                 "INSERT INTO status_imp_exp (id, descripcion) VALUES (?, ?)",
-                [req.body.descripcion]);
+                [req.body.id, req.body.descripcion]);
 
             res.json({
                 status: 0,

@@ -1,35 +1,35 @@
-<div id="country-add">
-    @if (!addingCountry) {
-    <button mat-stroked-button (click)="enterCountryForm()" class="add-button">
+<div id="status-add">
+    @if (!addingStatus) {
+    <button mat-stroked-button (click)="enterStatusForm()" class="add-button">
         <mat-icon>add</mat-icon>
-        Add New Country
+        Add New Status
     </button>
 
     } @else {
 
-    <mat-card appearance="outlined" class="country-add-card">
+    <mat-card appearance="outlined" class="status-add-card">
 
-        <form class="country-form">
+        <form class="status-form">
             <mat-form-field appearance="outline" class="input-field">
-                <mat-label>Code (ISO)</mat-label>
-                <input type="text" matInput [(ngModel)]="iso_code" maxlength="64" name="iso-code">
+                <mat-label>Code</mat-label>
+                <input type="number" matInput [(ngModel)]="status_id" maxlength="64" name="status-id">
             </mat-form-field>
 
             <mat-form-field appearance="outline" class="input-field">
-                <mat-label>Country Name</mat-label>
-                <input type="text" matInput [(ngModel)]="country_name" maxlength="64" name="country-name">
+                <mat-label>Description</mat-label>
+                <input type="text" matInput [(ngModel)]="description" maxlength="64" name="description">
             </mat-form-field>
 
         </form>
 
         <div class="footer">
 
-            <button mat-stroked-button (click)="addNewCountry(country_name, iso_code)">
+            <button mat-stroked-button (click)="addNewStatus(status_id, description)">
                 <mat-icon>check</mat-icon>
                 Add
             </button>
 
-            <button mat-stroked-button (click)="exitCountryForm()">
+            <button mat-stroked-button (click)="exitStatusForm()">
                 <mat-icon>cancel</mat-icon>
                 Cancel
             </button>

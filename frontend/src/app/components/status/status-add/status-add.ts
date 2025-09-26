@@ -29,35 +29,35 @@ export class StatusAdd {
 
   // Table Attributes
 
-  country_name = "";
-  iso_code = "";
+  status_id: number | null = null;
+  description: string = "";
 
   resetAttributes() {
-    this.country_name = "";
-    this.iso_code = "";
+    this.status_id = null;
+    this.description = "";
   }
 
   // Form Actions
 
-  addingCountry = false;
+  addingStatus = false;
 
-  enterCountryForm() {
-    this.addingCountry = true;
+  enterStatusForm() {
+    this.addingStatus = true;
   }
 
-  exitCountryForm() {
-    this.addingCountry = false;
+  exitStatusForm() {
+    this.addingStatus = false;
     this.resetAttributes();
   }
 
   refreshTable() {
 
-    this.backend.getCountries().subscribe(x => {
+    this.backend.getStates().subscribe(x => {
       //console.log(`Tasks: ${JSON.stringify(x)}`);
 
       switch (x.status) {
         case 1:
-          console.log("ERROR! Countries couldn't be retrieved");
+          console.log("ERROR! States couldn't be retrieved");
           //console.log(x);
           this.status.clearCountriesTable(); // Clear
           break;
@@ -71,7 +71,7 @@ export class StatusAdd {
           //console.log(x); // Success
 
           if (x.data != null) {
-            this.status.updateCountriesTable(x.data);
+            this.status.updateStatesTable(x.data);
           }
           break;
       }
@@ -80,12 +80,13 @@ export class StatusAdd {
 
   }
 
-  addNewCountry(new_country_name: string, new_iso_code: string) {
+  addNewStatus(new_status_id: number | null, new_description: string) {
+    let status_id = (new_status_id != null) ?  new_status_id : 0;
 
-    this.backend.addCountry(new_country_name, new_iso_code).subscribe(x => {
+    this.backend.addStatus(status_id, new_description).subscribe(x => {
 
       if (x.status != 0) {
-        console.log("ERROR! Country couldn't be added");
+        console.log("ERROR! Status couldn't be added");
 
       } else {
         // Success!
@@ -95,7 +96,7 @@ export class StatusAdd {
 
     });
 
-    this.exitCountryForm();
+    this.exitStatusForm();
 
   }
 
