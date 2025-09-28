@@ -1,0 +1,97 @@
+<app-toolbar></app-toolbar>
+
+<div id="package-registration">
+
+    <div class="title">
+        Register Packages
+        <hr>
+    </div>
+
+    <mat-card appearance="outlined" class="package-registration-card">
+
+        <form class="package-registration-form">
+            <h2>Shipping Information</h2>
+
+            <mat-form-field class="input">
+                <mat-label>Transportation</mat-label>
+                <input type="text" matInput [(ngModel)]="email" maxlength="32" name="transportation" />
+            </mat-form-field>
+
+            <mat-form-field class="input">
+                <mat-label>Origin</mat-label>
+                <mat-select matInput [(ngModel)]="country_origin" name="country_origin">
+                    @for (country of countries(); track $index) {
+                    <mat-option [value]="country.id">{{country.nombre_pais}}</mat-option>
+                    }
+                </mat-select>
+            </mat-form-field>
+
+            <mat-form-field class="input">
+                <mat-label>Destination</mat-label>
+                <mat-select matInput [(ngModel)]="country_destination" name="country_destination">
+                    @for (country of countries(); track $index) {
+                    <mat-option [value]="country.id">{{country.nombre_pais}}</mat-option>
+                    }
+                </mat-select>
+            </mat-form-field>
+
+        </form>
+    </mat-card>
+
+    <mat-card appearance="outlined" class="package-registration-card">
+
+        <form class="package-registration-form">
+            <h2>Package #1</h2>
+
+            <mat-form-field class="input">
+                <mat-label>Description</mat-label>
+                <input type="text" matInput [(ngModel)]="email" maxlength="32" name="description" />
+            </mat-form-field>
+
+            <mat-form-field class="input">
+                <mat-label>Category</mat-label>
+                <input type="text" matInput [(ngModel)]="email" maxlength="32" name="category" />
+            </mat-form-field>
+
+            <mat-form-field class="input">
+                <mat-label>Units</mat-label>
+                <input type="text" matInput [(ngModel)]="email" maxlength="32" name="units" />
+            </mat-form-field>
+
+            <mat-form-field class="input">
+                <mat-label>Weight (kg)</mat-label>
+                <input type="text" matInput [(ngModel)]="email" maxlength="32" name="weight" />
+            </mat-form-field>
+
+            <mat-form-field class="input">
+                <mat-label>Volume (m³)</mat-label>
+                <input type="text" matInput [(ngModel)]="email" maxlength="32" name="volume" />
+            </mat-form-field>
+
+            <mat-form-field class="input">
+                <mat-label>Content Price</mat-label>
+                <input type="text" matInput [(ngModel)]="email" maxlength="32" name="price" />
+            </mat-form-field>
+
+        </form>
+
+    </mat-card>
+
+    <button mat-stroked-button class="add-button">
+        <mat-icon>add</mat-icon>
+        Add Package
+    </button>
+
+    <!-- When the button is clicked a new form is created -->
+    <!-- Add a way to cancel package form -->
+    <!-- Add the number of the package correctly, even if deleted -->
+
+    <mat-card appearance="outlined" class="bottom-card">
+
+        <button mat-flat-button class="submit-button">Submit Registration</button>
+
+        <p class="cancel" (click)="goTo('import_export')">Cancel</p>
+
+    </mat-card>
+
+</div>

@@ -1,0 +1,78 @@
+#package-registration {
+    width: 100%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    .title {
+        margin-top: 20px;
+        width: 600px;
+
+        font-size: x-large;
+        font-weight: bold;
+
+        text-align: left;
+    }
+
+    .package-registration-card {
+        margin-top: 20px;
+        width: 600px;
+
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+
+        .package-registration-form {
+            width: 100%;
+
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+
+            .input {
+                width: 400px;
+                padding-bottom: 12px;
+            }
+        }
+
+
+        .button {
+            width: 400px;
+        }
+
+        .goback {
+            //color: #00dddd;
+            text-decoration: underline;
+            cursor: pointer;
+        }
+    }
+
+    .add-button {
+        margin-top: 20px;
+        width: 600px;
+    }
+
+    .bottom-card {
+        margin-top: 20px;
+        width: 600px;
+
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+
+        .submit-button {
+            margin-top: 20px;
+            width: 400px;
+        }
+
+        .cancel {
+            text-decoration: underline;
+            cursor: pointer;
+        }
+    }
+
+}
