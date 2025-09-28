@@ -6,6 +6,7 @@ import { SignupComponent } from './components/user/signup/signup';
 import { AccountComponent } from './components/user/account/account';
 import { CountriesComponent } from './components/countries/countries';
 import { StatusComponent } from './components/status/status';
+import { PackageRegistrationComponent } from './components/import-export/package-registration/package-registration';
 
 export const routes: Routes = [
     { path: '', pathMatch: 'full', redirectTo: 'usr/login' }, // Add the landing page later
@@ -15,5 +16,6 @@ export const routes: Routes = [
     { path: 'overview', component: OverviewComponent },
     { path: 'countries', component: CountriesComponent },
     { path: 'import_export', component: ImportExportComponent },
+    { path: 'import_export/registration', component: PackageRegistrationComponent},
     { path: 'status', component: StatusComponent }
 ];
