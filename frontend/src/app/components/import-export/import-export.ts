@@ -25,8 +25,7 @@ import { Router } from '@angular/router';
     MatInputModule,
     FormsModule,
     MatDialogModule,
-    MatCardModule,
-    StatusAdd
+    MatCardModule
   ],
   templateUrl: './import-export.html',
   styleUrl: './import-export.scss'
