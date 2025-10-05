@@ -5,6 +5,7 @@ import { ImportExportStatus } from '../models/import_export_status.model';
 export interface State {
   countries: Countries[];
   states: ImportExportStatus[];
+  services: any[];
 
 }
 
@@ -12,7 +13,7 @@ export interface State {
   providedIn: 'root'
 })
 export class StateService {
-  private _status = signal<State>({ countries: [], states: [] }); // Default values
+  private _status = signal<State>({ countries: [], states: [], services: [] }); // Default values
   status = computed(() => this._status());
 
   // Countries
@@ -35,6 +36,17 @@ export class StateService {
   updateStatesTable(updatedStates: ImportExportStatus[]) {
     this.clearStatesTable();
     this._status.set({...this.status(), states: updatedStates });
+  }
+
+  // Services
+
+  clearServicesTable() {
+    this._status.set({...this.status(), states: []}); // clears the countries
+  }
+
+  updateServicesTable(updatedServices: any[]) {
+    this.clearServicesTable();
+    this._status.set({...this.status(), services: updatedServices });
   }
 
 }

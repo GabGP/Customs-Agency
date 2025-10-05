@@ -13,6 +13,7 @@ import { BackendService } from '../../services/backend';
 import { StateService } from '../../services/state';
 import { ConfirmationDialog } from '../../dialogs/confirmation-dialog/confirmation-dialog';
 import { Router } from '@angular/router';
+import { LocalService } from '../../services/local';
 
 @Component({
   selector: 'app-import-export',
@@ -35,57 +36,46 @@ export class ImportExportComponent {
   private status = inject(StateService);
   private dialog = inject(MatDialog);
   private router = inject(Router);
+  private local = inject(LocalService);
 
-  // SIGNAl
-  states = computed(() => this.status.status().states);
+  // Signal
+  services = computed(() => this.status.status().services);
 
   // Table Attributes
   displayedColumns = ['tracking', 'packages', 'origin', 'destination', 'status'];
-  status_id: number | null = null;
-  description: string = "";
 
-  resetAttributes() {
-    this.status_id = null;
-    this.description = "";
+  goTo(route: string) {
+    this.router.navigateByUrl(route);
   }
 
-  // Edit States
-  
-  onEditMode = false;
-  statusToEdit: number | null = null;
+  getUserID() {
+    const data = this.local.getCurrentUser();
+    const jsonString = data != null ? data : '{}';
+    const json = JSON.parse(jsonString);
 
-  editModeOn(status_id: number) {
-    this.onEditMode = true;
-    this.statusToEdit = status_id;
-  }
-
-  editModeOff() {
-    this.onEditMode = false;
-    this.statusToEdit = null;
+    return json.user_id != undefined ? json.user_id.valueOf() : 0;
   }
 
   ngOnInit(): void {
 
-    this.backend.getStates().subscribe(x => {
+    this.backend.getServices(this.getUserID()).subscribe(x => {
       //console.log(`States: ${JSON.stringify(x)}`);
 
       switch (x.status) {
         case 1:
-          console.log("ERROR! States couldn't be retrieved");
+          console.log("ERROR! Services couldn't be retrieved");
           //console.log(x);
-          this.status.clearStatesTable(); // Clear
           break;
 
         case 2:
-          //console.log(x); // No states
-          this.status.clearStatesTable(); // Clear
+          //console.log(x); // No services
           break;
 
         default:
           //console.log(x); // Success
 
           if (x.data != null) {
-            this.status.updateStatesTable(x.data);
+            this.status.updateServicesTable(x.data);
           }
           break;
       }
@@ -93,6 +83,8 @@ export class ImportExportComponent {
     });
 
   }
+
+  // ADD REFRESH BUTTON
 
   refreshTable() {
 
@@ -115,85 +107,13 @@ export class ImportExportComponent {
           //console.log(x); // Success
 
           if (x.data != null) {
-            this.status.updateStatesTable(x.data);
+            this.status.updateServicesTable(x.data);
           }
           break;
       }
 
     });
 
-  }
-
-  updateStatus(new_status_id: number | null, new_description: string, old_status_id: number, old_description: string) {
-    // If the new attribute is empty, then use the old value
-    let status_id = (new_status_id == null) ?  old_status_id : new_status_id;
-    let description = (new_description == '') ? old_description : new_description;
-
-    const dialogRef = this.dialog.open(ConfirmationDialog);
-
-    dialogRef.afterClosed().subscribe(dialogResult => {
-
-      if (dialogResult == true) {
-        // If any new attribute contains a non-empty value, then there has to be an update.
-        if (new_status_id != 0 || new_description != '') {
-
-          this.backend.updateStatus(status_id, description, old_status_id).subscribe(x => {
-            //console.log(`Status: ${JSON.stringify(x)}`);
-
-            switch (x.status) {
-              case 1:
-                console.log("ERROR! The status couldn't be updated.");
-                //console.log(x);
-                break;
-
-              default:
-                //console.log(x); // Success
-                this.refreshTable();
-                break;
-            }
-
-          });
-
-        }
-
-      }
-    });
-
-    this.editModeOff();
-    this.resetAttributes();
-
-  }
-
-  deleteStatus(country_id: number) {
-    const dialogRef = this.dialog.open(ConfirmationDialog);
-
-    dialogRef.afterClosed().subscribe(dialogResult => {
-
-      if (dialogResult == true) {
-        this.backend.deleteStatus(country_id).subscribe(x => {
-          //console.log(`Tasks: ${JSON.stringify(x)}`);
-
-          switch (x.status) {
-            case 1:
-              console.log("ERROR! The status couldn't be deleted.");
-              //console.log(x);
-              break;
-
-            default:
-              //console.log(x); // Success
-              this.refreshTable();
-              break;
-          }
-
-        });
-      }
-
-    });
-
-  }
-
-  goTo(route: string) {
-    this.router.navigateByUrl(route);
   }
 
 }
