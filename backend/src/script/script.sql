@@ -60,7 +60,7 @@ CREATE TABLE status_imp_exp
 
 CREATE TABLE exportaciones_importaciones
 (
-	tracking_number INT(16) NOT NULL AUTO_INCREMENT,
+	tracking_number VARCHAR(16) NOT NULL,
     pais_origen INT NOT NULL,
     pais_destino INT NOT NULL,
     status_id INT NOT NULL,
@@ -73,7 +73,7 @@ CREATE TABLE exportaciones_importaciones
 
 CREATE TABLE exportaciones_importaciones_paquetes
 (
-	tracking_number INT(16) NOT NULL,
+	tracking_number VARCHAR(16) NOT NULL,
     paquete_id INT NOT NULL,
     FOREIGN KEY(tracking_number) REFERENCES exportaciones_importaciones (tracking_number),
     FOREIGN KEY(paquete_id) REFERENCES paquetes (id)
