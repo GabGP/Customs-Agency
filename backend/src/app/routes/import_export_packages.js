@@ -96,23 +96,53 @@ module.exports = (app) => {
 
     });
 
-    // GET ALL SERVICES
-    app.post("/all-services-get", async (req, res) => {
+    // GET SERVICES SUMMARY
+    app.post("/services-summary", async (req, res) => {
         let connection = null;
 
         try {
             connection = await pool.getConnection();
             const data = await connection.query(
-                `select p.*, ei.*
-                    from exportaciones_importaciones ei, exportaciones_importaciones_paquetes eip, paquetes p 
-                    where p.usuario_id = ?;`,
-                    [req.body.usuario_id]);
+                `select ei.tracking_number , count(p.id) as packages_count, po.codigo_iso as pais_origen, pd.codigo_iso as pais_destino , sie.descripcion as status
+                from exportaciones_importaciones ei, exportaciones_importaciones_paquetes eip, paquetes p, status_imp_exp sie ,
+                (
+                    select ei.tracking_number , cp.codigo_iso 
+                    from exportaciones_importaciones ei , codigo_pais cp 
+                    where ei.pais_origen = cp.id
+                ) as po,
+                (
+                    select ei.tracking_number , cp.codigo_iso 
+                    from exportaciones_importaciones ei , codigo_pais cp 
+                    where ei.pais_destino = cp.id
+                ) as pd
+                where eip.tracking_number = ei.tracking_number
+                and p.id = eip.paquete_id 
+                and ei.status_id = sie.id 
+                and ei.tracking_number = po.tracking_number
+                and ei.tracking_number = pd.tracking_number
+                and p.usuario_id = ?
+                group by ei.tracking_number ;`,
+                [req.body.usuario_id]);
+
+
+            var newData = [];
+
+            data.forEach(element => {
+                var newJSON = {
+                    tracking_number: element.tracking_number,
+                    packages_count: Number(element.packages_count),
+                    pais_origen: element.pais_origen,
+                    pais_destino: element.pais_destino,
+                    status: element.status
+                }
+                newData.push(newJSON);
+            });
 
             if (data != "") {
                 res.json({
                     status: 0,
                     message: "Package service obtained!",
-                    data: data
+                    data: newData
                 });
 
             } else {
