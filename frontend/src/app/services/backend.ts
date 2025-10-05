@@ -1,6 +1,6 @@
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
-import { CountriesResponse, ImportExportResponse, ImportExportStatusResponse, UsersResponse } from '../models/response.model';
+import { CountriesResponse, ImportExportPackagesResponse, ImportExportResponse, ImportExportStatusResponse, PackagesResponse, UsersResponse } from '../models/response.model';
 
 const DOMAIN = "http://localhost:3333"
 
@@ -116,6 +116,124 @@ export class BackendService {
     let body = { "id": status_id };
 
     return this.http.post<ImportExportStatusResponse>(`${DOMAIN}/status-delete`, body, { headers });
+  }
+
+  // PACKAGES
+
+  addPackage(user_id: number, description: string, weight: number, volume: number, price: number, category: number) {
+    let headers = this.getHeaders();
+
+    let body = {
+      "usuario_id": user_id,
+      "descripcion": description,
+      "peso_kg": weight,
+      "volume_m3": volume,
+      "precio_cont_$": price,
+      "categoria": category
+    };
+
+    return this.http.post<PackagesResponse>(`${DOMAIN}/package-add`, body, { headers });
+  }
+
+  getPackages(user_id: number) {
+    let headers = this.getHeaders();
+
+    let body = { "usuario_id": user_id };
+
+    return this.http.post<PackagesResponse>(`${DOMAIN}/packages-get`, body, { headers });
+  }
+
+  updatePackage(description: string, weight: number, volume: number, price: number, category: number, package_id: number) {
+    let headers = this.getHeaders();
+
+    let body = {
+      "descripcion": description,
+      "peso_kg": weight,
+      "volume_m3": volume,
+      "precio_cont_$": price,
+      "categoria": category,
+      "id": package_id
+    };
+
+    return this.http.post<PackagesResponse>(`${DOMAIN}/package-update`, body, { headers });
+  }
+
+  deletePackage(package_id: number) {
+    let headers = this.getHeaders();
+
+    let body = { "id": package_id };
+
+    return this.http.post<PackagesResponse>(`${DOMAIN}/package-delete`, body, { headers });
+  }
+
+  // IMPORT EXPORT
+
+  addService(country_origin: string, country_destination: string, status_id: number) {
+    let headers = this.getHeaders();
+
+    let body = {
+      "pais_origen": country_origin,
+      "pais_destino": country_destination,
+      "status_id": status_id
+    };
+
+    return this.http.post<ImportExportResponse>(`${DOMAIN}/service-add`, body, { headers });
+  }
+
+  getService(tracking_number: number) {
+    let headers = this.getHeaders();
+
+    let body = { "tracking_number": tracking_number };
+
+    return this.http.post<ImportExportResponse>(`${DOMAIN}/service-get`, body, { headers });
+  }
+
+  updateService(status_id: number, tracking_number: number) {
+    let headers = this.getHeaders();
+
+    let body = {
+      "status_id": status_id,
+      "tracking_number": tracking_number
+    };
+
+    return this.http.post<ImportExportResponse>(`${DOMAIN}/service-update`, body, { headers });
+  }
+
+  deleteService(tracking_number: number) {
+    let headers = this.getHeaders();
+
+    let body = { "tracking_number": tracking_number };
+
+    return this.http.post<ImportExportResponse>(`${DOMAIN}/service-delete`, body, { headers });
+  }
+
+  // IMPORT EXPORT PACKAGES
+
+   addPackageToService(tracking_number: string, package_id: number) {
+    let headers = this.getHeaders();
+
+    let body = {
+      "tracking_number": tracking_number,
+      "paquete_id": package_id
+    };
+
+    return this.http.post<ImportExportPackagesResponse>(`${DOMAIN}/package-service-add`, body, { headers });
+  }
+
+  getPackagesFromService(tracking_number: number) {
+    let headers = this.getHeaders();
+
+    let body = { "tracking_number": tracking_number };
+
+    return this.http.post<ImportExportPackagesResponse>(`${DOMAIN}/package-service-get`, body, { headers });
+  }
+
+  deletePackagesFromService(tracking_number: number) {
+    let headers = this.getHeaders();
+
+    let body = { "tracking_number": tracking_number };
+
+    return this.http.post<ImportExportPackagesResponse>(`${DOMAIN}/package-ervice-delete`, body, { headers });
   }
 
 }
