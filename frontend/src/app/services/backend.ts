@@ -245,12 +245,12 @@ export class BackendService {
     return this.http.post<ImportExportPackagesResponse>(`${DOMAIN}/package-ervice-delete`, body, { headers });
   }
 
-  getServices(user_id: number) {
+  getServicesSummary(user_id: number) {
     let headers = this.getHeaders();
 
     let body = { "usuario_id": user_id };
 
-    return this.http.post<ImportExportPackagesResponse>(`${DOMAIN}/all-services-get`, body, { headers });
+    return this.http.post<ImportExportPackagesResponse>(`${DOMAIN}/services-summary`, body, { headers });
   }
 
 }
