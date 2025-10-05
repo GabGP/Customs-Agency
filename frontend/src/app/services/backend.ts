@@ -128,7 +128,7 @@ export class BackendService {
       "descripcion": description,
       "unidades": units,
       "peso_kg": weight,
-      "volume_m3": volume,
+      "volumen_m3": volume,
       "precio_cont_$": price,
       "categoria": category
     };
@@ -151,7 +151,7 @@ export class BackendService {
       "descripcion": description,
       "unidades": units,
       "peso_kg": weight,
-      "volume_m3": volume,
+      "volumen_m3": volume,
       "precio_cont_$": price,
       "categoria": category,
       "id": package_id
@@ -170,10 +170,11 @@ export class BackendService {
 
   // IMPORT EXPORT
 
-  addService(country_origin: string, country_destination: string, status_id: number) {
+  addService(tracking_number: string, country_origin: string, country_destination: string, status_id: number) {
     let headers = this.getHeaders();
 
     let body = {
+      "tracking_number": tracking_number,
       "pais_origen": country_origin,
       "pais_destino": country_destination,
       "status_id": status_id
@@ -182,7 +183,7 @@ export class BackendService {
     return this.http.post<ImportExportResponse>(`${DOMAIN}/service-add`, body, { headers });
   }
 
-  getService(tracking_number: number) {
+  getService(tracking_number: string) {
     let headers = this.getHeaders();
 
     let body = { "tracking_number": tracking_number };
@@ -190,7 +191,7 @@ export class BackendService {
     return this.http.post<ImportExportResponse>(`${DOMAIN}/service-get`, body, { headers });
   }
 
-  updateService(status_id: number, tracking_number: number) {
+  updateService(status_id: number, tracking_number: string) {
     let headers = this.getHeaders();
 
     let body = {
@@ -201,7 +202,7 @@ export class BackendService {
     return this.http.post<ImportExportResponse>(`${DOMAIN}/service-update`, body, { headers });
   }
 
-  deleteService(tracking_number: number) {
+  deleteService(tracking_number: string) {
     let headers = this.getHeaders();
 
     let body = { "tracking_number": tracking_number };
@@ -211,7 +212,7 @@ export class BackendService {
 
   // IMPORT EXPORT PACKAGES
 
-   addPackageToService(tracking_number: number, package_id: number) {
+   addPackageToService(tracking_number: string, package_id: number) {
     let headers = this.getHeaders();
 
     let body = {
@@ -222,7 +223,7 @@ export class BackendService {
     return this.http.post<ImportExportPackagesResponse>(`${DOMAIN}/package-service-add`, body, { headers });
   }
 
-  getPackagesFromService(tracking_number: number) {
+  getPackagesFromService(tracking_number: string) {
     let headers = this.getHeaders();
 
     let body = { "tracking_number": tracking_number };
@@ -230,7 +231,7 @@ export class BackendService {
     return this.http.post<ImportExportPackagesResponse>(`${DOMAIN}/package-service-get`, body, { headers });
   }
 
-  deletePackagesFromService(tracking_number: number) {
+  deletePackagesFromService(tracking_number: string) {
     let headers = this.getHeaders();
 
     let body = { "tracking_number": tracking_number };
