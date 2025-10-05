@@ -13,8 +13,13 @@
             <h2>Shipping Information</h2>
 
             <mat-form-field class="input">
-                <mat-label>Transportation</mat-label>
-                <input type="text" matInput [(ngModel)]="email" maxlength="32" name="transportation" />
+                <mat-label>Mode of Transport</mat-label>
+                <!--these are placeholders for testing-->
+                <mat-select matInput [(ngModel)]="transport" name="transport">
+                    <mat-option [value]=1>Air</mat-option>
+                    <mat-option [value]=2>Land</mat-option>
+                    <mat-option [value]=3>Water</mat-option>
+                </mat-select>
             </mat-form-field>
 
             <mat-form-field class="input">
@@ -36,59 +41,105 @@
             </mat-form-field>
 
         </form>
-    </mat-card>
-
-    <mat-card appearance="outlined" class="package-registration-card">
-
-        <form class="package-registration-form">
-            <h2>Package #1</h2>
-
-            <mat-form-field class="input">
-                <mat-label>Description</mat-label>
-                <input type="text" matInput [(ngModel)]="email" maxlength="32" name="description" />
-            </mat-form-field>
-
-            <mat-form-field class="input">
-                <mat-label>Category</mat-label>
-                <input type="text" matInput [(ngModel)]="email" maxlength="32" name="category" />
-            </mat-form-field>
-
-            <mat-form-field class="input">
-                <mat-label>Units</mat-label>
-                <input type="text" matInput [(ngModel)]="email" maxlength="32" name="units" />
-            </mat-form-field>
-
-            <mat-form-field class="input">
-                <mat-label>Weight (kg)</mat-label>
-                <input type="text" matInput [(ngModel)]="email" maxlength="32" name="weight" />
-            </mat-form-field>
-
-            <mat-form-field class="input">
-                <mat-label>Volume (m³)</mat-label>
-                <input type="text" matInput [(ngModel)]="email" maxlength="32" name="volume" />
-            </mat-form-field>
-
-            <mat-form-field class="input">
-                <mat-label>Content Price</mat-label>
-                <input type="text" matInput [(ngModel)]="email" maxlength="32" name="price" />
-            </mat-form-field>
-
-        </form>
 
     </mat-card>
 
-    <button mat-stroked-button class="add-button">
-        <mat-icon>add</mat-icon>
-        Add Package
-    </button>
+    <mat-card appearance="outlined" class="package-information-card">
 
-    <!-- When the button is clicked a new form is created -->
-    <!-- Add a way to cancel package form -->
-    <!-- Add the number of the package correctly, even if deleted -->
+        <div class="package-information">
+
+            <h2>Packages Information</h2>
+
+            <mat-accordion class="package-accordion">
+
+                @for (package of packages; track $index) {
+
+                <mat-expansion-panel>
+                    <mat-expansion-panel-header>
+                        <mat-panel-title> Package #{{$index + 1}} </mat-panel-title>
+                        <mat-panel-description> {{package.description}} </mat-panel-description>
+                    </mat-expansion-panel-header>
+
+                    <form class="package-registration-form">
+
+                        <mat-form-field hintLabel="Max 24 characters" class="input">
+                            <mat-label>Description</mat-label>
+                            <input type="text" matInput [(ngModel)]="package.description" maxlength="24"
+                                name="description" />
+                            <mat-hint align="end">{{package.description.length}}/24</mat-hint>
+                        </mat-form-field>
+
+                        <mat-form-field class="input">
+                            <mat-label>Category</mat-label>
+                            <!--these are placeholders for testing-->
+                            <mat-select matInput [(ngModel)]="package.category" name="category">
+                                <mat-option [value]=1>Books</mat-option>
+                                <mat-option [value]=2>Electronics</mat-option>
+                                <mat-option [value]=3>Food</mat-option>
+                            </mat-select>
+                        </mat-form-field>
+
+                        <mat-form-field class="input">
+                            <mat-label>Units</mat-label>
+                            <input type="number" matInput [(ngModel)]="package.units" maxlength="24" name="units" />
+                        </mat-form-field>
+
+                        <mat-form-field class="input">
+                            <mat-label>Weight (kg)</mat-label>
+                            <input type="number" matInput [(ngModel)]="package.weight" maxlength="24" name="weight" />
+                        </mat-form-field>
+
+                        <mat-form-field class="input">
+                            <mat-label>Volume (m³)</mat-label>
+                            <input type="number" matInput [(ngModel)]="package.volume" maxlength="24" name="volume" />
+                        </mat-form-field>
+
+                        <mat-form-field class="input">
+                            <mat-label>Content Price ($)</mat-label>
+                            <input type="number" matInput [(ngModel)]="package.price" maxlength="24" name="price" />
+                        </mat-form-field>
+
+                    </form>
+
+                    <mat-action-row>
+                        <button matButton (click)="removeThisPackage($index)">
+                            <mat-icon>delete</mat-icon>
+                            Remove
+                        </button>
+                    </mat-action-row>
+
+                </mat-expansion-panel>
+
+                }
+
+            </mat-accordion>
+
+        </div>
+
+        <hr>
+
+        <mat-card-actions align="end">
+            <button matButton="" (click)="addPackage()">
+                <mat-icon>add</mat-icon>
+                Add Package
+            </button>
+        </mat-card-actions>
+
+    </mat-card>
 
     <mat-card appearance="outlined" class="bottom-card">
 
-        <button mat-flat-button class="submit-button">Submit Registration</button>
+        @if (packages.length != 0) {
+            <button mat-flat-button (click)="submitRegistration()" class="submit-button">
+                Submit Registration
+            </button>
+        }
+        @else {
+            <button mat-flat-button (click)="submitRegistration()" class="submit-button" disabled>
+                Submit Registration
+            </button>
+        }
+
 
         <p class="cancel" (click)="goTo('import_export')">Cancel</p>
 

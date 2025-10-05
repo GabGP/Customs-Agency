@@ -14,6 +14,7 @@ import { MatSnackBar } from '@angular/material/snack-bar';
 import { LocalService } from '../../../services/local';
 import { ToolbarComponent } from '../../toolbar/toolbar';
 import { MatCardModule } from '@angular/material/card';
+import { MatExpansionModule } from '@angular/material/expansion';
 
 @Component({
   selector: 'app-package-registration',
@@ -27,7 +28,8 @@ import { MatCardModule } from '@angular/material/card';
     MatOptionModule,
     MatSelectModule,
     ToolbarComponent,
-    MatCardModule
+    MatCardModule,
+    MatExpansionModule
   ],
   templateUrl: './package-registration.html',
   styleUrl: './package-registration.scss'
@@ -41,16 +43,6 @@ export class PackageRegistrationComponent {
 
   // SIGNAl
   countries = computed(() => this.status.status().countries);
-
-  name_: string = '';
-  last_name: string = '';
-  country_origin: number = 0;
-  country_destination: number = 0;
-  personal_id: number = 0;
-
-  phone: number = 0;
-  email: string = '';
-  password_: string = '';
 
   goTo(route: string) {
     this.router.navigateByUrl(route);
@@ -69,12 +61,10 @@ export class PackageRegistrationComponent {
         case 1:
           console.log("ERROR! Countries couldn't be retrieved");
           //console.log(x);
-          //this.status.clearCountriesTable(); // Clear
           break;
 
         case 2:
           //console.log(x); // No countries
-          //this.status.clearCountriesTable(); // Clear
           break;
 
         default:
@@ -102,57 +92,207 @@ export class PackageRegistrationComponent {
     return json.user_id != undefined ? json.user_id.valueOf() : 0;
   }
 
-  clearData() {
-    this.name_ = '';
-    this.last_name = '';
-    this.country_origin = 0;
-    this.country_destination = 0;
-    this.personal_id = 0;
+  // Packages
 
-    this.phone = 0;
-    this.email = '';
-    this.password_ = '';
-    //console.log("login credentials have been cleared");
+  packages: any[] = [];
+  packageCounter: number = 1;
+
+  addPackage() {
+    var newPackage = {
+      description: "",
+      category: 0,
+      units: 0,
+      weight: 0,
+      volume: 0,
+      price: 0
+    }
+
+    this.packages.push(newPackage);
   }
 
-  createUser() {
+  removeThisPackage(packageNumber: number) {
+    var deleteCount = 1;
+    this.packages.splice(packageNumber, deleteCount);
+  }
 
-    this.backend.signupUser(
-      this.name_,
-      this.last_name,
-      this.country_origin,
-      this.personal_id,
-      this.phone,
-      this.email,
-      this.password_
-    ).subscribe(x => {
-      //console.log(`User: ${JSON.stringify(x)}`);
+  // Submit Registration
 
-      this.clearData();
+  storedPackages: any[] = [];
+  currTrackingNumber: string = "";
 
-      switch (x.status) {
-        case 1:
-          this.openSnackbar("ERROR!");
-          break;
+  transport: number = 0;
+  country_origin: string = "";
+  country_destination: string = "";
 
-        case 2:
-          this.openSnackbar(x.message); // Signup failed
-          break;
+  clearRegistration() {
+    this.storedPackages = [{}];
+    this.currTrackingNumber = "";
+  }
 
-        default:
-          this.openSnackbar(x.message); // Success
+  checkIfNotEmpty() {
+    var result = true;
 
-          if (x.data != null) {
-            let user_id = x.data[0].id;
-            let email = x.data[0].correo;
-            this.local.setCurrentUser(user_id, email);
-            this.goTo('overview');
+    if ((this.transport != 0) && (this.country_origin != "") && (this.country_origin != "")) {
+
+      if (this.packages.length != 0) {
+
+        this.packages.forEach(currPackage => {
+          if ((currPackage.description == "") || (currPackage.category == 0) || (currPackage.units <= 0) || (currPackage.weight <= 0) || (currPackage.volume <= 0) || (currPackage.price <= 0)) {
+            result = false;
           }
+        });
 
-          break;
+      } else {
+        result = false;
       }
 
+    } else {
+      result = false;
+    }
+
+    return result;
+  }
+
+  storePackages() {
+
+    this.packages.forEach(currPackage => {
+
+      this.backend.addPackage(
+        this.getUserID(),
+        currPackage.description,
+        currPackage.units,
+        currPackage.weight,
+        currPackage.volume,
+        currPackage.price,
+        currPackage.category
+
+      ).subscribe(x => {
+        //console.log(`Package: ${JSON.stringify(x)}`);
+
+        switch (x.status) {
+          case 1:
+            this.openSnackbar("ERROR!");
+            break;
+
+          case 2:
+            this.openSnackbar(x.message); // Package storage failed
+            break;
+
+          default:
+            //this.openSnackbar(x.message); // Success!
+
+            var newPackage = {
+              package_id: x.data,
+              description: currPackage.description,
+              category: currPackage.category,
+              units: currPackage.units,
+              weight: currPackage.weight,
+              volume: currPackage.volume,
+              price: currPackage.price
+            };
+
+            this.storedPackages.push(newPackage);
+            break;
+        }
+
+      });
+
     });
+
+  }
+
+  submitRegistration() {
+    var status_id = 1; // Received
+
+    if (this.checkIfNotEmpty()) {
+
+      this.clearRegistration();
+      this.storePackages();
+
+      if (this.storedPackages.length != 0) {
+
+        this.currTrackingNumber = self.crypto.randomUUID();
+
+        this.backend.addService(
+          this.currTrackingNumber,
+          this.country_origin,
+          this.country_destination,
+          status_id
+
+        ).subscribe(x => {
+          //console.log(`Registration: ${JSON.stringify(x)}`);
+
+          switch (x.status) {
+            case 1:
+              this.openSnackbar("ERROR!");
+              break;
+
+            case 2:
+              this.openSnackbar(x.message); // Service entry failed
+              break;
+
+            default:
+              this.addPackagesToService();
+              break;
+          }
+
+        });
+
+      } else {
+
+        this.openSnackbar("ERROR!");
+
+      }
+
+    } else {
+
+      this.openSnackbar("ERROR! Check your input. One or more fields are either empty or contain default values.");
+
+    }
+
+  }
+
+  addPackagesToService() {
+
+    if (this.storedPackages.length != 0) {
+
+      this.storedPackages.forEach(currPackage => {
+
+        if (currPackage != null) {
+
+          this.backend.addPackageToService(
+            this.currTrackingNumber,
+            currPackage.package_id
+
+          ).subscribe(x => {
+            //console.log(`PackagesToService: ${JSON.stringify(x)}`);
+
+            switch (x.status) {
+              case 1:
+                this.openSnackbar("ERROR!");
+                break;
+
+              case 2:
+                this.openSnackbar(x.message); // Service entry failed
+                break;
+
+              default:
+                this.openSnackbar("Registration successful!"); // Success!
+                this.goTo('import_export');
+                break;
+            }
+
+          });
+
+        }
+
+      });
+
+    } else {
+
+      this.openSnackbar("ERROR!");
+
+    }
 
   }
 
