@@ -1,39 +1,79 @@
 <app-toolbar></app-toolbar>
 
 <div id="overview">
-  <div class="column">
-    <span>Users</span>
 
-    <div class="options">
-      <button matButton="tonal">Manage Users</button>
-    </div>
-    <!-- Users and roles are seen in the same table -->
+  <div class="title">
+    Overview
+    <hr>
   </div>
 
-  <div class="column">
-    <span>Countries</span>
+  <mat-card appearance="outlined" class="overview-viewport">
 
-    <div class="options">
-      <button matButton="tonal" (click)="goTo('countries')">Manage Countries</button>
-    </div>
-    <!-- Later add ability to add, view and edit countries on one page -->
+    <mat-card appearance="outlined" (click)="goTo('import_export')" class="overview-card">
+      <mat-card-header>
+        <mat-card-title>Services</mat-card-title>
+        <mat-card-subtitle>
+          Services can be managed here. Register and edit packages.
+        </mat-card-subtitle>
+      </mat-card-header>
+
+      <mat-card-footer>
+        Current Services:
+      </mat-card-footer>
+
+    </mat-card>
+
+  </mat-card>
+
+  <div class="title">
+    Settings
+    <hr>
   </div>
 
-  <div class="column">
-    <span>Packages</span>
+  <mat-card appearance="outlined" class="overview-viewport">
 
-    <div class="options">
-      <div class="option">
-        <button matButton="tonal" (click)="goTo('import_export')">Manage Packages</button>
-      </div>
+    <mat-card appearance="outlined" (click)="goTo('countries')" class="overview-card">
+      <mat-card-header>
+        <mat-card-title>Countries</mat-card-title>
+        <mat-card-subtitle>
+          Countries of the services can be managed here.
+        </mat-card-subtitle>
+      </mat-card-header>
 
-      <div class="option">
-        <button matButton="tonal" (click)="goTo('status')">Manage Status</button>
-      </div>
-    </div>
+      <mat-card-footer>
 
+      </mat-card-footer>
 
-    <!-- Option to edit, add, delete status -->
-  </div>
+    </mat-card>
+
+    <mat-card appearance="outlined" class="overview-card">
+      <mat-card-header>
+        <mat-card-title>Customers</mat-card-title>
+        <mat-card-subtitle>
+          Customers can be managed here.
+        </mat-card-subtitle>
+      </mat-card-header>
+
+      <mat-card-footer>
+
+      </mat-card-footer>
+
+    </mat-card>
+
+    <mat-card appearance="outlined" (click)="goTo('status')" class="overview-card">
+      <mat-card-header>
+        <mat-card-title>States</mat-card-title>
+        <mat-card-subtitle>
+          Different states of the services can be managed here.
+        </mat-card-subtitle>
+      </mat-card-header>
+
+      <mat-card-footer>
+
+      </mat-card-footer>
+
+    </mat-card>
+
+  </mat-card>
 
 </div>
