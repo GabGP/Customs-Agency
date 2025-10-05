@@ -1,6 +1,7 @@
 export class Packages {
     id: number;
     usuario_id: number;
+    descripcion: string
     fecha_carga_sistema: string | null;
     peso_kg: number;
     volumen_m3: number;
@@ -10,6 +11,7 @@ export class Packages {
     constructor(
         package_id: number,
         user_id: number,
+        description: string,
         date_system_upload: string | null,
         weight_kg: number,
         volume_m3: number,
@@ -19,6 +21,7 @@ export class Packages {
     ) {
         this.id = package_id;
         this.usuario_id = user_id;
+        this.descripcion = description;
         this.fecha_carga_sistema = date_system_upload;
         this.peso_kg = weight_kg;
         this.volumen_m3 = volume_m3;
