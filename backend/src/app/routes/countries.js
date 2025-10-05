@@ -31,13 +31,49 @@ module.exports = (app) => {
 
     });
 
-    // GET COUNTRIES
+    // GET COUNTRIES ORDERED BY ISO CODE
     app.post("/countries", async (req, res) => {
         let connection = null;
 
         try {
             connection = await pool.getConnection();
             const data = await connection.query(`SELECT id, nombre_pais, codigo_iso FROM codigo_pais ORDER BY codigo_iso`);
+
+            if (data != "") {
+                res.json({
+                    status: 0,
+                    message: "Countries obtained!",
+                    data: data
+                });
+
+            } else {
+                res.json({
+                    status: 2,
+                    message: "Request failed"
+                });
+            }
+
+        } catch (error) {
+            res.json({
+                status: 1,
+                message: `${error}`
+            });
+
+        } finally {
+            if (connection) {
+                connection.release();
+            }
+        }
+
+    });
+
+    // GET COUNTRIES ORDERED BY NAME
+    app.post("/countries-by-name", async (req, res) => {
+        let connection = null;
+
+        try {
+            connection = await pool.getConnection();
+            const data = await connection.query(`SELECT id, nombre_pais, codigo_iso FROM codigo_pais ORDER BY nombre_pais`);
 
             if (data != "") {
                 res.json({

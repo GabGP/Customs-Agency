@@ -54,7 +54,7 @@ export class PackageRegistrationComponent {
 
   ngOnInit(): void {
 
-    this.backend.getCountries().subscribe(x => {
+    this.backend.getCountriesOrderedByName().subscribe(x => {
       //console.log(`Countries: ${JSON.stringify(x)}`);
 
       switch (x.status) {

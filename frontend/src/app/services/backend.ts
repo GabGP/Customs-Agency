@@ -30,6 +30,12 @@ export class BackendService {
     return this.http.post<CountriesResponse>(`${DOMAIN}/countries`, null, { headers });
   }
 
+  getCountriesOrderedByName() {
+    let headers = this.getHeaders();
+
+    return this.http.post<CountriesResponse>(`${DOMAIN}/countries-by-name`, null, { headers });
+  }
+
   updateCountry(country_id: number, country_name: string, iso_code: string) {
     let headers = this.getHeaders();
 
