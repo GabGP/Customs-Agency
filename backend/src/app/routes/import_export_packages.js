@@ -69,7 +69,7 @@ module.exports = (app) => {
     });
 
     // DELETE PACKAGES-SERVICE
-    app.post("/service-delete", async (req, res) => {
+    app.post("/package-service-delete", async (req, res) => {
         let connection = null;
 
         try {
