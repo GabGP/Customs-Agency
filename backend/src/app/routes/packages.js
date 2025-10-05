@@ -9,8 +9,8 @@ module.exports = (app) => {
         try {
             connection = await pool.getConnection();
             await connection.query(
-                "INSERT INTO paquetes (usuario_id, fecha_carga_sistema, peso_kg, volumen_m3, precio_cont_$, categoria) VALUES (?, NOW(), ?, ?, ?, ?)",
-                [req.body.usuario_id, req.body.peso_kg, req.body.volumen_m3, req.body.precio_cont_$, req.body.categoria]);
+                "INSERT INTO paquetes (usuario_id, descripcion, fecha_carga_sistema, peso_kg, volumen_m3, precio_cont_$, categoria) VALUES (?, ?, NOW(), ?, ?, ?, ?)",
+                [req.body.usuario_id, req.body.descripcion, req.body.peso_kg, req.body.volumen_m3, req.body.precio_cont_$, req.body.categoria]);
 
             res.json({
                 status: 0,
@@ -32,12 +32,12 @@ module.exports = (app) => {
     });
 
     // GET PACKAGES
-    app.post("/packages", async (res) => {
+    app.post("/packages-get", async (res) => {
         let connection = null;
 
         try {
             connection = await pool.getConnection();
-            const data = await connection.query(`SELECT id, fecha_carga_sistema, peso_kg, volumen_m3, precio_cont_$, categoria FROM paquetes WHERE usuario_id = ?`, 
+            const data = await connection.query(`SELECT id, descripcion, fecha_carga_sistema, peso_kg, volumen_m3, precio_cont_$, categoria FROM paquetes WHERE usuario_id = ?`, 
                 [req.body.usuario_id]);
 
             if (data != "") {
@@ -74,8 +74,8 @@ module.exports = (app) => {
 
         try {
             connection = await pool.getConnection();
-            await connection.query("UPDATE paquetes SET peso_kg = ?, volumen_m3 = ?, precio_cont_$ = ?, categoria = ? WHERE id = ?",
-                [req.body.peso_kg, req.body.volumen_m3, req.body.precio_cont_$, req.body.categoria, req.body.id]);
+            await connection.query("UPDATE paquetes SET descripcion = ?, peso_kg = ?, volumen_m3 = ?, precio_cont_$ = ?, categoria = ? WHERE id = ?",
+                [req.body.descripcion, req.body.peso_kg, req.body.volumen_m3, req.body.precio_cont_$, req.body.categoria, req.body.id]);
 
             res.json({
                 status: 0,

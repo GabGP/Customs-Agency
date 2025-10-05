@@ -9,8 +9,8 @@ module.exports = (app) => {
         try {
             connection = await pool.getConnection();
             await connection.query(
-                "INSERT INTO exportaciones_importaciones (codigo_paquete, pais_origen, pais_destino, tracking_number, status_id) VALUES (?, ?, ?, ?, ?)",
-                [req.body.codigo_paquete, req.body.pais_origen, req.body.pais_destino, req.body.tracking_number, req.body.status_id]);
+                "INSERT INTO exportaciones_importaciones (pais_origen, pais_destino,  status_id) VALUES (?, ?, ?)",
+                [req.body.pais_origen, req.body.pais_destino, req.body.status_id]);
 
             res.json({
                 status: 0,
@@ -32,12 +32,12 @@ module.exports = (app) => {
     });
 
     // GET SERVICE
-    app.post("/packages", async (res) => {
+    app.post("/service-get", async (res) => {
         let connection = null;
 
         try {
             connection = await pool.getConnection();
-            const data = await connection.query(`SELECT id, codigo_paquete, pais_origen, pais_destino, tracking_number, status_id FROM exportaciones_importaciones WHERE tracking_number = ?`, 
+            const data = await connection.query(`SELECT tracking_number, pais_origen, pais_destino, status_id FROM exportaciones_importaciones WHERE tracking_number = ?`, 
                 [req.body.tracking_number]);
 
             if (data != "") {
@@ -68,7 +68,7 @@ module.exports = (app) => {
 
     });
 
-    // UPDATE STATUS
+    // UPDATE SERVICE STATUS
     app.post("/service-update", async (req, res) => {
         let connection = null;
 
@@ -96,14 +96,14 @@ module.exports = (app) => {
 
     });
 
-    // DELETE PACKAGE
+    // DELETE SERVICE
     app.post("/service-delete", async (req, res) => {
         let connection = null;
 
         try {
             connection = await pool.getConnection();
-            await connection.query("DELETE FROM exportaciones_importaciones WHERE id = ?",
-                [req.body.id]);
+            await connection.query("DELETE FROM exportaciones_importaciones WHERE tracking_number = ?",
+                [req.body.tracking_number]);
 
             res.json({
                 status: 0,
