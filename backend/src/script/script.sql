@@ -42,6 +42,7 @@ CREATE TABLE paquetes
     usuario_id INT NOT NULL,
     descripcion VARCHAR(24) not null,
     fecha_carga_sistema DATE,
+    unidades INT not null,
     peso_kg INT NOT NULL,
     volumen_m3 INT NOT NULL,
     precio_cont_$ INT NOT NULL,

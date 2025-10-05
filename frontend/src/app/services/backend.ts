@@ -120,12 +120,13 @@ export class BackendService {
 
   // PACKAGES
 
-  addPackage(user_id: number, description: string, weight: number, volume: number, price: number, category: number) {
+  addPackage(user_id: number, description: string, units: number, weight: number, volume: number, price: number, category: number) {
     let headers = this.getHeaders();
 
     let body = {
       "usuario_id": user_id,
       "descripcion": description,
+      "unidades": units,
       "peso_kg": weight,
       "volume_m3": volume,
       "precio_cont_$": price,
@@ -143,11 +144,12 @@ export class BackendService {
     return this.http.post<PackagesResponse>(`${DOMAIN}/packages-get`, body, { headers });
   }
 
-  updatePackage(description: string, weight: number, volume: number, price: number, category: number, package_id: number) {
+  updatePackage(description: string, units: number, weight: number, volume: number, price: number, category: number, package_id: number) {
     let headers = this.getHeaders();
 
     let body = {
       "descripcion": description,
+      "unidades": units,
       "peso_kg": weight,
       "volume_m3": volume,
       "precio_cont_$": price,
@@ -209,7 +211,7 @@ export class BackendService {
 
   // IMPORT EXPORT PACKAGES
 
-   addPackageToService(tracking_number: string, package_id: number) {
+   addPackageToService(tracking_number: number, package_id: number) {
     let headers = this.getHeaders();
 
     let body = {
