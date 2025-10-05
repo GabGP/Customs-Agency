@@ -37,6 +37,22 @@ export class ImportExportStatusResponse {
     }
 }
 
+export class ImportExportPackagesResponse {
+    status: number;
+    message: string;
+    data: ImportExportStatus[] | null;
+
+    constructor(
+        status: number,
+        message: string,
+        data: ImportExportStatus[] | null
+    ) {
+        this.status = status;
+        this.message = message;
+        this.data = data;
+    }
+}
+
 export class ImportExportResponse {
     status: number;
     message: string;
