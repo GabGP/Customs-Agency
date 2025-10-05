@@ -8,13 +8,14 @@ module.exports = (app) => {
 
         try {
             connection = await pool.getConnection();
-            await connection.query(
-                "INSERT INTO paquetes (usuario_id, descripcion, fecha_carga_sistema, unidades, peso_kg, volumen_m3, precio_cont_$, categoria) VALUES (?, ?, NOW(), ?, ?, ?, ?, ?)",
+            const data = await connection.query(
+                "INSERT INTO paquetes (usuario_id, descripcion, fecha_carga_sistema, unidades, peso_kg, volumen_m3, precio_cont_$, categoria) VALUES (?, ?, DATE_FORMAT(NOW(),'%Y%m%d'), ?, ?, ?, ?, ?)",
                 [req.body.usuario_id, req.body.descripcion, req.body.unidades, req.body.peso_kg, req.body.volumen_m3, req.body.precio_cont_$, req.body.categoria]);
 
             res.json({
                 status: 0,
-                message: "Package succesfully added!"
+                message: "Package succesfully added!",
+                data: Number(data.insertId)
             });
 
         } catch (error) {
