@@ -32,7 +32,7 @@ module.exports = (app) => {
     });
 
     // GET PACKAGES
-    app.post("/packages-get", async (res) => {
+    app.post("/packages-get", async (req, res) => {
         let connection = null;
 
         try {
