@@ -16,12 +16,8 @@
         
     }
 
-    .add-button {
+    .register-packages-button {
         width: 600px;
-    }
-
-    app-status-add {
-        width: 100%;
     }
 
     .import-export-card {
@@ -38,18 +34,6 @@
             padding-left: 12px;
             overflow: auto;
 
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-
-            .code-field {
-                margin: 20px 0px 20px 0px;
-                width: 60px;
-            }
-
-            .status-field {
-                width: 100px;
-            }
         }
     }
 
