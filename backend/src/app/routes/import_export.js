@@ -9,7 +9,7 @@ module.exports = (app) => {
         try {
             connection = await pool.getConnection();
             await connection.query(
-                "INSERT INTO exportaciones_importaciones (pais_origen, pais_destino,  status_id) VALUES (?, ?, ?)",
+                "INSERT INTO exportaciones_importaciones (pais_origen, pais_destino, status_id) VALUES (?, ?, ?)",
                 [req.body.pais_origen, req.body.pais_destino, req.body.status_id]);
 
             res.json({
@@ -32,7 +32,7 @@ module.exports = (app) => {
     });
 
     // GET SERVICE
-    app.post("/service-get", async (res) => {
+    app.post("/service-get", async (req, res) => {
         let connection = null;
 
         try {
