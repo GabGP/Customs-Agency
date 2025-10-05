@@ -40,6 +40,7 @@ CREATE TABLE paquetes
 (
 	id INT NOT NULL AUTO_INCREMENT, 
     usuario_id INT NOT NULL,
+    descripcion VARCHAR(24) not null,
     fecha_carga_sistema DATE,
     peso_kg INT NOT NULL,
     volumen_m3 INT NOT NULL,
@@ -58,16 +59,21 @@ CREATE TABLE status_imp_exp
 
 CREATE TABLE exportaciones_importaciones
 (
-	id INT NOT NULL AUTO_INCREMENT,
-    codigo_paquete INT NOT NULL,
+	tracking_number INT(16) NOT NULL AUTO_INCREMENT,
     pais_origen INT NOT NULL,
     pais_destino INT NOT NULL,
-    tracking_number VARCHAR(16) NOT NULL,
     status_id INT NOT NULL,
     UNIQUE(tracking_number),
-    PRIMARY KEY(id),
-    FOREIGN KEY(codigo_paquete) REFERENCES paquetes (id),
+    PRIMARY KEY(tracking_number),
     FOREIGN KEY(pais_origen) REFERENCES codigo_pais (id),
     FOREIGN KEY(pais_destino) REFERENCES codigo_pais (id),
     FOREIGN KEY(status_id) REFERENCES status_imp_exp (id)
+);
+
+CREATE TABLE exportaciones_importaciones_paquetes
+(
+	tracking_number INT(16) NOT NULL,
+    paquete_id INT NOT NULL,
+    FOREIGN KEY(tracking_number) REFERENCES exportaciones_importaciones (tracking_number),
+    FOREIGN KEY(paquete_id) REFERENCES paquetes (id)
 );
