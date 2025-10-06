@@ -56,6 +56,8 @@ export class ImportExportComponent {
 
   ngOnInit(): void {
 
+    this.status.clearServicesTable();
+
     this.backend.getServicesSummary(this.getUserID()).subscribe(x => {
       //console.log(`States: ${JSON.stringify(x)}`);
 
