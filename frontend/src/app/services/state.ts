@@ -6,6 +6,8 @@ export interface State {
   countries: Countries[];
   states: ImportExportStatus[];
   services: any[];
+  currService: any;
+  currPackages: any[];
 
 }
 
@@ -13,7 +15,7 @@ export interface State {
   providedIn: 'root'
 })
 export class StateService {
-  private _status = signal<State>({ countries: [], states: [], services: [] }); // Default values
+  private _status = signal<State>({ countries: [], states: [], services: [], currService: {}, currPackages: [] }); // Default values
   status = computed(() => this._status());
 
   // Countries
@@ -30,7 +32,7 @@ export class StateService {
   // Status
 
   clearStatesTable() {
-    this._status.set({...this.status(), states: []}); // clears the countries
+    this._status.set({...this.status(), states: []}); // clears the status
   }
 
   updateStatesTable(updatedStates: ImportExportStatus[]) {
@@ -41,12 +43,34 @@ export class StateService {
   // Services
 
   clearServicesTable() {
-    this._status.set({...this.status(), states: []}); // clears the countries
+    this._status.set({...this.status(), services: []}); // clears the services
   }
 
   updateServicesTable(updatedServices: any[]) {
     this.clearServicesTable();
     this._status.set({...this.status(), services: updatedServices });
+  }
+
+  // Current Service
+
+  clearCurrServiceTable() {
+    this._status.set({...this.status(), currService: {}}); // clears the current service
+  }
+
+  updateCurrServiceTable(updatedService: any) {
+    this.clearCurrServiceTable();
+    this._status.set({...this.status(), currService: updatedService });
+  }
+
+  // Current Packages
+
+  clearCurrPackagesTable() {
+    this._status.set({...this.status(), currPackages: []}); // clears the current packages
+  }
+
+  updateCurrPackagesTable(updatedPackages: any[]) {
+    this.clearCurrPackagesTable();
+    this._status.set({...this.status(), currPackages: updatedPackages });
   }
 
 }
