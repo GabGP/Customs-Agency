@@ -1,5 +1,6 @@
 import { Countries } from "./countries.model";
 import { ImportExport } from "./import_export.model";
+import { ImportExportPackages } from "./import_export_packages.model";
 import { ImportExportStatus } from "./import_export_status.model";
 import { Packages } from "./packages.model";
 import { Roles } from "./roles.model";
@@ -40,12 +41,12 @@ export class ImportExportStatusResponse {
 export class ImportExportPackagesResponse {
     status: number;
     message: string;
-    data: ImportExportStatus[] | null;
+    data: ImportExportPackages[] | any[] | null;
 
     constructor(
         status: number,
         message: string,
-        data: ImportExportStatus[] | null
+        data: ImportExportPackages[] | any[] | null
     ) {
         this.status = status;
         this.message = message;
