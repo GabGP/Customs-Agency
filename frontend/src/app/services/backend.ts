@@ -229,12 +229,10 @@ export class BackendService {
     return this.http.post<ImportExportPackagesResponse>(`${DOMAIN}/package-service-add`, body, { headers });
   }
 
-  getPackagesFromService(tracking_number: string) {
+  getPackagesFromService(tracking_number: string, user_id: number) {
     let headers = this.getHeaders();
 
-    let body = { "tracking_number": tracking_number };
-
-    return this.http.post<ImportExportPackagesResponse>(`${DOMAIN}/package-service-get`, body, { headers });
+    return this.http.get<ImportExportPackagesResponse>(`${DOMAIN}/package-service-get/${tracking_number}/${user_id}`, { headers });
   }
 
   deletePackagesFromService(tracking_number: string) {
@@ -242,7 +240,7 @@ export class BackendService {
 
     let body = { "tracking_number": tracking_number };
 
-    return this.http.post<ImportExportPackagesResponse>(`${DOMAIN}/package-ervice-delete`, body, { headers });
+    return this.http.post<ImportExportPackagesResponse>(`${DOMAIN}/package-service-delete`, body, { headers });
   }
 
   getServicesSummary(user_id: number) {

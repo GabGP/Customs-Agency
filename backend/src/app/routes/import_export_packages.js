@@ -32,13 +32,54 @@ module.exports = (app) => {
     });
 
     // GET PACKAGE-SERVICE
-    app.post("/package-service-get", async (req, res) => {
+    app.get("/package-service-get/:tracking_number/:usuario_id", async (req, res) => {
         let connection = null;
 
         try {
             connection = await pool.getConnection();
-            const data = await connection.query(`SELECT tracking_number, paquete_id FROM exportaciones_importaciones_paquetes WHERE tracking_number = ?`,
-                [req.body.tracking_number]);
+            const data = await connection.query(`select
+                                                ei.transporte ,
+                                                ei.pais_origen ,
+                                                po.nombre_pais as nombre_pais_origen,
+                                                po.codigo_iso as codigo_iso_origen,
+                                                ei.pais_destino ,
+                                                pd.nombre_pais as nombre_pais_destino,
+                                                pd.codigo_iso as codigo_iso_destino,
+                                                p.id as paquete_id,
+                                                p.fecha_carga_sistema ,
+                                                p.descripcion ,
+                                                p.categoria ,
+                                                p.unidades ,
+                                                p.peso_kg ,
+                                                p.volumen_m3 ,
+                                                p.precio_cont_$,
+                                                ei.status_id,
+                                                sie.descripcion as status ,
+                                                p.usuario_id
+                                            from
+                                                exportaciones_importaciones ei,
+                                                exportaciones_importaciones_paquetes eip,
+                                                paquetes p,
+                                                status_imp_exp sie ,
+                                                (
+                                                select ei.tracking_number , cp.codigo_iso , cp.nombre_pais 
+                                                from exportaciones_importaciones ei , codigo_pais cp 
+                                                where ei.pais_origen = cp.id
+                                                ) as po,
+                                                (
+                                                select ei.tracking_number , cp.codigo_iso , cp.nombre_pais 
+                                                from exportaciones_importaciones ei , codigo_pais cp 
+                                                where ei.pais_destino = cp.id
+                                                ) as pd
+                                            where
+                                                eip.tracking_number = ei.tracking_number
+                                                and p.id = eip.paquete_id
+                                                and sie.id = ei.status_id 
+                                                and ei.tracking_number = po.tracking_number
+                                                and ei.tracking_number = pd.tracking_number
+                                                and eip.tracking_number = ?
+                                                and p.usuario_id = ?
+                                                ;`, [req.params.tracking_number, req.params.usuario_id]);
 
             if (data != "") {
                 res.json({
