@@ -1,0 +1,302 @@
+<app-toolbar></app-toolbar>
+
+<div id="package-view">
+
+    <div class="title">
+        Service #{{currTrackingNumber}} - Status: {{currService().status}}
+        <hr>
+    </div>
+
+    <div class="edit-message">
+        <!--check if role == admin-->
+
+        @if (currService().status_id == 1) {
+        The registration has not been approved yet. So it can still be edited.
+
+        <button (click)="changeEditState()" mat-button>
+            <mat-icon>
+                edit
+            </mat-icon>
+            Edit mode: {{(editMode)? 'ON' : 'OFF'}}
+        </button>
+        }
+        
+    </div>
+
+    @if (editMode) {
+
+    <mat-card appearance="outlined" class="package-shipping-card">
+
+        <form class="package-view-form">
+            <h2>Shipping Information</h2>
+
+            <mat-form-field class="input">
+                <mat-label>Mode of Transport</mat-label>
+                <!--these are placeholders for testing-->
+                <mat-select matInput [(ngModel)]="currService().transport" name="transport">
+                    <mat-option [value]=1>Air</mat-option>
+                    <mat-option [value]=2>Land</mat-option>
+                    <mat-option [value]=3>Water</mat-option>
+                </mat-select>
+            </mat-form-field>
+
+            <mat-form-field class="input">
+                <mat-label>Origin</mat-label>
+                <mat-select matInput [(ngModel)]="currService().country_origin" name="country_origin">
+                    @for (country of countries(); track $index) {
+                    <mat-option [value]="country.id">{{country.nombre_pais}}</mat-option>
+                    }
+                </mat-select>
+            </mat-form-field>
+
+            <mat-form-field class="input">
+                <mat-label>Destination</mat-label>
+                <mat-select matInput [(ngModel)]="currService().country_destination" name="country_destination">
+                    @for (country of countries(); track $index) {
+                    <mat-option [value]="country.id">{{country.nombre_pais}}</mat-option>
+                    }
+                </mat-select>
+            </mat-form-field>
+
+        </form>
+
+    </mat-card>
+
+    <mat-card appearance="outlined" class="package-information-card">
+
+        <div class="package-information">
+
+            <h2>Packages Information</h2>
+
+            <mat-accordion class="package-accordion">
+
+                @for (package of currPackages(); track $index) {
+
+                <mat-expansion-panel>
+                    <mat-expansion-panel-header>
+                        <mat-panel-title> Package #{{$index + 1}} </mat-panel-title>
+                        <mat-panel-description> {{package.description}} </mat-panel-description>
+                    </mat-expansion-panel-header>
+
+                    <form class="package-view-form">
+
+                        <mat-form-field hintLabel="Max 24 characters" class="input">
+                            <mat-label>Description</mat-label>
+                            <input type="text" matInput [(ngModel)]="package.description" maxlength="24"
+                                name="description" />
+                            <mat-hint align="end">{{package.description.length}}/24</mat-hint>
+                        </mat-form-field>
+
+                        <mat-form-field class="input">
+                            <mat-label>Category</mat-label>
+                            <!--these are placeholders for testing-->
+                            <mat-select matInput [(ngModel)]="package.category" name="category">
+                                <mat-option [value]=1>Books</mat-option>
+                                <mat-option [value]=2>Electronics</mat-option>
+                                <mat-option [value]=3>Food</mat-option>
+                            </mat-select>
+                        </mat-form-field>
+
+                        <mat-form-field class="input">
+                            <mat-label>Units</mat-label>
+                            <input type="number" matInput [(ngModel)]="package.units" maxlength="24" name="units" />
+                        </mat-form-field>
+
+                        <mat-form-field class="input">
+                            <mat-label>Weight (kg)</mat-label>
+                            <input type="number" matInput [(ngModel)]="package.weight" maxlength="24" name="weight" />
+                        </mat-form-field>
+
+                        <mat-form-field class="input">
+                            <mat-label>Volume (m³)</mat-label>
+                            <input type="number" matInput [(ngModel)]="package.volume" maxlength="24" name="volume" />
+                        </mat-form-field>
+
+                        <mat-form-field class="input">
+                            <mat-label>Content Price ($)</mat-label>
+                            <input type="number" matInput [(ngModel)]="package.price" maxlength="24" name="price" />
+                        </mat-form-field>
+
+                    </form>
+
+                    <mat-action-row>
+                        <button matButton (click)="removeThisPackage($index)">
+                            <mat-icon>delete</mat-icon>
+                            Remove
+                        </button>
+                    </mat-action-row>
+
+                </mat-expansion-panel>
+
+                }
+
+            </mat-accordion>
+
+        </div>
+
+        <hr>
+
+        <mat-card-actions align="end">
+            <button matButton="" (click)="addPackage()">
+                <mat-icon>add</mat-icon>
+                Add Package
+            </button>
+        </mat-card-actions>
+
+    </mat-card>
+
+    <mat-card appearance="outlined" class="bottom-card">
+
+        @if (packages.length != 0) {
+        <button mat-flat-button class="submit-button">
+            Update Registration
+        </button>
+        }
+        @else {
+        <button mat-flat-button class="submit-button" disabled>
+            Update Registration
+        </button>
+        }
+
+        <p class="cancel" (click)="goTo('services')">Cancel</p>
+
+    </mat-card>
+
+    }
+
+    @else {
+
+    <mat-card appearance="outlined" class="package-shipping-card">
+
+        <h2>Shipping Information</h2>
+
+        <div class="information">
+
+            <b>Mode of Transport</b>
+
+            <p>
+                <!--these are placeholders for testing-->
+                @switch (currService().transport) {
+                @case (1) {Air}
+                @case (2) {Land}
+                @case (3) {Water}
+                }
+
+            </p>
+
+            <b>Origin</b>
+
+            <p>
+
+                {{currService().country_name_origin}}
+
+            </p>
+
+            <b>Destination</b>
+
+            <p>
+
+                {{currService().country_name_destination}}
+
+            </p>
+
+        </div>
+
+    </mat-card>
+
+    <mat-card appearance="outlined" class="package-information-card">
+
+        <div class="package-information">
+
+            <h2>Packages Information</h2>
+
+            <mat-accordion class="package-accordion-no-edit">
+
+                @for (package of currPackages(); track $index) {
+
+                <mat-expansion-panel>
+                    <mat-expansion-panel-header>
+                        <mat-panel-title> Package #{{$index + 1}} </mat-panel-title>
+                        <mat-panel-description> {{package.description}} </mat-panel-description>
+                    </mat-expansion-panel-header>
+
+                    <b>Description</b>
+
+                    <p>
+
+                        {{package.description}}
+
+                    </p>
+
+                    <b>Category</b>
+
+                    <p>
+                        <!--these are placeholders for testing-->
+                        @switch (package.category) {
+                        @case (1) {Books}
+                        @case (2) {Electronics}
+                        @case (3) {Food}
+                        }
+
+                    </p>
+
+                    <b>Units</b>
+
+                    <p>
+
+                        {{package.units}}
+
+                    </p>
+
+                    <b>Weight (kg)</b>
+
+                    <p>
+
+                        {{package.weight}}
+
+                    </p>
+
+                    <b>Volume (m³)</b>
+
+                    <p>
+
+                        {{package.volume}}
+
+                    </p>
+
+                    <b>Content Price ($)</b>
+
+                    <p>
+
+                        {{package.price}}
+
+                    </p>
+
+                </mat-expansion-panel>
+
+                }
+
+            </mat-accordion>
+
+        </div>
+
+    </mat-card>
+
+    <mat-card appearance="outlined" class="bottom-card">
+
+        <!--check if role == admin-->
+        <!--add function to send document-->
+        @if (currService().status_id) {
+        <button mat-flat-button class="submit-button">
+            <mat-icon>check</mat-icon>
+            Aprove Registration
+        </button>
+        }
+        
+        <p class="cancel" (click)="goTo('services')">Go Back</p>
+
+    </mat-card>
+
+    }
+
+</div>

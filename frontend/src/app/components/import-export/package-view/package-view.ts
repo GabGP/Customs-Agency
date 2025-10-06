@@ -1,0 +1,369 @@
+import { Component, computed, inject } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { MatButtonModule } from '@angular/material/button';
+import { MatOptionModule } from '@angular/material/core';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatIconModule } from '@angular/material/icon';
+import { MatInputModule } from '@angular/material/input';
+import { MatRadioModule } from '@angular/material/radio';
+import { MatSelectModule } from '@angular/material/select';
+import { ActivatedRoute, Router } from '@angular/router';
+import { BackendService } from '../../../services/backend';
+import { StateService } from '../../../services/state';
+import { MatSnackBar } from '@angular/material/snack-bar';
+import { LocalService } from '../../../services/local';
+import { ToolbarComponent } from '../../toolbar/toolbar';
+import { MatCardModule } from '@angular/material/card';
+import { MatExpansionModule } from '@angular/material/expansion';
+
+@Component({
+  selector: 'app-package-registration',
+  imports: [
+    FormsModule,
+    MatFormFieldModule,
+    MatInputModule,
+    MatButtonModule,
+    MatRadioModule,
+    MatIconModule,
+    MatOptionModule,
+    MatSelectModule,
+    ToolbarComponent,
+    MatCardModule,
+    MatExpansionModule
+  ],
+  templateUrl: './package-view.html',
+  styleUrl: './package-view.scss'
+})
+export class PackageViewComponent {
+  private router = inject(Router);
+  private currRoute = inject(ActivatedRoute);
+  private backend = inject(BackendService);
+  private status = inject(StateService);
+  private snackbar = inject(MatSnackBar);
+  private local = inject(LocalService);
+
+  // SIGNAl
+  countries = computed(() => this.status.status().countries);
+  currService = computed(() => this.status.status().currService);
+  currPackages = computed(() => this.status.status().currPackages);
+
+  // Edit Mode
+
+  editMode = false;
+
+  changeEditState() {
+    this.editMode = !this.editMode;
+  }
+
+  goTo(route: string) {
+    this.router.navigateByUrl(route);
+  }
+
+  openSnackbar(message: string) {
+    this.snackbar.open(message, 'OK');
+  }
+
+  ngOnInit(): void {
+
+    this.currRoute.queryParams.subscribe(params => {
+      this.currTrackingNumber = params['tn'];
+    });
+
+    this.status.clearCountriesTable();
+    this.status.clearCurrServiceTable();
+    this.status.clearCurrPackagesTable();
+
+    this.backend.getCountriesOrderedByName().subscribe(x => {
+      //console.log(`Countries: ${JSON.stringify(x)}`);
+
+      switch (x.status) {
+        case 1:
+          console.log("ERROR! Countries couldn't be retrieved");
+          //console.log(x);
+          break;
+
+        case 2:
+          //console.log(x); // No countries
+          break;
+
+        default:
+          //console.log(x); // Success
+
+          if (x.data != null) {
+            this.status.updateCountriesTable(x.data);
+          }
+          break;
+      }
+
+    });
+
+    this.backend.getPackagesFromService(this.currTrackingNumber, this.getUserID()).subscribe(x => {
+      //console.log(`Package from Service: ${JSON.stringify(x)}`);
+
+      switch (x.status) {
+        case 1:
+          console.log("ERROR! Packages couldn't be retrieved");
+          //console.log(x);
+          break;
+
+        case 2:
+          //console.log(x); // No packages
+          break;
+
+        default:
+          //console.log(x); // Success
+
+          if (x.data != null) {
+            var newService = {
+              transport: x.data[0].transporte,
+              country_origin: x.data[0].pais_origen,
+              country_name_origin: x.data[0].nombre_pais_origen,
+              country_destination: x.data[0].pais_destino,
+              country_name_destination: x.data[0].nombre_pais_destino,
+              status_id: x.data[0].status_id,
+              status: x.data[0].status
+            };
+
+            this.status.updateCurrServiceTable(newService);
+
+            x.data.forEach(currPackage => {
+              var newPackage = {
+                package_id: currPackage.paquete_id,
+                description: currPackage.descripcion,
+                category: currPackage.categoria,
+                units: currPackage.unidades,
+                weight: currPackage.peso_kg,
+                volume: currPackage.volumen_m3,
+                price: currPackage.precio_cont_$
+              };
+
+              this.packages.push(newPackage);
+            });
+
+            this.status.updateCurrPackagesTable(this.packages);
+
+          }
+          break;
+      }
+
+    });
+
+  }
+
+  isAuthenticated() {
+    return this.local.isAuthenticated();
+  }
+
+  getUserID() {
+    const data = this.local.getCurrentUser();
+    const jsonString = data != null ? data : '{}';
+    const json = JSON.parse(jsonString);
+
+    return json.user_id != undefined ? json.user_id.valueOf() : 0;
+  }
+
+  // Packages
+
+  packages: any[] = [];
+  packageCounter: number = 1;
+
+  addPackage() {
+    var newPackage = {
+      description: "",
+      category: 0,
+      units: 0,
+      weight: 0,
+      volume: 0,
+      price: 0
+    }
+
+    this.packages.push(newPackage);
+  }
+
+  removeThisPackage(packageNumber: number) {
+    var deleteCount = 1;
+    this.packages.splice(packageNumber, deleteCount);
+  }
+
+  // Submit Registration
+
+  storedPackages: any[] = [];
+  currTrackingNumber: string = "";
+
+  transport: number = 0;
+  country_origin: string = "";
+  country_destination: string = "";
+
+  clearRegistration() {
+    this.storedPackages = [{}];
+    this.currTrackingNumber = "";
+  }
+
+  checkIfNotEmpty() {
+    var result = true;
+
+    if ((this.transport != 0) && (this.country_origin != "") && (this.country_origin != "")) {
+
+      if (this.packages.length != 0) {
+
+        this.packages.forEach(currPackage => {
+          if ((currPackage.description == "") || (currPackage.category == 0) || (currPackage.units <= 0) || (currPackage.weight <= 0) || (currPackage.volume <= 0) || (currPackage.price <= 0)) {
+            result = false;
+          }
+        });
+
+      } else {
+        result = false;
+      }
+
+    } else {
+      result = false;
+    }
+
+    return result;
+  }
+
+  storePackages() {
+
+    this.packages.forEach(currPackage => {
+
+      this.backend.addPackage(
+        this.getUserID(),
+        currPackage.description,
+        currPackage.units,
+        currPackage.weight,
+        currPackage.volume,
+        currPackage.price,
+        currPackage.category
+
+      ).subscribe(x => {
+        //console.log(`Package: ${JSON.stringify(x)}`);
+
+        switch (x.status) {
+          case 1:
+            this.openSnackbar("ERROR!");
+            break;
+
+          case 2:
+            this.openSnackbar(x.message); // Package storage failed
+            break;
+
+          default:
+            //this.openSnackbar(x.message); // Success!
+
+            var newPackage = {
+              package_id: x.data,
+              description: currPackage.description,
+              category: currPackage.category,
+              units: currPackage.units,
+              weight: currPackage.weight,
+              volume: currPackage.volume,
+              price: currPackage.price
+            };
+
+            this.storedPackages.push(newPackage);
+            break;
+        }
+
+      });
+
+    });
+
+  }
+
+  submitRegistration() {
+    var status_id = 1; // Received
+
+    if (this.checkIfNotEmpty()) {
+
+      this.clearRegistration();
+      this.storePackages();
+
+      if (this.storedPackages.length != 0) {
+
+        this.currTrackingNumber = self.crypto.randomUUID();
+
+        this.backend.addService(
+          this.currTrackingNumber,
+          this.country_origin,
+          this.country_destination,
+          status_id
+
+        ).subscribe(x => {
+          //console.log(`Registration: ${JSON.stringify(x)}`);
+
+          switch (x.status) {
+            case 1:
+              this.openSnackbar("ERROR!");
+              break;
+
+            case 2:
+              this.openSnackbar(x.message); // Service entry failed
+              break;
+
+            default:
+              this.addPackagesToService();
+              break;
+          }
+
+        });
+
+      } else {
+
+        this.openSnackbar("ERROR!");
+
+      }
+
+    } else {
+
+      this.openSnackbar("ERROR! Check your input. One or more fields are either empty or contain default values.");
+
+    }
+
+  }
+
+  addPackagesToService() {
+
+    if (this.storedPackages.length != 0) {
+
+      this.storedPackages.forEach(currPackage => {
+
+        if (currPackage != null) {
+
+          this.backend.addPackageToService(
+            this.currTrackingNumber,
+            currPackage.package_id
+
+          ).subscribe(x => {
+            //console.log(`PackagesToService: ${JSON.stringify(x)}`);
+
+            switch (x.status) {
+              case 1:
+                this.openSnackbar("ERROR!");
+                break;
+
+              case 2:
+                this.openSnackbar(x.message); // Service entry failed
+                break;
+
+              default:
+                this.openSnackbar("Registration successful!"); // Success!
+                this.goTo('import_export');
+                break;
+            }
+
+          });
+
+        }
+
+      });
+
+    } else {
+
+      this.openSnackbar("ERROR!");
+
+    }
+
+  }
+
+}

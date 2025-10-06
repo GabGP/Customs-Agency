@@ -1,0 +1,125 @@
+#package-view {
+    width: 100%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    .title {
+        margin-top: 20px;
+        width: 600px;
+
+        font-size: x-large;
+        font-weight: bold;
+
+        text-align: left;
+    }
+
+    .edit-message {
+        width: 600px;
+
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .package-shipping-card {
+        margin-top: 20px;
+        width: 600px;
+
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+
+        .information {
+            width: 400px;
+        }
+
+        .package-view-form {
+            width: 100%;
+
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+
+            .input {
+                width: 400px;
+                padding-bottom: 12px;
+            }
+        }
+
+    }
+
+    .package-information-card {
+        margin-top: 20px;
+        width: 600px;
+
+        .package-information {
+            width: 100%;
+
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+
+            .package-accordion {
+
+                .package-view-form {
+                    width: 100%;
+
+                    display: flex;
+                    flex-direction: column;
+                    align-items: center;
+                    justify-content: center;
+
+                    .input {
+                        width: 400px;
+                        padding-bottom: 12px;
+                    }
+                }
+
+            }
+
+            .package-accordion-no-edit {
+                margin-bottom: 20px;
+                width: 448px;
+
+                .information {
+                    width: 400px;
+                }
+
+            }
+
+        }
+
+        hr {
+            margin-top: 20px;
+            width: 100%;
+        }
+
+    }
+
+    .bottom-card {
+        margin-top: 20px;
+        width: 600px;
+
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+
+        .submit-button {
+            margin-top: 20px;
+            width: 400px;
+        }
+
+        .cancel {
+            text-decoration: underline;
+            cursor: pointer;
+        }
+    }
+
+}
