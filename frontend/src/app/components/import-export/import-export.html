@@ -22,7 +22,7 @@
                 <ng-container matColumnDef="tracking">
                     <th mat-header-cell *matHeaderCellDef> Tracking </th>
                     <td mat-cell *matCellDef="let element">
-                        <button matButton>
+                        <button (click)="enterPackageView(element.tracking_number)" matButton>
                             {{element.tracking_number}}
                         </button>
                     </td>

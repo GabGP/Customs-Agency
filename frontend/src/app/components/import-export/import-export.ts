@@ -8,10 +8,8 @@ import { MatInputModule } from '@angular/material/input';
 import { FormsModule } from '@angular/forms';
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { MatCardModule } from '@angular/material/card';
-import { StatusAdd } from '../status/status-add/status-add';
 import { BackendService } from '../../services/backend';
 import { StateService } from '../../services/state';
-import { ConfirmationDialog } from '../../dialogs/confirmation-dialog/confirmation-dialog';
 import { Router } from '@angular/router';
 import { LocalService } from '../../services/local';
 
@@ -114,6 +112,12 @@ export class ImportExportComponent {
 
     });
 
+  }
+
+  // Enter Package View
+
+  enterPackageView(tracking_number: string) {
+    this.goTo(`services/view?tn=${tracking_number}`);
   }
 
 }
