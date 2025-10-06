@@ -40,9 +40,9 @@ CREATE TABLE paquetes
 (
 	id INT NOT NULL AUTO_INCREMENT, 
     usuario_id INT NOT NULL,
-    descripcion VARCHAR(24) not null,
+    descripcion VARCHAR(24) NOT null,
     fecha_carga_sistema DATE,
-    unidades INT not null,
+    unidades INT NOT null,
     peso_kg INT NOT NULL,
     volumen_m3 INT NOT NULL,
     precio_cont_$ INT NOT NULL,
@@ -61,6 +61,7 @@ CREATE TABLE status_imp_exp
 CREATE TABLE exportaciones_importaciones
 (
 	tracking_number VARCHAR(16) NOT NULL,
+	transporte INT NOT NULL,
     pais_origen INT NOT NULL,
     pais_destino INT NOT NULL,
     status_id INT NOT NULL,
