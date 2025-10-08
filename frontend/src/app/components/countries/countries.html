@@ -1,4 +1,6 @@
-<app-toolbar></app-toolbar>
+@if (!isAuthenticated()) {
+    {{this.goTo('usr/login')}}
+}
 
 <div id="countries">
 

@@ -1,5 +1,4 @@
 import { Component, computed, inject } from '@angular/core';
-import { ToolbarComponent } from "../toolbar/toolbar";
 import { MatTableModule } from '@angular/material/table';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
@@ -16,7 +15,6 @@ import { LocalService } from '../../services/local';
 @Component({
   selector: 'app-import-export',
   imports: [
-    ToolbarComponent,
     MatTableModule,
     MatButtonModule,
     MatIconModule,
@@ -44,6 +42,10 @@ export class ImportExportComponent {
 
   goTo(route: string) {
     this.router.navigateByUrl(route);
+  }
+
+  isAuthenticated() {
+    return this.local.isAuthenticated();
   }
 
   getUserID() {

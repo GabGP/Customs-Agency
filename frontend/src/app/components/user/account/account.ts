@@ -10,7 +10,6 @@ import { MatSnackBar } from '@angular/material/snack-bar';
 //import { Users } from '../../models/users.model';
 import { DatePipe } from '@angular/common';
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
-import { ToolbarComponent } from '../../toolbar/toolbar';
 import { LocalService } from '../../../services/local';
 import { BackendService } from '../../../services/backend';
 
@@ -23,8 +22,7 @@ import { BackendService } from '../../../services/backend';
     MatButtonModule,
     MatRadioModule,
     MatIconModule,
-    MatDialogModule,
-    ToolbarComponent
+    MatDialogModule
   ],
   templateUrl: './account.html',
   styleUrl: './account.scss',

@@ -1,5 +1,4 @@
 import { Component, computed, inject } from '@angular/core';
-import { ToolbarComponent } from '../toolbar/toolbar';
 import { MatTableModule } from '@angular/material/table';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
@@ -12,11 +11,12 @@ import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { ConfirmationDialog } from '../../dialogs/confirmation-dialog/confirmation-dialog';
 import { MatCardModule } from '@angular/material/card';
 import { StatusAdd } from './status-add/status-add';
+import { Router } from '@angular/router';
+import { LocalService } from '../../services/local';
 
 @Component({
   selector: 'app-status',
   imports: [
-    ToolbarComponent,
     MatTableModule,
     MatButtonModule,
     MatIconModule,
@@ -34,9 +34,19 @@ export class StatusComponent {
   private backend = inject(BackendService);
   private status = inject(StateService);
   private dialog = inject(MatDialog);
+  private router = inject(Router);
+  private local = inject(LocalService);
 
   // SIGNAl
   states = computed(() => this.status.status().states);
+
+  goTo(route: string) {
+    this.router.navigateByUrl(route);
+  }
+
+  isAuthenticated() {
+    return this.local.isAuthenticated();
+  }
 
   // Table Attributes
   displayedColumns = ['code', 'status', 'edit', 'delete'];

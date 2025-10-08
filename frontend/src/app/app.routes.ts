@@ -14,7 +14,7 @@ export const routes: Routes = [
     { path: 'usr/login', component: LoginComponent },
     { path: 'usr/signup', component: SignupComponent },
     { path: 'usr/account', component: AccountComponent },
-    { path: 'overview', component: OverviewComponent },
+    { path: 'menu', component: OverviewComponent },
     { path: 'countries', component: CountriesComponent },
     { path: 'services', component: ImportExportComponent },
     { path: 'services/register', component: PackageRegistrationComponent},

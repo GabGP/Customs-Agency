@@ -12,7 +12,6 @@ import { BackendService } from '../../../services/backend';
 import { StateService } from '../../../services/state';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { LocalService } from '../../../services/local';
-import { ToolbarComponent } from '../../toolbar/toolbar';
 import { MatCardModule } from '@angular/material/card';
 import { MatExpansionModule } from '@angular/material/expansion';
 
@@ -27,7 +26,6 @@ import { MatExpansionModule } from '@angular/material/expansion';
     MatIconModule,
     MatOptionModule,
     MatSelectModule,
-    ToolbarComponent,
     MatCardModule,
     MatExpansionModule
   ],

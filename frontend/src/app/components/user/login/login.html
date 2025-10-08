@@ -1,5 +1,5 @@
 @if (isAuthenticated()) {
-{{this.goTo('overview')}}
+{{this.goTo('menu')}}
 }
 
 <div id="login-screen">
@@ -21,7 +21,8 @@
 
                 <mat-form-field class="input">
                     <mat-label>Password</mat-label>
-                    <input type="password" autocomplete="current-password" matInput [(ngModel)]="password_" maxlength="32" name="password_">
+                    <input type="password" autocomplete="current-password" matInput [(ngModel)]="password_"
+                        maxlength="32" name="password_">
                 </mat-form-field>
             </form>
 

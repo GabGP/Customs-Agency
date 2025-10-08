@@ -140,7 +140,7 @@ export class SignupComponent {
             let user_id = x.data[0].id;
             let email = x.data[0].correo;
             this.local.setCurrentUser(user_id, email);
-            this.goTo('overview');
+            this.goTo('menu');
           }
 
           break;
