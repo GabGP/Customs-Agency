@@ -39,6 +39,7 @@ export class CountriesComponent {
 
   // SIGNAl
   countries = computed(() => this.status.status().countries);
+  adminView = computed(() => this.status.status().adminView);
 
   goTo(route: string) {
     this.router.navigateByUrl(route);

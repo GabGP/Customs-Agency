@@ -7,7 +7,7 @@
         </button>
 
         <button (click)="changeView()" matButton>
-            {{(isItAdmin()? "Admin View" : "Customer View")}}
+            {{(adminView()? "Admin View" : "Customer View")}}
         </button>
     </div>
 

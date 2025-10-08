@@ -39,6 +39,7 @@ export class StatusComponent {
 
   // SIGNAl
   states = computed(() => this.status.status().states);
+  adminView = computed(() => this.status.status().adminView);
 
   goTo(route: string) {
     this.router.navigateByUrl(route);

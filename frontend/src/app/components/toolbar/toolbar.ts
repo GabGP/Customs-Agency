@@ -18,7 +18,7 @@ export class ToolbarComponent {
   private local = inject(LocalService);
 
   // Signal
-  isItAdmin = computed(() => this.status.status().isItAdmin);
+  adminView = computed(() => this.status.status().adminView);
 
   getEmail() {
     const data = this.local.getCurrentUser();
@@ -38,7 +38,7 @@ export class ToolbarComponent {
   }
 
   changeView() {
-    this.status.updateIsItAdmin(!this.isItAdmin());
+    this.status.updateAdminView(!this.adminView());
   } 
 
 }

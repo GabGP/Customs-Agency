@@ -2,6 +2,10 @@
     {{this.goTo('usr/login')}}
 }
 
+@if (!adminView()) {
+    {{this.goTo('menu')}}
+}
+
 <div id="status">
 
     <div class="title">

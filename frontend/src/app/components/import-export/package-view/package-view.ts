@@ -44,6 +44,7 @@ export class PackageViewComponent {
   countries = computed(() => this.status.status().countries);
   currService = computed(() => this.status.status().currService);
   currPackages = computed(() => this.status.status().currPackages);
+  adminView = computed(() => this.status.status().adminView);
 
   // Edit Mode
 

@@ -8,7 +8,7 @@ export interface State {
   services: any[];
   currService: any;
   currPackages: any[];
-  isItAdmin: boolean;
+  adminView: boolean;
 
 }
 
@@ -16,7 +16,7 @@ export interface State {
   providedIn: 'root'
 })
 export class StateService {
-  private _status = signal<State>({ countries: [], states: [], services: [], currService: {}, currPackages: [], isItAdmin: false }); // Default values
+  private _status = signal<State>({ countries: [], states: [], services: [], currService: {}, currPackages: [], adminView: false }); // Default values
   status = computed(() => this._status());
 
   // Countries
@@ -76,12 +76,12 @@ export class StateService {
 
   // Is it an admin?
 
-  resetIsItAdmin() {
-    this._status.set({...this.status(), isItAdmin: false}); // resets the current is it admin?
+  resetAdminView() {
+    this._status.set({...this.status(), adminView: false}); // resets the current is it admin?
   }
 
-  updateIsItAdmin(updatedIsItAdmin: boolean) {
-    this._status.set({...this.status(), isItAdmin: updatedIsItAdmin });
+  updateAdminView(updatedAdminView: boolean) {
+    this._status.set({...this.status(), adminView: updatedAdminView });
   }
 
 }

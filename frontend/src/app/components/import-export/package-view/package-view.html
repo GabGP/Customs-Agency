@@ -1,5 +1,5 @@
 @if (!isAuthenticated()) {
-    {{this.goTo('usr/login')}}
+{{this.goTo('usr/login')}}
 }
 
 <div id="package-view">
@@ -10,7 +10,7 @@
     </div>
 
     <div class="edit-message">
-        <!--check if role == admin-->
+        <!--check if role == admin or customer-->
 
         @if (currService().status_id == 1) {
         The registration has not been approved yet. So it can still be edited.
@@ -22,10 +22,11 @@
             Edit Mode: {{(editMode)? 'ON' : 'OFF'}}
         </button>
         }
-        
+
     </div>
 
     @if (editMode) {
+        <!--check if role == admin or customer-->
 
     <mat-card appearance="outlined" class="package-shipping-card">
 
@@ -284,6 +285,8 @@
 
     </mat-card>
 
+    @if (adminView()) {
+
     <mat-card appearance="outlined" class="bottom-card">
 
         <!--check if role == admin-->
@@ -294,10 +297,13 @@
             Aprove Registration
         </button>
         }
-        
+
         <p class="cancel" (click)="goTo('services')">Go Back</p>
 
     </mat-card>
+
+    }
+
 
     }
 
