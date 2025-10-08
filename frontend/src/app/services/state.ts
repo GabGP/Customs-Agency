@@ -8,6 +8,7 @@ export interface State {
   services: any[];
   currService: any;
   currPackages: any[];
+  isItAdmin: boolean;
 
 }
 
@@ -15,7 +16,7 @@ export interface State {
   providedIn: 'root'
 })
 export class StateService {
-  private _status = signal<State>({ countries: [], states: [], services: [], currService: {}, currPackages: [] }); // Default values
+  private _status = signal<State>({ countries: [], states: [], services: [], currService: {}, currPackages: [], isItAdmin: false }); // Default values
   status = computed(() => this._status());
 
   // Countries
@@ -71,6 +72,16 @@ export class StateService {
   updateCurrPackagesTable(updatedPackages: any[]) {
     this.clearCurrPackagesTable();
     this._status.set({...this.status(), currPackages: updatedPackages });
+  }
+
+  // Is it an admin?
+
+  resetIsItAdmin() {
+    this._status.set({...this.status(), isItAdmin: false}); // resets the current is it admin?
+  }
+
+  updateIsItAdmin(updatedIsItAdmin: boolean) {
+    this._status.set({...this.status(), isItAdmin: updatedIsItAdmin });
   }
 
 }

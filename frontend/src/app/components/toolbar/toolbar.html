@@ -6,8 +6,8 @@
             Customs Agency | Import - Export (EU)
         </button>
 
-        <button matButton>
-            Client View
+        <button (click)="changeView()" matButton>
+            {{(isItAdmin()? "Admin View" : "Customer View")}}
         </button>
     </div>
 

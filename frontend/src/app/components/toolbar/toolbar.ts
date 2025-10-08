@@ -17,7 +17,9 @@ export class ToolbarComponent {
   private router = inject(Router);
   private local = inject(LocalService);
 
-  
+  // Signal
+  isItAdmin = computed(() => this.status.status().isItAdmin);
+
   getEmail() {
     const data = this.local.getCurrentUser();
     const jsonString = (data != null)? data : "{}";
@@ -26,7 +28,6 @@ export class ToolbarComponent {
     return (json.email != undefined)? json.email : "";
   }
     
-
   logout() {
     //this.status.logout();
     this.local.removeCurrentUser();
@@ -35,5 +36,9 @@ export class ToolbarComponent {
   goTo(route: string) {
     this.router.navigateByUrl(route);
   }
+
+  changeView() {
+    this.status.updateIsItAdmin(!this.isItAdmin());
+  } 
 
 }
