@@ -9,10 +9,11 @@
         <hr>
     </div>
 
+    @if (currService().status_id == 1) {
+
     <div class="edit-message">
         <!--check if role == admin or customer-->
 
-        @if (currService().status_id == 1) {
         The registration has not been approved yet. So it can still be edited.
 
         <button (click)="changeEditState()" mat-button>
@@ -21,12 +22,13 @@
             </mat-icon>
             Edit Mode: {{(editMode)? 'ON' : 'OFF'}}
         </button>
-        }
 
     </div>
 
+    }
+
     @if (editMode) {
-        <!--check if role == admin or customer-->
+    <!--check if role == admin or customer-->
 
     <mat-card appearance="outlined" class="package-shipping-card">
 
