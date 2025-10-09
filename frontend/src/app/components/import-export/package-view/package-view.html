@@ -287,16 +287,16 @@
 
     </mat-card>
 
-    @if (adminView()) {
+    @if (adminView() && (currService().status_id == 1)) {
 
     <mat-card appearance="outlined" class="bottom-card">
 
         <!--check if role == admin-->
         <!--add function to send document-->
         @if (currService().status_id) {
-        <button mat-flat-button class="submit-button">
+        <button mat-flat-button (click)="approveRegistration()" class="submit-button">
             <mat-icon>check</mat-icon>
-            Aprove Registration
+            Approve Registration
         </button>
         }
 
@@ -305,7 +305,6 @@
     </mat-card>
 
     }
-
 
     }
 
