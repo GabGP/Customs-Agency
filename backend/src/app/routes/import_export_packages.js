@@ -120,7 +120,7 @@ module.exports = (app) => {
 
             res.json({
                 status: 0,
-                message: "Package srvice has been deleted!"
+                message: "Package service has been deleted!"
             });
 
         } catch (error) {
