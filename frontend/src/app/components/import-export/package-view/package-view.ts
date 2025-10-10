@@ -47,6 +47,9 @@ export class PackageViewComponent {
   currPackages = computed(() => this.status.status().currPackages);
   adminView = computed(() => this.status.status().adminView);
 
+  transportAPI: any[] = [];
+  categoriesAPI: any[] = [];
+
   // Edit Mode
 
   editMode = false;
@@ -146,6 +149,32 @@ export class PackageViewComponent {
 
           }
           break;
+      }
+
+    });
+
+    this.backend.getTransports().subscribe(x => {
+      //console.log(`Transports: ${JSON.stringify(x)}`);
+
+      if (x != null) {
+        //console.log(x);
+        this.transportAPI = x;   
+
+      } else {
+        console.log("ERROR! Mode of transport couldn't be retrieved");
+      }
+
+    });
+
+    this.backend.getCategories().subscribe(x => {
+      //console.log(`Categories: ${JSON.stringify(x)}`);
+
+      if (x != null) {
+        //console.log(x);
+        this.categoriesAPI = x;        
+
+      } else {
+        console.log("ERROR! Categories couldn't be retrieved");
       }
 
     });

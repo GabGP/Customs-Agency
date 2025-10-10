@@ -5,12 +5,12 @@
 <div id="package-view">
 
     <div class="title">
-        Service #{{currTrackingNumber}} 
+        Service #{{currTrackingNumber}}
         <hr>
         <p class="status">Status: {{currService().status}}</p>
     </div>
-    
-    
+
+
 
     <!-- -1 = Registration Received -->
     @if (currService().status_id == -1) {
@@ -41,11 +41,10 @@
 
             <mat-form-field class="input">
                 <mat-label>Mode of Transport</mat-label>
-                <!--these are placeholders for testing-->
                 <mat-select matInput [(ngModel)]="currService().transport" name="transport">
-                    <mat-option [value]=1>Air</mat-option>
-                    <mat-option [value]=2>Land</mat-option>
-                    <mat-option [value]=3>Water</mat-option>
+                    @for (currTransport of transportAPI; track $index) {
+                    <mat-option [value]="currTransport.idTransporte">{{currTransport.Nombre}}</mat-option>
+                    }
                 </mat-select>
             </mat-form-field>
 
@@ -98,11 +97,12 @@
 
                         <mat-form-field class="input">
                             <mat-label>Category</mat-label>
-                            <!--these are placeholders for testing-->
                             <mat-select matInput [(ngModel)]="package.category" name="category">
-                                <mat-option [value]=1>Books</mat-option>
-                                <mat-option [value]=2>Electronics</mat-option>
-                                <mat-option [value]=3>Food</mat-option>
+                                @for (currCategory of categoriesAPI; track $index) {
+                                <mat-option [value]="currCategory.idCategoria">
+                                    {{currCategory.Nombre}} {{currCategory.Impuesto * 100}}%
+                                </mat-option>
+                                }
                             </mat-select>
                         </mat-form-field>
 
@@ -184,11 +184,13 @@
             <b>Mode of Transport</b>
 
             <p>
-                <!--these are placeholders for testing-->
-                @switch (currService().transport) {
-                @case (1) {Air}
-                @case (2) {Land}
-                @case (3) {Water}
+
+                @for (currTransport of transportAPI; track $index) {
+
+                @if (currService().transport == currTransport.idTransporte) {
+                {{currTransport.Nombre}}
+                }
+
                 }
 
             </p>
@@ -240,11 +242,13 @@
                     <b>Category</b>
 
                     <p>
-                        <!--these are placeholders for testing-->
-                        @switch (package.category) {
-                        @case (1) {Books}
-                        @case (2) {Electronics}
-                        @case (3) {Food}
+
+                        @for (currCategory of categoriesAPI; track $index) {
+
+                        @if (package.category == currCategory.idCategoria) {
+                        {{currCategory.Nombre}} {{currCategory.Impuesto * 100}}%
+                        }
+
                         }
 
                     </p>

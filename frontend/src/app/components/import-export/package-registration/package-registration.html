@@ -1,5 +1,5 @@
 @if (!isAuthenticated()) {
-    {{this.goTo('usr/login')}}
+{{this.goTo('usr/login')}}
 }
 
 <div id="package-registration">
@@ -18,9 +18,9 @@
                 <mat-label>Mode of Transport</mat-label>
                 <!--these are placeholders for testing-->
                 <mat-select matInput [(ngModel)]="transport" name="transport">
-                    <mat-option [value]=1>Air</mat-option>
-                    <mat-option [value]=2>Land</mat-option>
-                    <mat-option [value]=3>Water</mat-option>
+                    @for (currTransport of transportAPI; track $index) {
+                    <mat-option [value]="currTransport.idTransporte">{{currTransport.Nombre}}</mat-option>
+                    }
                 </mat-select>
             </mat-form-field>
 
@@ -73,11 +73,10 @@
 
                         <mat-form-field class="input">
                             <mat-label>Category</mat-label>
-                            <!--these are placeholders for testing-->
                             <mat-select matInput [(ngModel)]="package.category" name="category">
-                                <mat-option [value]=1>Books</mat-option>
-                                <mat-option [value]=2>Electronics</mat-option>
-                                <mat-option [value]=3>Food</mat-option>
+                                @for (currCategory of categoriesAPI; track $index) {
+                                <mat-option [value]="currCategory.idCategoria">{{currCategory.Nombre}} {{currCategory.Impuesto * 100}}%</mat-option>
+                                }
                             </mat-select>
                         </mat-form-field>
 
@@ -132,14 +131,14 @@
     <mat-card appearance="outlined" class="bottom-card">
 
         @if (packages.length != 0) {
-            <button mat-flat-button (click)="submitRegistration()" class="submit-button">
-                Submit Registration
-            </button>
+        <button mat-flat-button (click)="submitRegistration()" class="submit-button">
+            Submit Registration
+        </button>
         }
         @else {
-            <button mat-flat-button (click)="submitRegistration()" class="submit-button" disabled>
-                Submit Registration
-            </button>
+        <button mat-flat-button (click)="submitRegistration()" class="submit-button" disabled>
+            Submit Registration
+        </button>
         }
 
         <p class="cancel" (click)="goTo('services')">Cancel</p>

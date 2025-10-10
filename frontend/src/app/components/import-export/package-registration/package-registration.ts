@@ -42,6 +42,10 @@ export class PackageRegistrationComponent {
   // SIGNAl
   countries = computed(() => this.status.status().countries);
 
+  transportAPI: any[] = [];
+  categoriesAPI: any[] = [];
+
+
   goTo(route: string) {
     this.router.navigateByUrl(route);
   }
@@ -72,6 +76,32 @@ export class PackageRegistrationComponent {
             this.status.updateCountriesTable(x.data);
           }
           break;
+      }
+
+    });
+
+    this.backend.getTransports().subscribe(x => {
+      //console.log(`Transports: ${JSON.stringify(x)}`);
+
+      if (x != null) {
+        //console.log(x);
+        this.transportAPI = x;   
+
+      } else {
+        console.log("ERROR! Mode of transport couldn't be retrieved");
+      }
+
+    });
+
+    this.backend.getCategories().subscribe(x => {
+      //console.log(`Categories: ${JSON.stringify(x)}`);
+
+      if (x != null) {
+        //console.log(x);
+        this.categoriesAPI = x;        
+
+      } else {
+        console.log("ERROR! Categories couldn't be retrieved");
       }
 
     });
