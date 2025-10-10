@@ -197,7 +197,7 @@ export class BackendService {
     return this.http.post<ImportExportResponse>(`${DOMAIN}/service-get`, body, { headers });
   }
 
-  updateService(status_id: number, tracking_number: string) {
+  updateServiceStatus(status_id: number, tracking_number: string) {
     let headers = this.getHeaders();
 
     let body = {
@@ -249,6 +249,30 @@ export class BackendService {
     let body = { "usuario_id": user_id };
 
     return this.http.post<ImportExportPackagesResponse>(`${DOMAIN}/services-summary`, body, { headers });
+  }
+
+  ////////////////////////////////
+  // API
+  ////////////////////////////////
+
+  // SAT
+
+  getTransports() {
+    let headers = this.getHeaders();
+
+    return this.http.get<any>('http://26.219.226.168/SAT/API/ListadoTransportes.php', { headers });
+  }
+
+  getCategories() {
+    let headers = this.getHeaders();
+
+    return this.http.get<any>('http://26.219.226.168/SAT/API/ListadoCategorias.php', { headers });
+  }
+
+  submitDUCA(body: any) {
+    let headers = this.getHeaders();
+
+    return this.http.post<any>('http://26.219.226.168:80/SAT/API/RecepcionDuca.php', body, { headers });
   }
 
 }

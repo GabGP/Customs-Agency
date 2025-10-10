@@ -14,6 +14,7 @@ import { MatSnackBar } from '@angular/material/snack-bar';
 import { LocalService } from '../../../services/local';
 import { MatCardModule } from '@angular/material/card';
 import { MatExpansionModule } from '@angular/material/expansion';
+import { DatePipe } from '@angular/common';
 
 @Component({
   selector: 'app-package-registration',
@@ -117,8 +118,10 @@ export class PackageViewComponent {
               transport: x.data[0].transporte,
               country_origin: x.data[0].pais_origen,
               country_name_origin: x.data[0].nombre_pais_origen,
+              country_iso_code_origin: x.data[0].codigo_iso_origen,
               country_destination: x.data[0].pais_destino,
               country_name_destination: x.data[0].nombre_pais_destino,
+              country_iso_code_destination: x.data[0].codigo_iso_destino,
               status_id: x.data[0].status_id,
               status: x.data[0].status
             };
@@ -184,7 +187,7 @@ export class PackageViewComponent {
     this.packages.splice(packageNumber, deleteCount);
   }
 
-  // Submit Registration
+  // Update Registration
 
   storedPackages: any[] = [];
   currTrackingNumber: string = "";
@@ -362,6 +365,83 @@ export class PackageViewComponent {
       this.openSnackbar("ERROR!");
 
     }
+
+  }
+
+  // Approve Registration
+
+  approveRegistration() {
+    const CUSTOMS_ID = "522165433216";
+    const COUNTRY_ISSUED = "DE";
+    var currDateTime = new Date();
+    const DATE_ISSUED = new DatePipe("en-US").transform(currDateTime, 'yMMdd');
+
+    var message = {
+      "Encabezado": {
+        "idAgenteAduanero": CUSTOMS_ID,
+        "PaisEmision": COUNTRY_ISSUED,
+        "fecha_emision": DATE_ISSUED,
+        "Aduana_Origen": this.currService().country_name_origin,
+        "Aduana_Destino": this.currService().country_name_destination,
+        "DUI": 0,
+        "ModoTransporte": this.currService().transport,
+        "PaisProcedencia": this.currService().country_iso_code_origin,
+        "PaisDestino": this.currService().country_iso_code_destination
+      },
+      "Detalle": new Array<{}>
+    }
+
+    this.currPackages().forEach(currPackage => {
+      var currContent = {
+        "DescripcionMercancia": currPackage.description,
+        "CategoriaMercancia": currPackage.category,
+        "Unidades": currPackage.units,
+        "PesoKG": currPackage.weight,
+        "ValorMercancia": currPackage.price,
+        "Volumen": currPackage.volume
+      }
+
+      message.Detalle.push(currContent);
+    });
+
+    //console.log(message);
+
+    this.backend.submitDUCA(message).subscribe(x => {
+      //console.log(`PackagesToService: ${JSON.stringify(x)}`);
+
+      switch (x.status) {
+
+        case 1:
+          this.openSnackbar(x.message); // Submission failed
+          break;
+
+        default:
+          this.openSnackbar("Submission successful!"); // Success!
+          // Change status to DUCA submitted
+
+          this.backend.updateServiceStatus(2, this.currTrackingNumber).subscribe(x => {
+            //console.log(`PackagesToService: ${JSON.stringify(x)}`);
+
+            switch (x.status) {
+              case 1:
+                this.openSnackbar("ERROR! Status change not possible.");
+                break;
+
+              case 2:
+                this.openSnackbar("Status change failed!"); // Status change failed
+                break;
+
+              default:
+                // Success!
+                this.goTo("services");
+                break;
+            }
+
+          });
+          break;
+      }
+
+    });
 
   }
 
