@@ -8,5 +8,6 @@ require("./app/routes/roles")(app);
 require("./app/routes/users")(app);
 
 const port = 3333;
+const host = "localhost"
 
-app.listen(port, () => console.log(`listening on http://localhost:${port}`));
+app.listen(port, () => console.log(`listening on http://${host}:${port}`));
