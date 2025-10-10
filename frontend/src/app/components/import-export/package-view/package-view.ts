@@ -419,7 +419,7 @@ export class PackageViewComponent {
           this.openSnackbar("Submission successful!"); // Success!
           // Change status to DUCA submitted
 
-          this.backend.updateServiceStatus(2, this.currTrackingNumber).subscribe(x => {
+          this.backend.updateServiceStatus(200, this.currTrackingNumber).subscribe(x => {
             //console.log(`PackagesToService: ${JSON.stringify(x)}`);
 
             switch (x.status) {

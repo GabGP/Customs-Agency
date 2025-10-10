@@ -5,11 +5,15 @@
 <div id="package-view">
 
     <div class="title">
-        Service #{{currTrackingNumber}} - Status: {{currService().status}}
+        Service #{{currTrackingNumber}} 
         <hr>
+        <p class="status">Status: {{currService().status}}</p>
     </div>
+    
+    
 
-    @if (currService().status_id == 1) {
+    <!-- -1 = Registration Received -->
+    @if (currService().status_id == -1) {
 
     <div class="edit-message">
         <!--check if role == admin or customer-->
@@ -287,7 +291,7 @@
 
     </mat-card>
 
-    @if (adminView() && (currService().status_id == 1)) {
+    @if (adminView() && (currService().status_id == -1)) {
 
     <mat-card appearance="outlined" class="bottom-card">
 

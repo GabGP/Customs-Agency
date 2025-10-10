@@ -200,7 +200,7 @@ export class PackageRegistrationComponent {
   }
 
   submitRegistration() {
-    var status_id = 1; // Received
+    var status_id = -1; // Registration Received
 
     if (this.checkIfNotEmpty()) {
 
