@@ -42,7 +42,7 @@
             <mat-form-field class="input">
                 <mat-label>Mode of Transport</mat-label>
                 <mat-select matInput [(ngModel)]="currService().transport" name="transport">
-                    @for (currTransport of transportAPI; track $index) {
+                    @for (currTransport of transportAPI(); track $index) {
                     <mat-option [value]="currTransport.idTransporte">{{currTransport.Nombre}}</mat-option>
                     }
                 </mat-select>
@@ -98,7 +98,7 @@
                         <mat-form-field class="input">
                             <mat-label>Category</mat-label>
                             <mat-select matInput [(ngModel)]="package.category" name="category">
-                                @for (currCategory of categoriesAPI; track $index) {
+                                @for (currCategory of categoriesAPI(); track $index) {
                                 <mat-option [value]="currCategory.idCategoria">
                                     {{currCategory.Nombre}} {{currCategory.Impuesto * 100}}%
                                 </mat-option>
@@ -167,7 +167,7 @@
         </button>
         }
 
-        <p class="cancel" (click)="goTo('services')">Cancel</p>
+        <p class="cancel" (click)="changeEditState()">Cancel</p>
 
     </mat-card>
 
@@ -185,7 +185,7 @@
 
             <p>
 
-                @for (currTransport of transportAPI; track $index) {
+                @for (currTransport of transportAPI(); track $index) {
 
                 @if (currService().transport == currTransport.idTransporte) {
                 {{currTransport.Nombre}}
@@ -243,7 +243,7 @@
 
                     <p>
 
-                        @for (currCategory of categoriesAPI; track $index) {
+                        @for (currCategory of categoriesAPI(); track $index) {
 
                         @if (package.category == currCategory.idCategoria) {
                         {{currCategory.Nombre}} {{currCategory.Impuesto * 100}}%
@@ -295,12 +295,11 @@
 
     </mat-card>
 
-    @if (adminView() && (currService().status_id == -1)) {
-
     <mat-card appearance="outlined" class="bottom-card">
 
+        @if (adminView() && (currService().status_id == -1)) {
+
         <!--check if role == admin-->
-        <!--add function to send document-->
         @if (currService().status_id) {
         <button mat-flat-button (click)="approveRegistration()" class="submit-button">
             <mat-icon>check</mat-icon>
@@ -308,11 +307,11 @@
         </button>
         }
 
+        }
+
         <p class="cancel" (click)="goTo('services')">Go Back</p>
 
     </mat-card>
-
-    }
 
     }
 

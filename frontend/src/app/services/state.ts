@@ -9,6 +9,8 @@ export interface State {
   currService: any;
   currPackages: any[];
   adminView: boolean;
+  transportAPI: any[];
+  categoriesAPI: any[];
 
 }
 
@@ -16,72 +18,103 @@ export interface State {
   providedIn: 'root'
 })
 export class StateService {
-  private _status = signal<State>({ countries: [], states: [], services: [], currService: {}, currPackages: [], adminView: false }); // Default values
+  private _status = signal<State>({
+    countries: [],
+    states: [],
+    services: [],
+    currService: {},
+    currPackages: [],
+    adminView: false,
+    transportAPI: [],
+    categoriesAPI: []
+  }); // Default values
   status = computed(() => this._status());
 
   // Countries
 
   clearCountriesTable() {
-    this._status.set({...this.status(), countries: []}); // clears the countries
+    this._status.set({ ...this.status(), countries: [] }); // clears the countries
   }
 
   updateCountriesTable(updatedCountries: Countries[]) {
     this.clearCountriesTable();
-    this._status.set({...this.status(), countries: updatedCountries });
+    this._status.set({ ...this.status(), countries: updatedCountries });
   }
 
   // Status
 
   clearStatesTable() {
-    this._status.set({...this.status(), states: []}); // clears the status
+    this._status.set({ ...this.status(), states: [] }); // clears the status
   }
 
   updateStatesTable(updatedStates: ImportExportStatus[]) {
     this.clearStatesTable();
-    this._status.set({...this.status(), states: updatedStates });
+    this._status.set({ ...this.status(), states: updatedStates });
   }
 
   // Services
 
   clearServicesTable() {
-    this._status.set({...this.status(), services: []}); // clears the services
+    this._status.set({ ...this.status(), services: [] }); // clears the services
   }
 
   updateServicesTable(updatedServices: any[]) {
     this.clearServicesTable();
-    this._status.set({...this.status(), services: updatedServices });
+    this._status.set({ ...this.status(), services: updatedServices });
   }
 
   // Current Service
 
   clearCurrServiceTable() {
-    this._status.set({...this.status(), currService: {}}); // clears the current service
+    this._status.set({ ...this.status(), currService: {} }); // clears the current service
   }
 
   updateCurrServiceTable(updatedService: any) {
     this.clearCurrServiceTable();
-    this._status.set({...this.status(), currService: updatedService });
+    this._status.set({ ...this.status(), currService: updatedService });
   }
 
   // Current Packages
 
   clearCurrPackagesTable() {
-    this._status.set({...this.status(), currPackages: []}); // clears the current packages
+    this._status.set({ ...this.status(), currPackages: [] }); // clears the current packages
   }
 
   updateCurrPackagesTable(updatedPackages: any[]) {
     this.clearCurrPackagesTable();
-    this._status.set({...this.status(), currPackages: updatedPackages });
+    this._status.set({ ...this.status(), currPackages: updatedPackages });
   }
 
   // Is it an admin?
 
   resetAdminView() {
-    this._status.set({...this.status(), adminView: false}); // resets the current is it admin?
+    this._status.set({ ...this.status(), adminView: false }); // resets the current is it admin?
   }
 
   updateAdminView(updatedAdminView: boolean) {
-    this._status.set({...this.status(), adminView: updatedAdminView });
+    this._status.set({ ...this.status(), adminView: updatedAdminView });
+  }
+
+  // Transport API
+
+  clearTransportAPI() {
+    this._status.set({ ...this.status(), transportAPI: [] }); // clears the current transport API
+  }
+
+  updateTransportAPI(updatedTransportAPI: any[]) {
+    this.clearTransportAPI();
+    this._status.set({ ...this.status(), transportAPI: updatedTransportAPI });
+  }
+
+  // Categories API
+
+  clearCategoriesAPI() {
+    this._status.set({ ...this.status(), transportAPI: [] }); // clears the current transport API
+  }
+
+  updateCategoriesAPI(updatedCategoriesAPI: any[]) {
+    this.clearCategoriesAPI();
+    this._status.set({ ...this.status(), categoriesAPI: updatedCategoriesAPI });
   }
 
 }

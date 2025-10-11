@@ -47,8 +47,8 @@ export class PackageViewComponent {
   currPackages = computed(() => this.status.status().currPackages);
   adminView = computed(() => this.status.status().adminView);
 
-  transportAPI: any[] = [];
-  categoriesAPI: any[] = [];
+  transportAPI = computed(() => this.status.status().transportAPI);
+  categoriesAPI = computed(() => this.status.status().categoriesAPI);
 
   // Edit Mode
 
@@ -158,7 +158,7 @@ export class PackageViewComponent {
 
       if (x != null) {
         //console.log(x);
-        this.transportAPI = x;   
+        this.status.updateTransportAPI(x); 
 
       } else {
         console.log("ERROR! Mode of transport couldn't be retrieved");
@@ -171,7 +171,7 @@ export class PackageViewComponent {
 
       if (x != null) {
         //console.log(x);
-        this.categoriesAPI = x;        
+        this.status.updateCategoriesAPI(x);     
 
       } else {
         console.log("ERROR! Categories couldn't be retrieved");
