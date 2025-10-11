@@ -79,6 +79,22 @@
 
     }
 
+    .total-card {
+        margin-top: 20px;
+        width: 600px;
+
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+
+        .information {
+            width: 400px;
+            text-align: end;
+        }
+
+    }
+
     .bottom-card {
         margin-top: 20px;
         width: 600px;

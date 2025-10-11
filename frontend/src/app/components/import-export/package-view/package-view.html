@@ -154,6 +154,34 @@
 
     </mat-card>
 
+    <mat-card appearance="outlined" class="total-card">
+
+        <h2>Estimated Price</h2>
+
+        <div class="information">
+
+            @for (package of currPackages(); track $index) {
+
+            @for (currCategory of categoriesAPI(); track $index) {
+
+            @if (package.category == currCategory.idCategoria) {
+            <p>Package: {{package.description}} - ${{(package.price * currCategory.Impuesto).toFixed(2)}} USD</p>
+            }
+
+            }
+
+            }
+
+            <hr>
+
+            <p>
+                Total - ${{getEstimatedTotal()}} USD
+            </p>
+
+        </div>
+
+    </mat-card>
+
     <mat-card appearance="outlined" class="bottom-card">
 
         @if (packages.length != 0) {
@@ -290,6 +318,34 @@
                 }
 
             </mat-accordion>
+
+        </div>
+
+    </mat-card>
+
+    <mat-card appearance="outlined" class="total-card">
+
+        <h2>Estimated Price</h2>
+
+        <div class="information">
+
+            @for (package of currPackages(); track $index) {
+
+            @for (currCategory of categoriesAPI(); track $index) {
+
+            @if (package.category == currCategory.idCategoria) {
+            <p>Package: {{package.description}} - ${{(package.price * currCategory.Impuesto).toFixed(2)}} USD</p>
+            }
+
+            }
+
+            }
+
+            <hr>
+
+            <p>
+                Total - ${{getEstimatedTotal()}} USD
+            </p>
 
         </div>
 

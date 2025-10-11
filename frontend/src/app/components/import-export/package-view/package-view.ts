@@ -474,4 +474,22 @@ export class PackageViewComponent {
 
   }
 
+  getEstimatedTotal() {
+    var result = 0;
+
+    this.currPackages().forEach(currPackage => {
+      this.categoriesAPI().forEach(currCategory => {
+        
+        if (currPackage.category == currCategory.idCategoria) {
+          
+          result = result + currPackage.price * currCategory.Impuesto;
+
+        }
+
+      });
+    });
+
+    return result.toFixed(2);
+  }
+
 }

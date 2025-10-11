@@ -41,10 +41,8 @@ export class PackageRegistrationComponent {
 
   // SIGNAl
   countries = computed(() => this.status.status().countries);
-
-  transportAPI: any[] = [];
-  categoriesAPI: any[] = [];
-
+  transportAPI = computed(() => this.status.status().transportAPI);
+  categoriesAPI = computed(() => this.status.status().categoriesAPI);
 
   goTo(route: string) {
     this.router.navigateByUrl(route);
@@ -85,7 +83,7 @@ export class PackageRegistrationComponent {
 
       if (x != null) {
         //console.log(x);
-        this.transportAPI = x;   
+        this.status.updateTransportAPI(x);
 
       } else {
         console.log("ERROR! Mode of transport couldn't be retrieved");
@@ -98,7 +96,7 @@ export class PackageRegistrationComponent {
 
       if (x != null) {
         //console.log(x);
-        this.categoriesAPI = x;        
+        this.status.updateCategoriesAPI(x);     
 
       } else {
         console.log("ERROR! Categories couldn't be retrieved");
@@ -322,6 +320,24 @@ export class PackageRegistrationComponent {
 
     }
 
+  }
+  
+  getEstimatedTotal() {
+    var result = 0;
+
+    this.packages.forEach(currPackage => {
+      this.categoriesAPI().forEach(currCategory => {
+        
+        if (currPackage.category == currCategory.idCategoria) {
+          
+          result = result + currPackage.price * currCategory.Impuesto;
+
+        }
+
+      });
+    });
+
+    return result.toFixed(2);
   }
 
 }
