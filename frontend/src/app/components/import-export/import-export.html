@@ -22,7 +22,7 @@
 
                 <!-- Tracking Nr. Column -->
                 <ng-container matColumnDef="tracking">
-                    <th mat-header-cell *matHeaderCellDef> Tracking </th>
+                    <th mat-header-cell *matHeaderCellDef> Tracking Nr. </th>
                     <td mat-cell *matCellDef="let element">
                         <button (click)="enterPackageView(element.tracking_number)" matButton>
                             {{element.tracking_number}}
@@ -40,9 +40,19 @@
                     </td>
                 </ng-container>
 
+                <!-- Export or Import Column -->
+                <ng-container matColumnDef="type">
+                    <th mat-header-cell *matHeaderCellDef> Type </th>
+                    <td mat-cell *matCellDef="let element">
+
+                        {{element.packages_count}}
+
+                    </td>
+                </ng-container>
+
                 <!-- Origin Column -->
                 <ng-container matColumnDef="origin">
-                    <th mat-header-cell *matHeaderCellDef> Origin </th>
+                    <th mat-header-cell *matHeaderCellDef><mat-icon>flight_takeoff</mat-icon></th>
                     <td mat-cell *matCellDef="let element">
 
                         {{element.pais_origen}}
@@ -52,7 +62,7 @@
 
                 <!-- Destination Column -->
                 <ng-container matColumnDef="destination">
-                    <th mat-header-cell *matHeaderCellDef> Destination </th>
+                    <th mat-header-cell *matHeaderCellDef><mat-icon>flight_land</mat-icon></th>
                     <td mat-cell *matCellDef="let element">
                         {{element.pais_destino}}
                     </td>

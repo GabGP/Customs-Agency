@@ -38,7 +38,7 @@ export class ImportExportComponent {
   services = computed(() => this.status.status().services);
 
   // Table Attributes
-  displayedColumns = ['tracking', 'packages', 'origin', 'destination', 'status'];
+  displayedColumns = ['tracking', 'packages', 'type', 'origin', 'destination', 'status'];
 
   goTo(route: string) {
     this.router.navigateByUrl(route);
