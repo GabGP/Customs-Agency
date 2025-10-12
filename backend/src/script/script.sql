@@ -36,7 +36,7 @@ CREATE TABLE usuarios
 	documento_id INT NOT NULL, -- DUI
     telefono INT NOT NULL,
     correo VARCHAR(16) NOT NULL,
-    codigo VARCHAR(16) NOT NULL,
+    codigo CHAR(64) NOT NULL,
     rol INT NOT NULL,
     UNIQUE(documento_id), 
     UNIQUE(correo),
