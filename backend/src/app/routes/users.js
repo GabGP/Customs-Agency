@@ -81,15 +81,15 @@ module.exports = (app) => {
     });
 
     // GET USER INFO
-    app.post("/account", async (req, res) => {
+    app.post("/account-information", async (req, res) => {
         let connection = null;
 
         try {
             connection = await pool.getConnection();
             const data = await connection.query(`SELECT id, nombre, apellido, pais, documento_id, telefono, correo, codigo, rol
                                                 FROM usuarios
-                                                WHERE correo = ?`,
-                                                [req.body.correo]
+                                                WHERE id = ?`,
+                [req.body.user_id]
             );
 
             if (data != "") {
@@ -121,7 +121,7 @@ module.exports = (app) => {
     });
 
     // UPDATE ACCOUNT INFORMATION
-    app.post("/account-information", async (req, res) => {
+    app.post("/account-update", async (req, res) => {
         let connection = null;
 
         try {
@@ -182,13 +182,13 @@ module.exports = (app) => {
 
         try {
             connection = await pool.getConnection();
-                
+
             if (req.body.password_ != "") {
                 await connection.query("UPDATE usuarios SET correo = ?, codigo = SHA2(?, 256) WHERE id = ?",
-                [req.body.correo, req.body.codigo, req.body.id]);
+                    [req.body.correo, req.body.codigo, req.body.id]);
             } else {
                 await connection.query("UPDATE usuarios SET correo = ? WHERE id = ?",
-                [req.body.email, req.body.user_id]);
+                    [req.body.email, req.body.user_id]);
             }
 
             res.json({

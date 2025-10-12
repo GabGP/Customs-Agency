@@ -92,6 +92,14 @@ export class BackendService {
     return this.http.post<UsersResponse>(`${DOMAIN}/auth`, body, { headers });
   }
 
+  getUserInformation(user_id: number) {
+    let headers = this.getHeaders();
+
+    let body = { "id": user_id };
+
+    return this.http.post<UsersResponse>(`${DOMAIN}/account-information`, body, { headers });
+  }
+
   // STATUS
 
   addStatus(status_id: number, description: string) {
@@ -176,13 +184,15 @@ export class BackendService {
 
   // IMPORT EXPORT
 
-  addService(tracking_number: string, country_origin: string, country_destination: string, status_id: number) {
+  addService(tracking_number: string, document_id: number, country_origin: string, country_destination: string, service_type: number, status_id: number) {
     let headers = this.getHeaders();
 
     let body = {
       "tracking_number": tracking_number,
+      "documento_id": document_id,
       "pais_origen": country_origin,
       "pais_destino": country_destination,
+      "exp_imp": service_type,
       "status_id": status_id
     };
 
