@@ -38,7 +38,9 @@ module.exports = (app) => {
         try {
             connection = await pool.getConnection();
             const data = await connection.query(`select
+                                                ei.documento_id ,
                                                 ei.transporte ,
+                                                ei.exp_imp,
                                                 ei.pais_origen ,
                                                 po.nombre_pais as nombre_pais_origen,
                                                 po.codigo_iso as codigo_iso_origen,

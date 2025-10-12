@@ -118,7 +118,9 @@ export class PackageViewComponent {
 
           if (x.data != null) {
             var newService = {
+              document_id: x.data[0].documento_id,
               transport: x.data[0].transporte,
+              service_type: x.data[0].exp_imp,
               country_origin: x.data[0].pais_origen,
               country_name_origin: x.data[0].nombre_pais_origen,
               country_iso_code_origin: x.data[0].codigo_iso_origen,
@@ -222,6 +224,7 @@ export class PackageViewComponent {
   currTrackingNumber: string = "";
 
   transport: number = 0;
+  service_type: number = 1; // Default: Import 
   country_origin: string = "";
   country_destination: string = "";
 
@@ -316,8 +319,10 @@ export class PackageViewComponent {
 
         this.backend.addService(
           this.currTrackingNumber,
+          0,
           this.country_origin,
           this.country_destination,
+          this.service_type,
           status_id
 
         ).subscribe(x => {

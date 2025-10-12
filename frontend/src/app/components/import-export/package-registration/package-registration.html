@@ -15,13 +15,12 @@
             <h2>Service Information</h2>
 
             <mat-radio-group [(ngModel)]="service_type" (change)="clearCountries()" name="service-type">
-                <mat-radio-button [value]="1" >Export</mat-radio-button>
-                <mat-radio-button [value]="2">Import</mat-radio-button>
+                <mat-radio-button [value]="0">Export</mat-radio-button>
+                <mat-radio-button [value]="1">Import</mat-radio-button>
             </mat-radio-group>
 
             <mat-form-field class="input">
                 <mat-label>Mode of Transport</mat-label>
-                <!--these are placeholders for testing-->
                 <mat-select matInput [(ngModel)]="transport" name="transport">
                     @for (currTransport of transportAPI(); track $index) {
                     <mat-option [value]="currTransport.idTransporte">{{currTransport.Nombre}}</mat-option>
@@ -33,7 +32,7 @@
                 <mat-label>Origin</mat-label>
                 <mat-select matInput [(ngModel)]="country_origin" name="country_origin">
 
-                    @if (service_type == 1) {
+                    @if (service_type == 0) {
                     <mat-option [value]="1">Victor</mat-option>
                     <mat-option [value]="2">Emely</mat-option>
                     <mat-option [value]="3">David</mat-option>
@@ -52,7 +51,7 @@
                 <mat-label>Destination</mat-label>
                 <mat-select matInput [(ngModel)]="country_destination" name="country_destination">
 
-                    @if (service_type == 2) {
+                    @if (service_type == 1) {
                     <mat-option [value]="1">Victor</mat-option>
                     <mat-option [value]="2">Emely</mat-option>
                     <mat-option [value]="3">David</mat-option>

@@ -13,7 +13,8 @@
 
 
     <!-- -1 = Registration Received -->
-    @if (currService().status_id == -1) {
+     <!-- currService().status_id == -1 -->
+    @if (false) {
 
     <div class="edit-message">
         <!--check if role == admin or customer-->
@@ -37,7 +38,20 @@
     <mat-card appearance="outlined" class="package-shipping-card">
 
         <form class="package-view-form">
-            <h2>Shipping Information</h2>
+            <h2>Service Information</h2>
+
+            <b>Document ID</b>
+
+            <p>
+
+                {{currService().document_id}}
+
+            </p>
+
+            <mat-radio-group [(ngModel)]="currService().service_type" name="service-type" disabled>
+                <mat-radio-button [value]="0">Export</mat-radio-button>
+                <mat-radio-button [value]="1">Import</mat-radio-button>
+            </mat-radio-group>
 
             <mat-form-field class="input">
                 <mat-label>Mode of Transport</mat-label>
@@ -50,20 +64,56 @@
 
             <mat-form-field class="input">
                 <mat-label>Origin</mat-label>
+
+                @if (currService().service_type == 0) {
+                <mat-select matInput [(ngModel)]="currService().country_origin" name="country_origin" disabled>
+
+                    <mat-option [value]="1">Victor</mat-option>
+                    <mat-option [value]="2">Emely</mat-option>
+                    <mat-option [value]="3">David</mat-option>
+                </mat-select>
+
+                }
+
+                @else {
+
                 <mat-select matInput [(ngModel)]="currService().country_origin" name="country_origin">
+
                     @for (country of countries(); track $index) {
                     <mat-option [value]="country.id">{{country.nombre_pais}}</mat-option>
                     }
+
                 </mat-select>
+
+                }
+
             </mat-form-field>
 
             <mat-form-field class="input">
                 <mat-label>Destination</mat-label>
+
+                @if (currService().service_type == 1) {
+                <mat-select matInput [(ngModel)]="currService().country_destination" name="country_destination" disabled>
+
+                    <mat-option [value]="1">Victor</mat-option>
+                    <mat-option [value]="2">Emely</mat-option>
+                    <mat-option [value]="3">David</mat-option>
+                </mat-select>
+
+                }
+
+                @else {
+
                 <mat-select matInput [(ngModel)]="currService().country_destination" name="country_destination">
+
                     @for (country of countries(); track $index) {
                     <mat-option [value]="country.id">{{country.nombre_pais}}</mat-option>
                     }
+
                 </mat-select>
+
+                }
+
             </mat-form-field>
 
         </form>
@@ -205,9 +255,31 @@
 
     <mat-card appearance="outlined" class="package-shipping-card">
 
-        <h2>Shipping Information</h2>
+        <h2>Service Information</h2>
 
         <div class="information">
+
+            <b>Document ID</b>
+
+            <p>
+
+                {{currService().document_id}}
+
+            </p>
+
+            <b>Service Type</b>
+
+            <p>
+
+                @if (currService().service_type == 0) {
+                Export
+                }
+
+                @else {
+                Import
+                }
+
+            </p>
 
             <b>Mode of Transport</b>
 
