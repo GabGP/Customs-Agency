@@ -12,7 +12,12 @@
     <mat-card appearance="outlined" class="package-registration-card">
 
         <form class="package-registration-form">
-            <h2>Shipping Information</h2>
+            <h2>Service Information</h2>
+
+            <mat-radio-group [(ngModel)]="service_type" (change)="clearCountries()" name="service-type">
+                <mat-radio-button [value]="1" >Export</mat-radio-button>
+                <mat-radio-button [value]="2">Import</mat-radio-button>
+            </mat-radio-group>
 
             <mat-form-field class="input">
                 <mat-label>Mode of Transport</mat-label>
@@ -27,8 +32,18 @@
             <mat-form-field class="input">
                 <mat-label>Origin</mat-label>
                 <mat-select matInput [(ngModel)]="country_origin" name="country_origin">
+
+                    @if (service_type == 1) {
+                    <mat-option [value]="1">Victor</mat-option>
+                    <mat-option [value]="2">Emely</mat-option>
+                    <mat-option [value]="3">David</mat-option>
+
+                    }
+
+                    @else {
                     @for (country of countries(); track $index) {
                     <mat-option [value]="country.id">{{country.nombre_pais}}</mat-option>
+                    }
                     }
                 </mat-select>
             </mat-form-field>
@@ -36,8 +51,18 @@
             <mat-form-field class="input">
                 <mat-label>Destination</mat-label>
                 <mat-select matInput [(ngModel)]="country_destination" name="country_destination">
+
+                    @if (service_type == 2) {
+                    <mat-option [value]="1">Victor</mat-option>
+                    <mat-option [value]="2">Emely</mat-option>
+                    <mat-option [value]="3">David</mat-option>
+
+                    }
+
+                    @else {
                     @for (country of countries(); track $index) {
                     <mat-option [value]="country.id">{{country.nombre_pais}}</mat-option>
+                    }
                     }
                 </mat-select>
             </mat-form-field>
@@ -75,7 +100,8 @@
                             <mat-label>Category</mat-label>
                             <mat-select matInput [(ngModel)]="package.category" name="category">
                                 @for (currCategory of categoriesAPI(); track $index) {
-                                <mat-option [value]="currCategory.idCategoria">{{currCategory.Nombre}} {{currCategory.Impuesto * 100}}%</mat-option>
+                                <mat-option [value]="currCategory.idCategoria">{{currCategory.Nombre}}
+                                    {{currCategory.Impuesto * 100}}%</mat-option>
                                 }
                             </mat-select>
                         </mat-form-field>

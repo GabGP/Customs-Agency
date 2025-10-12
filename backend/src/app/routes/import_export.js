@@ -9,8 +9,8 @@ module.exports = (app) => {
         try {
             connection = await pool.getConnection();
             await connection.query(
-                "INSERT INTO exportaciones_importaciones (tracking_number, pais_origen, pais_destino, status_id) VALUES (?, ?, ?, ?)",
-                [req.body.tracking_number, req.body.pais_origen, req.body.pais_destino, req.body.status_id]);
+                "INSERT INTO exportaciones_importaciones (tracking_number, documento_id, exp_imp, pais_origen, pais_destino, status_id) VALUES (?, ?, ?, ?, ?, ?)",
+                [req.body.tracking_number, req.body.document_id, req.body.service_type, req.body.pais_origen, req.body.pais_destino, req.body.status_id]);
 
             res.json({
                 status: 0,
@@ -37,7 +37,7 @@ module.exports = (app) => {
 
         try {
             connection = await pool.getConnection();
-            const data = await connection.query(`SELECT tracking_number, pais_origen, pais_destino, status_id FROM exportaciones_importaciones WHERE tracking_number = ?`, 
+            const data = await connection.query(`SELECT tracking_number, documento_id, exp_imp, pais_origen, pais_destino, status_id FROM exportaciones_importaciones WHERE tracking_number = ?`, 
                 [req.body.tracking_number]);
 
             if (data != "") {

@@ -96,7 +96,7 @@ export class PackageRegistrationComponent {
 
       if (x != null) {
         //console.log(x);
-        this.status.updateCategoriesAPI(x);     
+        this.status.updateCategoriesAPI(x);
 
       } else {
         console.log("ERROR! Categories couldn't be retrieved");
@@ -146,13 +146,20 @@ export class PackageRegistrationComponent {
   storedPackages: any[] = [];
   currTrackingNumber: string = "";
 
+  documentID = 0;
   transport: number = 0;
+  service_type: number = 1; // Default: Import 
   country_origin: string = "";
   country_destination: string = "";
 
   clearRegistration() {
     this.storedPackages = [{}];
     this.currTrackingNumber = "";
+  }
+
+  clearCountries() {
+    this.country_origin = "";
+    this.country_destination = "";
   }
 
   checkIfNotEmpty() {
@@ -179,7 +186,36 @@ export class PackageRegistrationComponent {
     return result;
   }
 
+  getDocumentID() {
+    var result = false;
+
+    this.backend.getUserInformation(this.getUserID()).subscribe(x => {
+
+      switch (x.status) {
+        case 1:
+          //this.openSnackbar("ERROR!");
+          break;
+
+        case 2:
+          //this.openSnackbar(x.message); // User 
+          break;
+
+        default:
+
+          if (x.data != null) {
+            this.documentID = x.data[0].id;
+            result = true;
+          }
+
+          break;
+      }
+
+    });
+    return result;
+  }
+
   storePackages() {
+    var result = false;
 
     this.packages.forEach(currPackage => {
 
@@ -218,6 +254,7 @@ export class PackageRegistrationComponent {
             };
 
             this.storedPackages.push(newPackage);
+            result = true;
             break;
         }
 
@@ -225,6 +262,7 @@ export class PackageRegistrationComponent {
 
     });
 
+    return result;
   }
 
   submitRegistration() {
@@ -233,41 +271,54 @@ export class PackageRegistrationComponent {
     if (this.checkIfNotEmpty()) {
 
       this.clearRegistration();
-      this.storePackages();
 
-      if (this.storedPackages.length != 0) {
+      if (this.getDocumentID()) {
 
-        this.currTrackingNumber = self.crypto.randomUUID();
+        if (this.storePackages()) {
 
-        this.backend.addService(
-          this.currTrackingNumber,
-          this.country_origin,
-          this.country_destination,
-          status_id
+          if (this.storedPackages.length != 0) {
 
-        ).subscribe(x => {
-          //console.log(`Registration: ${JSON.stringify(x)}`);
+            this.currTrackingNumber = self.crypto.randomUUID();
 
-          switch (x.status) {
-            case 1:
-              this.openSnackbar("ERROR!");
-              break;
+            this.backend.addService(
+              this.currTrackingNumber,
+              0,
+              this.country_origin,
+              this.country_destination,
+              this.service_type,
+              status_id
 
-            case 2:
-              this.openSnackbar(x.message); // Service entry failed
-              break;
+            ).subscribe(x => {
+              //console.log(`Registration: ${JSON.stringify(x)}`);
 
-            default:
-              this.addPackagesToService();
-              break;
+              switch (x.status) {
+                case 1:
+                  this.openSnackbar("ERROR!");
+                  break;
+
+                case 2:
+                  this.openSnackbar(x.message); // Service entry failed
+                  break;
+
+                default:
+                  this.addPackagesToService();
+                  break;
+              }
+
+            });
+
+          } else {
+
+            this.openSnackbar("ERROR! There are no packages to store.");
+
           }
 
-        });
+        } else {
+          this.openSnackbar("ERROR! Package storage failed.");
+        }
 
       } else {
-
-        this.openSnackbar("ERROR!");
-
+        this.openSnackbar("ERROR! Document ID retrieval failed.");
       }
 
     } else {
@@ -321,15 +372,15 @@ export class PackageRegistrationComponent {
     }
 
   }
-  
+
   getEstimatedTotal() {
     var result = 0;
 
     this.packages.forEach(currPackage => {
       this.categoriesAPI().forEach(currCategory => {
-        
+
         if (currPackage.category == currCategory.idCategoria) {
-          
+
           result = result + currPackage.price * currCategory.Impuesto;
 
         }
