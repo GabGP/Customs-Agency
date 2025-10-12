@@ -25,7 +25,7 @@
                 <mat-form-field class="input">
                     <mat-label>Country</mat-label>
                     <mat-select matInput [(ngModel)]="country_id" name="country">
-                        @for (country of countries(); track country) {
+                        @for (country of countries(); track $index) {
                         <mat-option [value]="country.id">{{country.nombre_pais}}</mat-option>
                         }
                     </mat-select>

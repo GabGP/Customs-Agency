@@ -49,7 +49,7 @@ export class LoginComponent {
     this.backend.authUser(this.email, this.password_).subscribe(x => {
       //console.log(`User: ${JSON.stringify(x)}`);
 
-      this.clearData();
+      //this.clearData();
 
       switch (x.status) {
         case 1:

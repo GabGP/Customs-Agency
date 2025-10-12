@@ -122,7 +122,7 @@ export class SignupComponent {
     ).subscribe(x => {
       //console.log(`User: ${JSON.stringify(x)}`);
 
-      this.clearData();
+      //this.clearData();
 
       switch (x.status) {
         case 1:
@@ -134,14 +134,19 @@ export class SignupComponent {
           break;
 
         default:
-          this.openSnackbar(x.message); // Success
 
-          if (x.data != null) {
-            let user_id = x.data[0].id;
-            let email = x.data[0].correo;
-            this.local.setCurrentUser(user_id, email);
-            this.goTo('menu');
-          }
+          /* Authenticate User */
+          this.backend.authUser(this.email, this.password_).subscribe(y => {
+            //console.log(`User: ${JSON.stringify(y)}`);
+
+            /* if data is not null, then it logs in and goes to /menu/ */
+            if (y.data != null) {
+              var user_id = y.data[0].id;
+              this.local.setCurrentUser(user_id, this.email);
+              this.openSnackbar(x.message); // Success
+              this.goTo('menu');
+            }
+          });
 
           break;
       }
