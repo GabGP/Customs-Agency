@@ -1,5 +1,5 @@
 @if (!isAuthenticated()) {
-    {{this.goTo('usr/login')}}
+{{this.goTo('usr/login')}}
 }
 
 <div id="import-export">
@@ -45,7 +45,13 @@
                     <th mat-header-cell *matHeaderCellDef> Type </th>
                     <td mat-cell *matCellDef="let element">
 
-                        {{element.packages_count}}
+                        @if (element.service_type == 0) {
+                        Export
+                        }
+
+                        @else {
+                        Import
+                        }
 
                     </td>
                 </ng-container>

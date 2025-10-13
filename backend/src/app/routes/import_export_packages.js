@@ -146,7 +146,7 @@ module.exports = (app) => {
         try {
             connection = await pool.getConnection();
             const data = await connection.query(
-                `select ei.tracking_number , count(p.id) as packages_count, po.codigo_iso as pais_origen, pd.codigo_iso as pais_destino , sie.descripcion as status
+                `select ei.tracking_number , count(p.id) as packages_count, ei.exp_imp , po.codigo_iso as pais_origen, pd.codigo_iso as pais_destino , sie.descripcion as status
                 from exportaciones_importaciones ei, exportaciones_importaciones_paquetes eip, paquetes p, status_imp_exp sie ,
                 (
                     select ei.tracking_number , cp.codigo_iso 
@@ -174,6 +174,7 @@ module.exports = (app) => {
                 var newJSON = {
                     tracking_number: element.tracking_number,
                     packages_count: Number(element.packages_count),
+                    service_type: element.exp_imp,
                     pais_origen: element.pais_origen,
                     pais_destino: element.pais_destino,
                     status: element.status
