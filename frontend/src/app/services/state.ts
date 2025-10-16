@@ -9,6 +9,7 @@ export interface State {
   currService: any;
   currPackages: any[];
   adminView: boolean;
+  userRole: number;
   transportAPI: any[];
   categoriesAPI: any[];
 
@@ -25,6 +26,7 @@ export class StateService {
     currService: {},
     currPackages: [],
     adminView: false,
+    userRole: 2,
     transportAPI: [],
     categoriesAPI: []
   }); // Default values
@@ -93,6 +95,16 @@ export class StateService {
 
   updateAdminView(updatedAdminView: boolean) {
     this._status.set({ ...this.status(), adminView: updatedAdminView });
+  }
+
+  // Define user role
+
+  resetUserRole() {
+    this._status.set({ ...this.status(), userRole: 2 }); // resets the user role
+  }
+
+  updateUserRole(updatedUserRole: number) {
+    this._status.set({ ...this.status(), userRole: updatedUserRole });
   }
 
   // Transport API

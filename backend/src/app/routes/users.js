@@ -86,10 +86,10 @@ module.exports = (app) => {
 
         try {
             connection = await pool.getConnection();
-            const data = await connection.query(`SELECT id, nombre, apellido, pais, documento_id, telefono, correo, codigo, rol
+            const data = await connection.query(`SELECT id, nombre, apellido, pais, documento_id, telefono, correo, rol
                                                 FROM usuarios
                                                 WHERE id = ?`,
-                [req.body.user_id]
+                [req.body.id]
             );
 
             if (data != "") {

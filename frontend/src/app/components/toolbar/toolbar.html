@@ -6,9 +6,12 @@
             Customs Agency | Import - Export (EU)
         </button>
 
+        @if (userRole() == 1) {
         <button (click)="changeView()" matButton>
             {{(adminView()? "Admin View" : "Customer View")}}
         </button>
+        }
+
     </div>
 
     <div class="right" [mat-menu-trigger-for]="menu">
