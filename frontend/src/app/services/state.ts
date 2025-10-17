@@ -121,7 +121,7 @@ export class StateService {
   // Categories API
 
   clearCategoriesAPI() {
-    this._status.set({ ...this.status(), transportAPI: [] }); // clears the current transport API
+    this._status.set({ ...this.status(), categoriesAPI: [] }); // clears the current transport API
   }
 
   updateCategoriesAPI(updatedCategoriesAPI: any[]) {
