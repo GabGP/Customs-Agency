@@ -2,7 +2,7 @@ import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { CountriesResponse, ImportExportPackagesResponse, ImportExportResponse, ImportExportStatusResponse, PackagesResponse, UsersResponse } from '../models/response.model';
 
-const DOMAIN = "http://localhost:3333"
+const DOMAIN = "http://26.94.87.242:3333"
 
 @Injectable({
   providedIn: 'root'
