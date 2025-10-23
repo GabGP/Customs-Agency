@@ -164,7 +164,8 @@ module.exports = (app) => {
                 and ei.tracking_number = po.tracking_number
                 and ei.tracking_number = pd.tracking_number
                 and p.usuario_id = ?
-                group by ei.tracking_number ;`,
+                group by ei.tracking_number 
+                order by sie.descripcion asc;`,
                 [req.body.usuario_id]);
 
 
