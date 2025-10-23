@@ -13,12 +13,22 @@
         font-weight: bold;
 
         text-align: left;
-        
+
     }
 
-    .register-packages-button {
+    .actions-bar {
         width: 600px;
+
+        display: flex;
+        justify-content: space-between;
+
+        .register-packages-button {
+            margin-right: 12px;
+            width: 100%;
+        }
+
     }
+
 
     .import-export-card {
         margin-top: 20px;

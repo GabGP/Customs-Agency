@@ -9,10 +9,19 @@
         <hr>
     </div>
 
-    <button mat-stroked-button (click)="goTo('services/register')" class="register-packages-button">
-        <mat-icon>app_registration</mat-icon>
-        Register Packages
-    </button>
+    <div class="actions-bar">
+
+        <button mat-stroked-button (click)="goTo('services/register')" class="register-packages-button">
+            <mat-icon>app_registration</mat-icon>
+            Register Packages
+        </button>
+
+        <button mat-stroked-button (click)="refreshTable()">
+            <mat-icon>refresh</mat-icon>
+            Refresh
+        </button>
+
+    </div>
 
     <mat-card appearance="outlined" class="import-export-card">
 
