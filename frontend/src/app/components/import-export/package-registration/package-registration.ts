@@ -280,6 +280,45 @@ export class PackageRegistrationComponent {
 
             this.currTrackingNumber = self.crypto.randomUUID();
 
+            // Export
+            if (this.service_type == 0) {
+
+              switch (this.country_origin) {
+                case 'Victor':
+
+                  break;
+
+                case 'Emely':
+
+                  break;
+
+                case 'David':
+
+                  break;
+
+              }
+
+              // Import
+            } else if (this.service_type == 1) {
+
+              switch (this.country_destination) {
+                case 'Victor':
+
+                  break;
+
+                case 'Emely':
+
+                  break;
+
+                case 'David':
+
+                  break;
+
+              }
+
+            }
+
+            // This is a placeholder until we define who works with who.
             this.backend.addService(
               this.currTrackingNumber,
               0,
