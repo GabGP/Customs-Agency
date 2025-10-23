@@ -36,6 +36,7 @@ export class ImportExportComponent {
 
   // Signal
   services = computed(() => this.status.status().services);
+  adminView = computed(() => this.status.status().adminView);
 
   // Table Attributes
   displayedColumns = ['tracking', 'packages', 'type', 'origin', 'destination', 'status'];
@@ -60,29 +61,59 @@ export class ImportExportComponent {
 
     this.status.clearServicesTable();
 
-    this.backend.getServicesSummary(this.getUserID()).subscribe(x => {
-      //console.log(`States: ${JSON.stringify(x)}`);
+    if (this.adminView()) {
 
-      switch (x.status) {
-        case 1:
-          console.log("ERROR! Services couldn't be retrieved");
-          //console.log(x);
-          break;
+      this.backend.getServicesSummaryAdmin().subscribe(x => {
+        //console.log(`States: ${JSON.stringify(x)}`);
 
-        case 2:
-          //console.log(x); // No services
-          break;
+        switch (x.status) {
+          case 1:
+            console.log("ERROR! Services couldn't be retrieved");
+            //console.log(x);
+            break;
 
-        default:
-          //console.log(x); // Success
+          case 2:
+            //console.log(x); // No services
+            break;
 
-          if (x.data != null) {
-            this.status.updateServicesTable(x.data);
-          }
-          break;
-      }
+          default:
+            //console.log(x); // Success
 
-    });
+            if (x.data != null) {
+              this.status.updateServicesTable(x.data);
+            }
+            break;
+        }
+
+      });
+
+    } else {
+
+      this.backend.getServicesSummary(this.getUserID()).subscribe(x => {
+        //console.log(`States: ${JSON.stringify(x)}`);
+
+        switch (x.status) {
+          case 1:
+            console.log("ERROR! Services couldn't be retrieved");
+            //console.log(x);
+            break;
+
+          case 2:
+            //console.log(x); // No services
+            break;
+
+          default:
+            //console.log(x); // Success
+
+            if (x.data != null) {
+              this.status.updateServicesTable(x.data);
+            }
+            break;
+        }
+
+      });
+
+    }
 
   }
 
@@ -90,31 +121,59 @@ export class ImportExportComponent {
 
   refreshTable() {
 
-    this.backend.getStates().subscribe(x => {
-      //console.log(`Status: ${JSON.stringify(x)}`);
+    if (this.adminView()) {
 
-      switch (x.status) {
-        case 1:
-          console.log("ERROR! States couldn't be retrieved");
-          //console.log(x);
-          this.status.clearStatesTable(); // Clear
-          break;
+      this.backend.getServicesSummaryAdmin().subscribe(x => {
+        //console.log(`States: ${JSON.stringify(x)}`);
 
-        case 2:
-          //console.log(x); // No tasks
-          this.status.clearStatesTable(); // Clear
-          break;
+        switch (x.status) {
+          case 1:
+            console.log("ERROR! Services couldn't be retrieved");
+            //console.log(x);
+            break;
 
-        default:
-          //console.log(x); // Success
+          case 2:
+            //console.log(x); // No services
+            break;
 
-          if (x.data != null) {
-            this.status.updateServicesTable(x.data);
-          }
-          break;
-      }
+          default:
+            //console.log(x); // Success
 
-    });
+            if (x.data != null) {
+              this.status.updateServicesTable(x.data);
+            }
+            break;
+        }
+
+      });
+
+    } else {
+
+      this.backend.getServicesSummary(this.getUserID()).subscribe(x => {
+        //console.log(`States: ${JSON.stringify(x)}`);
+
+        switch (x.status) {
+          case 1:
+            console.log("ERROR! Services couldn't be retrieved");
+            //console.log(x);
+            break;
+
+          case 2:
+            //console.log(x); // No services
+            break;
+
+          default:
+            //console.log(x); // Success
+
+            if (x.data != null) {
+              this.status.updateServicesTable(x.data);
+            }
+            break;
+        }
+
+      });
+
+    }
 
   }
 

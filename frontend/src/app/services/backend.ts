@@ -261,6 +261,12 @@ export class BackendService {
     return this.http.post<ImportExportPackagesResponse>(`${DOMAIN}/services-summary`, body, { headers });
   }
 
+  getServicesSummaryAdmin() {
+    let headers = this.getHeaders();
+
+    return this.http.get<ImportExportPackagesResponse>(`${DOMAIN}/services-summary-admin`, { headers });
+  }
+
   ////////////////////////////////
   // API
   ////////////////////////////////
