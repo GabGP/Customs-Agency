@@ -208,12 +208,13 @@ export class BackendService {
 
   // Service Creation
 
-  addService(tracking_number: string, document_id: number, country_origin: string, country_destination: string, service_type: number, status_id: number) {
+  addService(tracking_number: string, document_id: number, transport: number, country_origin: string, country_destination: string, service_type: number, status_id: number) {
     let headers = this.getHeaders();
 
     let body = {
       "tracking_number": tracking_number,
       "documento_id": document_id,
+      "transporte": transport,
       "exp_imp": service_type,
       "pais_origen": country_origin,
       "pais_destino": country_destination,

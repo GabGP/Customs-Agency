@@ -296,6 +296,7 @@ export class PackageRegistrationComponent {
                       this.backend.addService(
                         this.currTrackingNumber,
                         this.documentID,
+                        this.transport,
                         this.country_origin,
                         this.country_destination,
                         this.service_type,
