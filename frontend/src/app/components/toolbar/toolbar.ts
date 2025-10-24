@@ -72,6 +72,10 @@ export class ToolbarComponent {
 
           if (x.data != null) {
             this.status.updateUserRole(x.data[0].rol)
+
+            if (this.userRole() == 1) {
+              this.changeView();
+            }
           }
           break;
       }
