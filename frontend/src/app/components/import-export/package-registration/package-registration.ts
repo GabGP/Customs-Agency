@@ -13,7 +13,8 @@ import { StateService } from '../../../services/state';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { LocalService } from '../../../services/local';
 import { MatCardModule } from '@angular/material/card';
-import { MatExpansionModule } from '@angular/material/expansion';
+import { MatExpansionModule } from '@angular/material/expansion'
+import Randomstring from 'randomstring';
 
 @Component({
   selector: 'app-package-registration',
@@ -186,85 +187,6 @@ export class PackageRegistrationComponent {
     return result;
   }
 
-  getDocumentID() {
-    var result = false;
-
-    this.backend.getUserInformation(this.getUserID()).subscribe(x => {
-
-      switch (x.status) {
-        case 1:
-          //this.openSnackbar("ERROR!");
-          break;
-
-        case 2:
-          //this.openSnackbar(x.message); // User 
-          break;
-
-        default:
-
-          if (x.data != null) {
-            this.documentID = x.data[0].id;
-            result = true;
-          }
-
-          break;
-      }
-
-    });
-    return result;
-  }
-
-  storePackages() {
-    var result = false;
-
-    this.packages.forEach(currPackage => {
-
-      this.backend.addPackage(
-        this.getUserID(),
-        currPackage.description,
-        currPackage.units,
-        currPackage.weight,
-        currPackage.volume,
-        currPackage.price,
-        currPackage.category
-
-      ).subscribe(x => {
-        //console.log(`Package: ${JSON.stringify(x)}`);
-
-        switch (x.status) {
-          case 1:
-            this.openSnackbar("ERROR!");
-            break;
-
-          case 2:
-            this.openSnackbar(x.message); // Package storage failed
-            break;
-
-          default:
-            //this.openSnackbar(x.message); // Success!
-
-            var newPackage = {
-              package_id: x.data,
-              description: currPackage.description,
-              category: currPackage.category,
-              units: currPackage.units,
-              weight: currPackage.weight,
-              volume: currPackage.volume,
-              price: currPackage.price
-            };
-
-            this.storedPackages.push(newPackage);
-            result = true;
-            break;
-        }
-
-      });
-
-    });
-
-    return result;
-  }
-
   submitRegistration() {
     var status_id = -1; // Registration Received
 
@@ -272,93 +194,149 @@ export class PackageRegistrationComponent {
 
       this.clearRegistration();
 
-      if (this.getDocumentID()) {
+      this.backend.getUserInformation(this.getUserID()).subscribe(x => {
 
-        if (this.storePackages()) {
+        switch (x.status) {
+          case 1:
+            this.openSnackbar("ERROR! Document ID retrieval failed.");
+            break;
 
-          if (this.storedPackages.length != 0) {
+          case 2:
+            this.openSnackbar(x.message); // User 
+            break;
 
-            this.currTrackingNumber = self.crypto.randomUUID();
+          default:
 
-            // Export
-            if (this.service_type == 0) {
-
-              switch (this.country_origin) {
-                case 'Victor':
-
-                  break;
-
-                case 'Emely':
-
-                  break;
-
-                case 'David':
-
-                  break;
-
-              }
-
-              // Import
-            } else if (this.service_type == 1) {
-
-              switch (this.country_destination) {
-                case 'Victor':
-
-                  break;
-
-                case 'Emely':
-
-                  break;
-
-                case 'David':
-
-                  break;
-
-              }
-
+            if (x.data != null) {
+              this.documentID = x.data[0].documento_id;
             }
 
-            // This is a placeholder until we define who works with who.
-            this.backend.addService(
-              this.currTrackingNumber,
-              0,
-              this.country_origin,
-              this.country_destination,
-              this.service_type,
-              status_id
+            this.packages.forEach(currPackage => {
 
-            ).subscribe(x => {
-              //console.log(`Registration: ${JSON.stringify(x)}`);
+              this.backend.addPackage(
+                this.getUserID(),
+                currPackage.description,
+                currPackage.units,
+                currPackage.weight,
+                currPackage.volume,
+                currPackage.price,
+                currPackage.category
 
-              switch (x.status) {
-                case 1:
-                  this.openSnackbar("ERROR!");
-                  break;
+              ).subscribe(x => {
+                //console.log(`Package: ${JSON.stringify(x)}`);
 
-                case 2:
-                  this.openSnackbar(x.message); // Service entry failed
-                  break;
+                switch (x.status) {
+                  case 1:
+                    this.openSnackbar("ERROR! Package storage failed.");
+                    break;
 
-                default:
-                  this.addPackagesToService();
-                  break;
-              }
+                  case 2:
+                    this.openSnackbar(x.message); // Package storage failed
+                    break;
+
+                  default:
+                    this.openSnackbar(x.message); // Success!
+
+                    var newPackage = {
+                      package_id: x.data,
+                      description: currPackage.description,
+                      category: currPackage.category,
+                      units: currPackage.units,
+                      weight: currPackage.weight,
+                      volume: currPackage.volume,
+                      price: currPackage.price
+                    };
+
+                    this.storedPackages.push(newPackage);
+
+                    if (this.storedPackages.length != 0) {
+
+                      this.currTrackingNumber = this.generateRandomString(16);
+                      console.log(this.currTrackingNumber);
+
+                      // Export
+                      if (this.service_type == 0) {
+
+                        switch (this.country_origin) {
+                          case 'Francia':
+
+                            break;
+
+                          case 'Belgica':
+
+                            break;
+
+                          case 'David':
+
+                            break;
+
+                        }
+
+                        // Import
+                      } else if (this.service_type == 1) {
+
+                        switch (this.country_destination) {
+                          case 'Francia':
+
+                            break;
+
+                          case 'Belgica':
+
+                            break;
+
+                          case 'David':
+
+                            break;
+
+                        }
+
+                      }
+
+                      // This is a placeholder until we define who works with who.
+                      this.backend.addService(
+                        this.currTrackingNumber,
+                        this.documentID,
+                        this.country_origin,
+                        this.country_destination,
+                        this.service_type,
+                        status_id
+
+                      ).subscribe(x => {
+                        console.log(`Registration: ${JSON.stringify(x)}`);
+
+                        switch (x.status) {
+                          case 1:
+                            this.openSnackbar("ERROR!");
+                            break;
+
+                          case 2:
+                            this.openSnackbar(x.message); // Service entry failed
+                            break;
+
+                          default:
+                            this.addPackagesToService();
+                            break;
+                        }
+
+                      });
+
+                    } else {
+
+                      this.openSnackbar("ERROR! There are no packages to store.");
+
+                    }
+
+                    break;
+                }
+
+              });
 
             });
 
-          } else {
-
-            this.openSnackbar("ERROR! There are no packages to store.");
-
-          }
-
-        } else {
-          this.openSnackbar("ERROR! Package storage failed.");
+            break;
         }
 
-      } else {
-        this.openSnackbar("ERROR! Document ID retrieval failed.");
-      }
+      });
 
     } else {
 
@@ -394,7 +372,7 @@ export class PackageRegistrationComponent {
 
               default:
                 this.openSnackbar("Registration successful!"); // Success!
-                this.goTo('import_export');
+                this.goTo('services');
                 break;
             }
 
@@ -428,6 +406,13 @@ export class PackageRegistrationComponent {
     });
 
     return result.toFixed(2);
+  }
+
+  generateRandomString(length: number): string {
+    const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+    const array = new Uint8Array(length);
+    window.crypto.getRandomValues(array);
+    return Array.from(array, byte => chars[byte % chars.length]).join('');
   }
 
 }

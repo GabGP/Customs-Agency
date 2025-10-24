@@ -214,9 +214,9 @@ export class BackendService {
     let body = {
       "tracking_number": tracking_number,
       "documento_id": document_id,
+      "exp_imp": service_type,
       "pais_origen": country_origin,
       "pais_destino": country_destination,
-      "exp_imp": service_type,
       "status_id": status_id
     };
 
