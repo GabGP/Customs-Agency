@@ -170,6 +170,12 @@ export class BackendService {
 
   // IMPORT EXPORT PACKAGES
 
+  getPackagesFromServiceAdmin(tracking_number: string) {
+    let headers = this.getHeaders();
+
+    return this.http.get<ImportExportPackagesResponse>(`${DOMAIN}/package-service-get-admin/${tracking_number}`, { headers });
+  }
+
   getPackagesFromService(tracking_number: string, user_id: number) {
     let headers = this.getHeaders();
 

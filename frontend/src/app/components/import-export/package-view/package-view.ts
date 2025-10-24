@@ -100,7 +100,9 @@ export class PackageViewComponent {
 
     });
 
-    this.backend.getPackagesFromService(this.currTrackingNumber, this.getUserID()).subscribe(x => {
+    if (this.adminView()) {
+
+      this.backend.getPackagesFromServiceAdmin(this.currTrackingNumber).subscribe(x => {
       //console.log(`Package from Service: ${JSON.stringify(x)}`);
 
       switch (x.status) {
@@ -154,6 +156,67 @@ export class PackageViewComponent {
       }
 
     });
+      
+    } else {
+
+      this.backend.getPackagesFromService(this.currTrackingNumber, this.getUserID()).subscribe(x => {
+      //console.log(`Package from Service: ${JSON.stringify(x)}`);
+
+      switch (x.status) {
+        case 1:
+          console.log("ERROR! Packages couldn't be retrieved");
+          //console.log(x);
+          break;
+
+        case 2:
+          //console.log(x); // No packages
+          break;
+
+        default:
+          //console.log(x); // Success
+
+          if (x.data != null) {
+            var newService = {
+              document_id: x.data[0].documento_id,
+              transport: x.data[0].transporte,
+              service_type: x.data[0].exp_imp,
+              country_origin: x.data[0].pais_origen,
+              country_name_origin: x.data[0].nombre_pais_origen,
+              country_iso_code_origin: x.data[0].codigo_iso_origen,
+              country_destination: x.data[0].pais_destino,
+              country_name_destination: x.data[0].nombre_pais_destino,
+              country_iso_code_destination: x.data[0].codigo_iso_destino,
+              status_id: x.data[0].status_id,
+              status: x.data[0].status
+            };
+
+            this.status.updateCurrServiceTable(newService);
+
+            x.data.forEach(currPackage => {
+              var newPackage = {
+                package_id: currPackage.paquete_id,
+                description: currPackage.descripcion,
+                category: currPackage.categoria,
+                units: currPackage.unidades,
+                weight: currPackage.peso_kg,
+                volume: currPackage.volumen_m3,
+                price: currPackage.precio_cont_$
+              };
+
+              this.packages.push(newPackage);
+            });
+
+            this.status.updateCurrPackagesTable(this.packages);
+
+          }
+          break;
+      }
+
+    });
+
+    }
+
+    
 
     this.backend.getTransports().subscribe(x => {
       //console.log(`Transports: ${JSON.stringify(x)}`);
