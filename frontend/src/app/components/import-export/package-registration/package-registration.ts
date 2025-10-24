@@ -252,7 +252,6 @@ export class PackageRegistrationComponent {
                     if (this.storedPackages.length != 0) {
 
                       this.currTrackingNumber = this.generateRandomString(16);
-                      console.log(this.currTrackingNumber);
 
                       // Export
                       if (this.service_type == 0) {
@@ -303,7 +302,7 @@ export class PackageRegistrationComponent {
                         status_id
 
                       ).subscribe(x => {
-                        console.log(`Registration: ${JSON.stringify(x)}`);
+                        //console.log(`Registration: ${JSON.stringify(x)}`);
 
                         switch (x.status) {
                           case 1:
