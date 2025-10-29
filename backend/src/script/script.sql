@@ -55,6 +55,7 @@ CREATE TABLE status_imp_exp
 CREATE TABLE exportaciones_importaciones
 (
 	tracking_number VARCHAR(16) NOT NULL,
+	duca_id INT,
 	documento_id INT NOT NULL,
 	transporte INT NOT NULL,
     pais_origen INT NOT NULL,

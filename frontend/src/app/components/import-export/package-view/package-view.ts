@@ -442,27 +442,42 @@ export class PackageViewComponent {
 
         default:
           this.openSnackbar("Submission successful!"); // Success!
-          // Change status to DUCA submitted
+          
+          var duca_id = x.data;
 
-          this.backend.updateServiceStatus(200, this.currTrackingNumber).subscribe(x => {
-            //console.log(`PackagesToService: ${JSON.stringify(x)}`);
+          this.backend.updateServiceDUCA(duca_id, this.currTrackingNumber).subscribe(x => {
 
-            switch (x.status) {
-              case 1:
-                this.openSnackbar("ERROR! Status change not possible.");
-                break;
+            if (x.status != 0) {
+              this.openSnackbar("ERROR! DUCA ID couldn't be stored.");
+            } else {
+              // Success! Change status to DUCA submitted
 
-              case 2:
-                this.openSnackbar("Status change failed!"); // Status change failed
-                break;
+              this.backend.updateServiceStatus(200, this.currTrackingNumber).subscribe(x => {
+                //console.log(`PackagesToService: ${JSON.stringify(x)}`);
 
-              default:
-                // Success!
-                this.goTo("services");
-                break;
+                switch (x.status) {
+                  case 1:
+                    this.openSnackbar("ERROR! Status change not possible.");
+                    break;
+
+                  case 2:
+                    this.openSnackbar("Status change failed!"); // Status change failed
+                    break;
+
+                  default:
+                    // Success!
+
+                    this.goTo("services");
+                    break;
+                }
+
+              });
+
             }
 
           });
+
+
           break;
       }
 

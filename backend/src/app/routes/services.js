@@ -127,6 +127,32 @@ module.exports = (app) => {
     });
 
     // UPDATE SERVICE DUCA ID
+    app.post("/service-duca-update", async (req, res) => {
+        let connection = null;
+
+        try {
+            connection = await pool.getConnection();
+            await connection.query("UPDATE exportaciones_importaciones SET duca_id = ? WHERE tracking_number = ?",
+                [req.body.duca_id, req.body.tracking_number]);
+
+            res.json({
+                status: 0,
+                message: "DUCA succesfully updated!"
+            });
+
+        } catch (error) {
+            res.json({
+                status: 1,
+                message: `${error}`
+            });
+
+        } finally {
+            if (connection) {
+                connection.release();
+            }
+        }
+
+    });
 
     // GET SERVICES SUMMARY
     app.post("/services-summary", async (req, res) => {
