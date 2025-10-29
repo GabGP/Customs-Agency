@@ -49,6 +49,8 @@ export class ImportExportComponent {
     return this.local.isAuthenticated();
   }
 
+  documentID: number = 0;
+
   getUserID() {
     const data = this.local.getCurrentUser();
     const jsonString = data != null ? data : '{}';
@@ -113,6 +115,13 @@ export class ImportExportComponent {
 
       });
 
+      this.backend.getUserInformation(this.getUserID()).subscribe(x => {
+
+        if (x.data != null) {
+          this.documentID = x.data[0].documento_id;
+        }
+      });
+
     }
 
   }
@@ -149,7 +158,7 @@ export class ImportExportComponent {
 
     } else {
 
-      this.backend.getServicesSummary(this.getUserID()).subscribe(x => {
+      this.backend.getServicesSummary(this.documentID).subscribe(x => {
         //console.log(`States: ${JSON.stringify(x)}`);
 
         switch (x.status) {

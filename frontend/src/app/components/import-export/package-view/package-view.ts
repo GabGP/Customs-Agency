@@ -76,6 +76,25 @@ export class PackageViewComponent {
     this.status.clearCurrServiceTable();
     this.status.clearCurrPackagesTable();
 
+    this.backend.getUserInformation(this.getUserID()).subscribe(x => {
+
+      switch (x.status) {
+        case 1:
+          this.openSnackbar("ERROR! Document ID retrieval failed.");
+          break;
+
+        case 2:
+          this.openSnackbar(x.message); // User 
+          break;
+
+        default:
+
+          if (x.data != null) {
+            this.documentID = x.data[0].documento_id;
+          }
+      }
+    });
+
     this.backend.getCountriesOrderedByName().subscribe(x => {
       //console.log(`Countries: ${JSON.stringify(x)}`);
 
@@ -103,127 +122,132 @@ export class PackageViewComponent {
     if (this.adminView()) {
 
       this.backend.getPackagesFromServiceAdmin(this.currTrackingNumber).subscribe(x => {
-      //console.log(`Package from Service: ${JSON.stringify(x)}`);
+        //console.log(`Package from Service: ${JSON.stringify(x)}`);
 
-      switch (x.status) {
-        case 1:
-          console.log("ERROR! Packages couldn't be retrieved");
-          //console.log(x);
-          break;
+        switch (x.status) {
+          case 1:
+            console.log("ERROR! Packages couldn't be retrieved");
+            //console.log(x);
+            break;
 
-        case 2:
-          //console.log(x); // No packages
-          break;
+          case 2:
+            //console.log(x); // No packages
+            break;
 
-        default:
-          //console.log(x); // Success
+          default:
+            //console.log(x); // Success
 
-          if (x.data != null) {
-            var newService = {
-              document_id: x.data[0].documento_id,
-              transport: x.data[0].transporte,
-              service_type: x.data[0].exp_imp,
-              country_origin: x.data[0].pais_origen,
-              country_name_origin: x.data[0].nombre_pais_origen,
-              country_iso_code_origin: x.data[0].codigo_iso_origen,
-              country_destination: x.data[0].pais_destino,
-              country_name_destination: x.data[0].nombre_pais_destino,
-              country_iso_code_destination: x.data[0].codigo_iso_destino,
-              status_id: x.data[0].status_id,
-              status: x.data[0].status
-            };
+            if (x.data != null) {
+              this.documentID = x.data[0].documento_id;
 
-            this.status.updateCurrServiceTable(newService);
-
-            x.data.forEach(currPackage => {
-              var newPackage = {
-                package_id: currPackage.paquete_id,
-                description: currPackage.descripcion,
-                category: currPackage.categoria,
-                units: currPackage.unidades,
-                weight: currPackage.peso_kg,
-                volume: currPackage.volumen_m3,
-                price: currPackage.precio_cont_$
+              var newService = {
+                document_id: x.data[0].documento_id,
+                transport: x.data[0].transporte,
+                service_type: x.data[0].exp_imp,
+                country_origin: x.data[0].pais_origen,
+                country_name_origin: x.data[0].nombre_pais_origen,
+                country_iso_code_origin: x.data[0].codigo_iso_origen,
+                country_destination: x.data[0].pais_destino,
+                country_name_destination: x.data[0].nombre_pais_destino,
+                country_iso_code_destination: x.data[0].codigo_iso_destino,
+                status_id: x.data[0].status_id,
+                status: x.data[0].status
               };
 
-              this.packages.push(newPackage);
-            });
+              this.status.updateCurrServiceTable(newService);
 
-            this.status.updateCurrPackagesTable(this.packages);
+              x.data.forEach(currPackage => {
+                var newPackage = {
+                  package_id: currPackage.paquete_id,
+                  description: currPackage.descripcion,
+                  category: currPackage.categoria,
+                  units: currPackage.unidades,
+                  weight: currPackage.peso_kg,
+                  volume: currPackage.volumen_m3,
+                  price: currPackage.precio_cont_$
+                };
 
-          }
-          break;
-      }
+                this.packages.push(newPackage);
+              });
 
-    });
-      
+              this.status.updateCurrPackagesTable(this.packages);
+
+            }
+            break;
+        }
+
+      });
+
     } else {
 
-      this.backend.getPackagesFromService(this.currTrackingNumber, this.getUserID()).subscribe(x => {
-      //console.log(`Package from Service: ${JSON.stringify(x)}`);
+      this.backend.getPackagesFromService(this.currTrackingNumber, this.documentID).subscribe(x => {
+        //console.log(`Package from Service: ${JSON.stringify(x)}`);
 
-      switch (x.status) {
-        case 1:
-          console.log("ERROR! Packages couldn't be retrieved");
-          //console.log(x);
-          break;
+        switch (x.status) {
+          case 1:
+            console.log("ERROR! Packages couldn't be retrieved");
+            //console.log(x);
+            break;
 
-        case 2:
-          //console.log(x); // No packages
-          break;
+          case 2:
+            //console.log(x); // No packages
+            break;
 
-        default:
-          //console.log(x); // Success
+          default:
+            //console.log(x); // Success
 
-          if (x.data != null) {
-            var newService = {
-              document_id: x.data[0].documento_id,
-              transport: x.data[0].transporte,
-              service_type: x.data[0].exp_imp,
-              country_origin: x.data[0].pais_origen,
-              country_name_origin: x.data[0].nombre_pais_origen,
-              country_iso_code_origin: x.data[0].codigo_iso_origen,
-              country_destination: x.data[0].pais_destino,
-              country_name_destination: x.data[0].nombre_pais_destino,
-              country_iso_code_destination: x.data[0].codigo_iso_destino,
-              status_id: x.data[0].status_id,
-              status: x.data[0].status
-            };
+            if (x.data != null) {
+              this.documentID = x.data[0].documento_id;
 
-            this.status.updateCurrServiceTable(newService);
-
-            x.data.forEach(currPackage => {
-              var newPackage = {
-                package_id: currPackage.paquete_id,
-                description: currPackage.descripcion,
-                category: currPackage.categoria,
-                units: currPackage.unidades,
-                weight: currPackage.peso_kg,
-                volume: currPackage.volumen_m3,
-                price: currPackage.precio_cont_$
+              var newService = {
+                document_id: x.data[0].documento_id,
+                transport: x.data[0].transporte,
+                service_type: x.data[0].exp_imp,
+                country_origin: x.data[0].pais_origen,
+                country_name_origin: x.data[0].nombre_pais_origen,
+                country_iso_code_origin: x.data[0].codigo_iso_origen,
+                country_destination: x.data[0].pais_destino,
+                country_name_destination: x.data[0].nombre_pais_destino,
+                country_iso_code_destination: x.data[0].codigo_iso_destino,
+                status_id: x.data[0].status_id,
+                status: x.data[0].status
               };
 
-              this.packages.push(newPackage);
-            });
+              this.status.updateCurrServiceTable(newService);
 
-            this.status.updateCurrPackagesTable(this.packages);
+              x.data.forEach(currPackage => {
+                var newPackage = {
+                  "paquete_id": currPackage.paquete_id,
+                  "tracking_number": currPackage.tracking_number,
+                  "descripcion": currPackage.descripcion,
+                  "categoria": currPackage.categoria,
+                  "unidades": currPackage.unidades,
+                  "peso_kg": currPackage.peso_kg,
+                  "volumen_m3": currPackage.volumen_m3,
+                  "precio_cont_$": currPackage.precio_cont_$
+                };
 
-          }
-          break;
-      }
+                this.packages.push(newPackage);
+              });
 
-    });
+              this.status.updateCurrPackagesTable(this.packages);
+
+            }
+            break;
+        }
+
+      });
 
     }
 
-    
+
 
     this.backend.getTransports().subscribe(x => {
       //console.log(`Transports: ${JSON.stringify(x)}`);
 
       if (x != null) {
         //console.log(x);
-        this.status.updateTransportAPI(x); 
+        this.status.updateTransportAPI(x);
 
       } else {
         console.log("ERROR! Mode of transport couldn't be retrieved");
@@ -236,7 +260,7 @@ export class PackageViewComponent {
 
       if (x != null) {
         //console.log(x);
-        this.status.updateCategoriesAPI(x);     
+        this.status.updateCategoriesAPI(x);
 
       } else {
         console.log("ERROR! Categories couldn't be retrieved");
@@ -265,12 +289,13 @@ export class PackageViewComponent {
 
   addPackage() {
     var newPackage = {
-      description: "",
-      category: 0,
-      units: 0,
-      weight: 0,
-      volume: 0,
-      price: 0
+      "tracking_number": "",
+      "descripcion": "",
+      "categoria": 0,
+      "unidades": 0,
+      "peso_kg": 0,
+      "volumen_m3": 0,
+      "precio_cont_$": 0
     }
 
     this.packages.push(newPackage);
@@ -281,90 +306,90 @@ export class PackageViewComponent {
     this.packages.splice(packageNumber, deleteCount);
   }
 
-  // Update Registration
+  // Submit Registration
 
-  storedPackages: any[] = [];
   currTrackingNumber: string = "";
 
+  documentID = 0;
   transport: number = 0;
   service_type: number = 1; // Default: Import 
   country_origin: string = "";
   country_destination: string = "";
 
   clearRegistration() {
-    this.storedPackages = [{}];
+    this.packages = [];
     this.currTrackingNumber = "";
   }
 
-  checkIfNotEmpty() {
-    var result = true;
-
-    if ((this.transport != 0) && (this.country_origin != "") && (this.country_origin != "")) {
-
-      if (this.packages.length != 0) {
-
-        this.packages.forEach(currPackage => {
-          if ((currPackage.description == "") || (currPackage.category == 0) || (currPackage.units <= 0) || (currPackage.weight <= 0) || (currPackage.volume <= 0) || (currPackage.price <= 0)) {
-            result = false;
-          }
-        });
-
-      } else {
-        result = false;
-      }
-
-    } else {
-      result = false;
-    }
-
-    return result;
+  clearCountries() {
+    this.country_origin = "";
+    this.country_destination = "";
   }
 
-  storePackages() {
+  updateRegistration() {
 
-    this.packages.forEach(currPackage => {
+    var status_id = -1; // Registration Received
 
-      this.backend.addPackage(
-        this.getUserID(),
-        currPackage.description,
-        currPackage.units,
-        currPackage.weight,
-        currPackage.volume,
-        currPackage.price,
-        currPackage.category
+    var service =
+    {
+      "tracking_number": this.currTrackingNumber,
+      "documento_id": this.documentID,
+      "exp_imp": this.service_type,
+      "transporte": this.transport,
+      "pais_origen": this.country_origin,
+      "pais_destino": this.country_destination,
+      "status_id": status_id
+    }
 
-      ).subscribe(x => {
-        //console.log(`Package: ${JSON.stringify(x)}`);
+    // Export
+    if (this.service_type == 0) {
 
-        switch (x.status) {
-          case 1:
-            this.openSnackbar("ERROR!");
-            break;
+      switch (this.country_origin) {
+        case '21': // Belgium
 
-          case 2:
-            this.openSnackbar(x.message); // Package storage failed
-            break;
+          break;
 
-          default:
-            //this.openSnackbar(x.message); // Success!
+        case '12': // France
 
-            var newPackage = {
-              package_id: x.data,
-              description: currPackage.description,
-              category: currPackage.category,
-              units: currPackage.units,
-              weight: currPackage.weight,
-              volume: currPackage.volume,
-              price: currPackage.price
-            };
+          this.backend.addService(service, this.packages).subscribe(x => {
 
-            this.storedPackages.push(newPackage);
-            break;
-        }
+            this.openSnackbar(x.message);
 
-      });
+          });
 
-    });
+          break;
+
+        case '14': // Italy
+
+          break;
+
+      }
+
+      // Import
+    } else if (this.service_type == 1) {
+
+      switch (this.country_destination) {
+        case '21': // Belgium
+
+          break;
+
+        case '12': // France
+
+          this.backend.addService(service, this.packages).subscribe(x => {
+
+            this.openSnackbar(x.message);
+
+          });
+
+          break;
+
+        case '14': // Italy
+
+          break;
+
+      }
+
+    }
 
   }
 
@@ -450,9 +475,9 @@ export class PackageViewComponent {
 
     this.currPackages().forEach(currPackage => {
       this.categoriesAPI().forEach(currCategory => {
-        
+
         if (currPackage.category == currCategory.idCategoria) {
-          
+
           result = result + currPackage.price * currCategory.Impuesto;
 
         }

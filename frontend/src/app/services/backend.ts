@@ -132,78 +132,6 @@ export class BackendService {
     return this.http.post<ImportExportStatusResponse>(`${DOMAIN}/status-delete`, body, { headers });
   }
 
-  // PACKAGES
-
-  getPackages(user_id: number) {
-    let headers = this.getHeaders();
-
-    let body = { "usuario_id": user_id };
-
-    return this.http.post<PackagesResponse>(`${DOMAIN}/packages-get`, body, { headers });
-  }
-
-  deletePackage(package_id: number) {
-    let headers = this.getHeaders();
-
-    let body = { "id": package_id };
-
-    return this.http.post<PackagesResponse>(`${DOMAIN}/package-delete`, body, { headers });
-  }
-
-  // IMPORT EXPORT
-
-  getService(tracking_number: string) {
-    let headers = this.getHeaders();
-
-    let body = { "tracking_number": tracking_number };
-
-    return this.http.post<ImportExportResponse>(`${DOMAIN}/service-get`, body, { headers });
-  }
-
-  deleteService(tracking_number: string) {
-    let headers = this.getHeaders();
-
-    let body = { "tracking_number": tracking_number };
-
-    return this.http.post<ImportExportResponse>(`${DOMAIN}/service-delete`, body, { headers });
-  }
-
-  // IMPORT EXPORT PACKAGES
-
-  getPackagesFromServiceAdmin(tracking_number: string) {
-    let headers = this.getHeaders();
-
-    return this.http.get<ImportExportPackagesResponse>(`${DOMAIN}/package-service-get-admin/${tracking_number}`, { headers });
-  }
-
-  getPackagesFromService(tracking_number: string, user_id: number) {
-    let headers = this.getHeaders();
-
-    return this.http.get<ImportExportPackagesResponse>(`${DOMAIN}/package-service-get/${tracking_number}/${user_id}`, { headers });
-  }
-
-  deletePackagesFromService(tracking_number: string) {
-    let headers = this.getHeaders();
-
-    let body = { "tracking_number": tracking_number };
-
-    return this.http.post<ImportExportPackagesResponse>(`${DOMAIN}/package-service-delete`, body, { headers });
-  }
-
-  getServicesSummary(user_id: number) {
-    let headers = this.getHeaders();
-
-    let body = { "usuario_id": user_id };
-
-    return this.http.post<ImportExportPackagesResponse>(`${DOMAIN}/services-summary`, body, { headers });
-  }
-
-  getServicesSummaryAdmin() {
-    let headers = this.getHeaders();
-
-    return this.http.get<ImportExportPackagesResponse>(`${DOMAIN}/services-summary-admin`, { headers });
-  }
-
   ////////////////////////////////
   // API
   ////////////////////////////////
@@ -214,65 +142,36 @@ export class BackendService {
 
   // Service Creation
 
-  addService(tracking_number: string, document_id: number, transport: number, country_origin: string, country_destination: string, service_type: number, status_id: number) {
+  addService(service: any, packages: any[]) {
     let headers = this.getHeaders();
 
     let body = {
-      "tracking_number": tracking_number,
-      "documento_id": document_id,
-      "transporte": transport,
-      "exp_imp": service_type,
-      "pais_origen": country_origin,
-      "pais_destino": country_destination,
-      "status_id": status_id
+      "servicio": service,
+      "paquetes": packages
     };
 
-    return this.http.post<ImportExportResponse>(`${DOMAIN}/service-add`, body, { headers });
-  }
-
-  addPackage(user_id: number, description: string, units: number, weight: number, volume: number, price: number, category: number) {
-    let headers = this.getHeaders();
-
-    let body = {
-      "usuario_id": user_id,
-      "descripcion": description,
-      "unidades": units,
-      "peso_kg": weight,
-      "volumen_m3": volume,
-      "precio_cont_$": price,
-      "categoria": category
-    };
-
-    return this.http.post<PackagesResponse>(`${DOMAIN}/package-add`, body, { headers });
-  }
-
-  addPackageToService(tracking_number: string, package_id: number) {
-    let headers = this.getHeaders();
-
-    let body = {
-      "tracking_number": tracking_number,
-      "paquete_id": package_id
-    };
-
-    return this.http.post<ImportExportPackagesResponse>(`${DOMAIN}/package-service-add`, body, { headers });
+    return this.http.post<ImportExportResponse>(`${DOMAIN}/service-register`, body, { headers });
   }
 
   // Service Update
 
-  updatePackage(description: string, units: number, weight: number, volume: number, price: number, category: number, package_id: number) {
+  updatePackage(body: any) {
     let headers = this.getHeaders();
 
-    let body = {
+    /*
+    {
       "descripcion": description,
       "unidades": units,
       "peso_kg": weight,
       "volumen_m3": volume,
       "precio_cont_$": price,
       "categoria": category,
+      "tracking_number": tracking_number,
       "id": package_id
-    };
+    }
+    */
 
-    return this.http.post<PackagesResponse>(`${DOMAIN}/package-update`, body, { headers });
+    return this.http.post<PackagesResponse>(`${DOMAIN}/service-update`, body, { headers });
   }
 
   // Update Service Status
@@ -285,7 +184,33 @@ export class BackendService {
       "tracking_number": tracking_number
     };
 
-    return this.http.post<ImportExportResponse>(`${DOMAIN}/service-update`, body, { headers });
+    return this.http.post<ImportExportResponse>(`${DOMAIN}/service-status-update`, body, { headers });
+  }
+
+  getServicesSummary(document_id: number) {
+    let headers = this.getHeaders();
+
+    let body = { "documento_id": document_id };
+
+    return this.http.post<ImportExportPackagesResponse>(`${DOMAIN}/services-summary`, body, { headers });
+  }
+
+  getServicesSummaryAdmin() {
+    let headers = this.getHeaders();
+
+    return this.http.get<ImportExportPackagesResponse>(`${DOMAIN}/services-summary-admin`, { headers });
+  }
+
+  getPackagesFromService(tracking_number: string, document_id: number) {
+    let headers = this.getHeaders();
+
+    return this.http.get<ImportExportPackagesResponse>(`${DOMAIN}/package-service-get/${tracking_number}/${document_id}`, { headers });
+  }
+
+  getPackagesFromServiceAdmin(tracking_number: string) {
+    let headers = this.getHeaders();
+
+    return this.http.get<ImportExportPackagesResponse>(`${DOMAIN}/package-service-get-admin/${tracking_number}`, { headers });
   }
 
   //// SAT

@@ -126,12 +126,13 @@ export class PackageRegistrationComponent {
 
   addPackage() {
     var newPackage = {
-      description: "",
-      category: 0,
-      units: 0,
-      weight: 0,
-      volume: 0,
-      price: 0
+      "tracking_number": "",
+      "descripcion": "",
+      "categoria": 0,
+      "unidades": 0,
+      "peso_kg": 0,
+      "volumen_m3": 0,
+      "precio_cont_$": 0
     }
 
     this.packages.push(newPackage);
@@ -144,8 +145,7 @@ export class PackageRegistrationComponent {
 
   // Submit Registration
 
-  storedPackages: any[] = [];
-  currTrackingNumber: string = "";
+  currTrackingNumber: string = this.generateRandomString(16);;
 
   documentID = 0;
   transport: number = 0;
@@ -154,7 +154,7 @@ export class PackageRegistrationComponent {
   country_destination: string = "";
 
   clearRegistration() {
-    this.storedPackages = [{}];
+    this.packages = [];
     this.currTrackingNumber = "";
   }
 
@@ -188,11 +188,10 @@ export class PackageRegistrationComponent {
   }
 
   submitRegistration() {
-    var status_id = -1; // Registration Received
 
     if (this.checkIfNotEmpty()) {
 
-      this.clearRegistration();
+      //this.clearRegistration();
 
       this.backend.getUserInformation(this.getUserID()).subscribe(x => {
 
@@ -211,129 +210,68 @@ export class PackageRegistrationComponent {
               this.documentID = x.data[0].documento_id;
             }
 
-            this.packages.forEach(currPackage => {
+            var status_id = -1; // Registration Received
 
-              this.backend.addPackage(
-                this.getUserID(),
-                currPackage.description,
-                currPackage.units,
-                currPackage.weight,
-                currPackage.volume,
-                currPackage.price,
-                currPackage.category
+            var service =
+            {
+              "tracking_number": this.currTrackingNumber,
+              "documento_id": this.documentID,
+              "exp_imp": this.service_type,
+              "transporte": this.transport,
+              "pais_origen": this.country_origin,
+              "pais_destino": this.country_destination,
+              "status_id": status_id
+            }
 
-              ).subscribe(x => {
-                //console.log(`Package: ${JSON.stringify(x)}`);
+            // Export
+            if (this.service_type == 0) {
 
-                switch (x.status) {
-                  case 1:
-                    this.openSnackbar("ERROR! Package storage failed.");
-                    break;
+              switch (this.country_origin) {
+                case '21': // Belgium
 
-                  case 2:
-                    this.openSnackbar(x.message); // Package storage failed
-                    break;
+                  break;
 
-                  default:
-                    this.openSnackbar(x.message); // Success!
+                case '12': // France
 
-                    var newPackage = {
-                      package_id: x.data,
-                      description: currPackage.description,
-                      category: currPackage.category,
-                      units: currPackage.units,
-                      weight: currPackage.weight,
-                      volume: currPackage.volume,
-                      price: currPackage.price
-                    };
+                  this.backend.addService(service, this.packages).subscribe(x => {
 
-                    this.storedPackages.push(newPackage);
+                    this.openSnackbar(x.message);
 
-                    if (this.storedPackages.length != 0) {
+                  });
 
-                      this.currTrackingNumber = this.generateRandomString(16);
+                  break;
 
-                      // Export
-                      if (this.service_type == 0) {
+                case '14': // Italy
 
-                        switch (this.country_origin) {
-                          case 'Francia':
+                  break;
 
-                            break;
+              }
 
-                          case 'Belgica':
+              // Import
+            } else if (this.service_type == 1) {
 
-                            break;
+              switch (this.country_destination) {
+                case '21': // Belgium
 
-                          case 'David':
+                  break;
 
-                            break;
+                case '12': // France
 
-                        }
+                  this.backend.addService(service, this.packages).subscribe(x => {
 
-                        // Import
-                      } else if (this.service_type == 1) {
+                    this.openSnackbar(x.message);
 
-                        switch (this.country_destination) {
-                          case 'Francia':
+                  });
 
-                            break;
+                  break;
 
-                          case 'Belgica':
+                case '14': // Italy
 
-                            break;
+                  break;
 
-                          case 'David':
+              }
 
-                            break;
-
-                        }
-
-                      }
-
-                      // This is a placeholder until we define who works with who.
-                      this.backend.addService(
-                        this.currTrackingNumber,
-                        this.documentID,
-                        this.transport,
-                        this.country_origin,
-                        this.country_destination,
-                        this.service_type,
-                        status_id
-
-                      ).subscribe(x => {
-                        //console.log(`Registration: ${JSON.stringify(x)}`);
-
-                        switch (x.status) {
-                          case 1:
-                            this.openSnackbar("ERROR!");
-                            break;
-
-                          case 2:
-                            this.openSnackbar(x.message); // Service entry failed
-                            break;
-
-                          default:
-                            this.addPackagesToService();
-                            break;
-                        }
-
-                      });
-
-                    } else {
-
-                      this.openSnackbar("ERROR! There are no packages to store.");
-
-                    }
-
-                    break;
-                }
-
-              });
-
-            });
-
-            break;
+            }
         }
 
       });
@@ -341,50 +279,6 @@ export class PackageRegistrationComponent {
     } else {
 
       this.openSnackbar("ERROR! Check your input. One or more fields are either empty or contain default values.");
-
-    }
-
-  }
-
-  addPackagesToService() {
-
-    if (this.storedPackages.length != 0) {
-
-      this.storedPackages.forEach(currPackage => {
-
-        if (currPackage != null) {
-
-          this.backend.addPackageToService(
-            this.currTrackingNumber,
-            currPackage.package_id
-
-          ).subscribe(x => {
-            //console.log(`PackagesToService: ${JSON.stringify(x)}`);
-
-            switch (x.status) {
-              case 1:
-                this.openSnackbar("ERROR!");
-                break;
-
-              case 2:
-                this.openSnackbar(x.message); // Service entry failed
-                break;
-
-              default:
-                this.openSnackbar("Registration successful!"); // Success!
-                this.goTo('services');
-                break;
-            }
-
-          });
-
-        }
-
-      });
-
-    } else {
-
-      this.openSnackbar("ERROR!");
 
     }
 

@@ -33,7 +33,7 @@
                 <mat-select matInput [(ngModel)]="country_origin" name="country_origin">
 
                     @if (service_type == 0) {
-                    <mat-option [value]="22">Belgica</mat-option>
+                    <mat-option [value]="21">Belgica</mat-option>
                     <mat-option [value]="12">Francia</mat-option>
                     <mat-option [value]="14">Italia</mat-option>
 
@@ -52,7 +52,7 @@
                 <mat-select matInput [(ngModel)]="country_destination" name="country_destination">
 
                     @if (service_type == 1) {
-                    <mat-option [value]="22">Belgica</mat-option>
+                    <mat-option [value]="21">Belgica</mat-option>
                     <mat-option [value]="12">Francia</mat-option>
                     <mat-option [value]="14">Italia</mat-option>
 
@@ -90,14 +90,14 @@
 
                         <mat-form-field hintLabel="Max 24 characters" class="input">
                             <mat-label>Description</mat-label>
-                            <input type="text" matInput [(ngModel)]="package.description" maxlength="24"
+                            <input type="text" matInput [(ngModel)]="package.descripcion" maxlength="24"
                                 name="description" />
                             <mat-hint align="end">{{package.description.length}}/24</mat-hint>
                         </mat-form-field>
 
                         <mat-form-field class="input">
                             <mat-label>Category</mat-label>
-                            <mat-select matInput [(ngModel)]="package.category" name="category">
+                            <mat-select matInput [(ngModel)]="package.categoria" name="category">
                                 @for (currCategory of categoriesAPI(); track $index) {
                                 <mat-option [value]="currCategory.idCategoria">{{currCategory.Nombre}}
                                     {{currCategory.Impuesto * 100}}%</mat-option>
@@ -107,22 +107,22 @@
 
                         <mat-form-field class="input">
                             <mat-label>Units</mat-label>
-                            <input type="number" matInput [(ngModel)]="package.units" maxlength="24" name="units" />
+                            <input type="number" matInput [(ngModel)]="package.unidades" maxlength="24" name="units" />
                         </mat-form-field>
 
                         <mat-form-field class="input">
                             <mat-label>Weight (kg)</mat-label>
-                            <input type="number" matInput [(ngModel)]="package.weight" maxlength="24" name="weight" />
+                            <input type="number" matInput [(ngModel)]="package.peso_kg" maxlength="24" name="weight" />
                         </mat-form-field>
 
                         <mat-form-field class="input">
                             <mat-label>Volume (m³)</mat-label>
-                            <input type="number" matInput [(ngModel)]="package.volume" maxlength="24" name="volume" />
+                            <input type="number" matInput [(ngModel)]="package.volumen_m3" maxlength="24" name="volume" />
                         </mat-form-field>
 
                         <mat-form-field class="input">
                             <mat-label>Content Price ($)</mat-label>
-                            <input type="number" matInput [(ngModel)]="package.price" maxlength="24" name="price" />
+                            <input type="number" matInput [(ngModel)]="package.precio_cont_$" maxlength="24" name="price" />
                         </mat-form-field>
 
                     </form>

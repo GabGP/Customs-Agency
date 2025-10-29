@@ -10,11 +10,9 @@
         <p class="status">Status: {{currService().status}}</p>
     </div>
 
-
-
     <!-- -1 = Registration Received -->
      <!-- currService().status_id == -1 -->
-    @if (false) {
+    @if (currService().status_id == -1) {
 
     <div class="edit-message">
         <!--check if role == admin or customer-->
@@ -33,12 +31,12 @@
     }
 
     @if (editMode) {
-    <!--check if role == admin or customer-->
 
     <mat-card appearance="outlined" class="package-shipping-card">
 
-        <form class="package-view-form">
-            <h2>Service Information</h2>
+        <h2>Service Information</h2>
+
+        <div class="information">
 
             <b>Document ID</b>
 
@@ -48,75 +46,51 @@
 
             </p>
 
-            <mat-radio-group [(ngModel)]="currService().service_type" name="service-type" disabled>
-                <mat-radio-button [value]="0">Export</mat-radio-button>
-                <mat-radio-button [value]="1">Import</mat-radio-button>
-            </mat-radio-group>
+            <b>Service Type</b>
 
-            <mat-form-field class="input">
-                <mat-label>Mode of Transport</mat-label>
-                <mat-select matInput [(ngModel)]="currService().transport" name="transport">
-                    @for (currTransport of transportAPI(); track $index) {
-                    <mat-option [value]="currTransport.idTransporte">{{currTransport.Nombre}}</mat-option>
-                    }
-                </mat-select>
-            </mat-form-field>
-
-            <mat-form-field class="input">
-                <mat-label>Origin</mat-label>
+            <p>
 
                 @if (currService().service_type == 0) {
-                <mat-select matInput [(ngModel)]="currService().country_origin" name="country_origin" disabled>
-
-                    <mat-option [value]="22">Belgica</mat-option>
-                    <mat-option [value]="12">Francia</mat-option>
-                    <mat-option [value]="14">Italia</mat-option>
-                </mat-select>
-
+                Export
                 }
 
                 @else {
+                Import
+                }
 
-                <mat-select matInput [(ngModel)]="currService().country_origin" name="country_origin">
+            </p>
 
-                    @for (country of countries(); track $index) {
-                    <mat-option [value]="country.id">{{country.nombre_pais}}</mat-option>
-                    }
+            <b>Mode of Transport</b>
 
-                </mat-select>
+            <p>
+
+                @for (currTransport of transportAPI(); track $index) {
+
+                @if (currService().transport == currTransport.idTransporte) {
+                {{currTransport.Nombre}}
+                }
 
                 }
 
-            </mat-form-field>
+            </p>
 
-            <mat-form-field class="input">
-                <mat-label>Destination</mat-label>
+            <b>Origin</b>
 
-                @if (currService().service_type == 1) {
-                <mat-select matInput [(ngModel)]="currService().country_destination" name="country_destination" disabled>
+            <p>
 
-                    <mat-option [value]="22">Belgica</mat-option>
-                    <mat-option [value]="12">Francia</mat-option>
-                    <mat-option [value]="14">Italia</mat-option>
-                </mat-select>
+                {{currService().country_name_origin}}
 
-                }
+            </p>
 
-                @else {
+            <b>Destination</b>
 
-                <mat-select matInput [(ngModel)]="currService().country_destination" name="country_destination">
+            <p>
 
-                    @for (country of countries(); track $index) {
-                    <mat-option [value]="country.id">{{country.nombre_pais}}</mat-option>
-                    }
+                {{currService().country_name_destination}}
 
-                </mat-select>
+            </p>
 
-                }
-
-            </mat-form-field>
-
-        </form>
+        </div>
 
     </mat-card>
 
@@ -133,21 +107,21 @@
                 <mat-expansion-panel>
                     <mat-expansion-panel-header>
                         <mat-panel-title> Package #{{$index + 1}} </mat-panel-title>
-                        <mat-panel-description> {{package.description}} </mat-panel-description>
+                        <mat-panel-description> {{package.descripcion}} </mat-panel-description>
                     </mat-expansion-panel-header>
 
                     <form class="package-view-form">
 
                         <mat-form-field hintLabel="Max 24 characters" class="input">
                             <mat-label>Description</mat-label>
-                            <input type="text" matInput [(ngModel)]="package.description" maxlength="24"
+                            <input type="text" matInput [(ngModel)]="package.descripcion" maxlength="24"
                                 name="description" />
                             <mat-hint align="end">{{package.description.length}}/24</mat-hint>
                         </mat-form-field>
 
                         <mat-form-field class="input">
                             <mat-label>Category</mat-label>
-                            <mat-select matInput [(ngModel)]="package.category" name="category">
+                            <mat-select matInput [(ngModel)]="package.categoria" name="category">
                                 @for (currCategory of categoriesAPI(); track $index) {
                                 <mat-option [value]="currCategory.idCategoria">
                                     {{currCategory.Nombre}} {{currCategory.Impuesto * 100}}%
@@ -158,22 +132,22 @@
 
                         <mat-form-field class="input">
                             <mat-label>Units</mat-label>
-                            <input type="number" matInput [(ngModel)]="package.units" maxlength="24" name="units" />
+                            <input type="number" matInput [(ngModel)]="package.unidades" maxlength="24" name="units" />
                         </mat-form-field>
 
                         <mat-form-field class="input">
                             <mat-label>Weight (kg)</mat-label>
-                            <input type="number" matInput [(ngModel)]="package.weight" maxlength="24" name="weight" />
+                            <input type="number" matInput [(ngModel)]="package.peso_kg" maxlength="24" name="weight" />
                         </mat-form-field>
 
                         <mat-form-field class="input">
                             <mat-label>Volume (m³)</mat-label>
-                            <input type="number" matInput [(ngModel)]="package.volume" maxlength="24" name="volume" />
+                            <input type="number" matInput [(ngModel)]="package.volumen_m3" maxlength="24" name="volume" />
                         </mat-form-field>
 
                         <mat-form-field class="input">
                             <mat-label>Content Price ($)</mat-label>
-                            <input type="number" matInput [(ngModel)]="package.price" maxlength="24" name="price" />
+                            <input type="number" matInput [(ngModel)]="package.precio_cont_$" maxlength="24" name="price" />
                         </mat-form-field>
 
                     </form>
@@ -235,7 +209,7 @@
     <mat-card appearance="outlined" class="bottom-card">
 
         @if (packages.length != 0) {
-        <button mat-flat-button class="submit-button">
+        <button mat-flat-button (click)="updateRegistration()" class="submit-button">
             Update Registration
         </button>
         }
@@ -328,7 +302,7 @@
                 <mat-expansion-panel>
                     <mat-expansion-panel-header>
                         <mat-panel-title> Package #{{$index + 1}} </mat-panel-title>
-                        <mat-panel-description> {{package.description}} </mat-panel-description>
+                        <mat-panel-description> {{package.descripcion}} </mat-panel-description>
                     </mat-expansion-panel-header>
 
                     <b>Description</b>
@@ -345,7 +319,7 @@
 
                         @for (currCategory of categoriesAPI(); track $index) {
 
-                        @if (package.category == currCategory.idCategoria) {
+                        @if (package.categoria == currCategory.idCategoria) {
                         {{currCategory.Nombre}} {{currCategory.Impuesto * 100}}%
                         }
 
@@ -357,7 +331,7 @@
 
                     <p>
 
-                        {{package.units}}
+                        {{package.unidades}}
 
                     </p>
 
@@ -365,7 +339,7 @@
 
                     <p>
 
-                        {{package.weight}}
+                        {{package.peso_kg}}
 
                     </p>
 
@@ -373,7 +347,7 @@
 
                     <p>
 
-                        {{package.volume}}
+                        {{package.volumen_m3}}
 
                     </p>
 
@@ -381,7 +355,7 @@
 
                     <p>
 
-                        ${{package.price.toFixed(2)}} USD
+                        ${{package.precio_cont_$.toFixed(2)}} USD
 
                     </p>
 
@@ -405,8 +379,8 @@
 
             @for (currCategory of categoriesAPI(); track $index) {
 
-            @if (package.category == currCategory.idCategoria) {
-            <p>Package: {{package.description}} - ${{(package.price * currCategory.Impuesto).toFixed(2)}} USD</p>
+            @if (package.categoria == currCategory.idCategoria) {
+            <p>Package: {{package.description}} - ${{(package.precio_cont_$ * currCategory.Impuesto).toFixed(2)}} USD</p>
             }
 
             }
@@ -427,13 +401,10 @@
 
         @if (adminView() && (currService().status_id == -1)) {
 
-        <!--check if role == admin-->
-        @if (currService().status_id) {
         <button mat-flat-button (click)="approveRegistration()" class="submit-button">
             <mat-icon>check</mat-icon>
             Approve Registration
         </button>
-        }
 
         }
 
