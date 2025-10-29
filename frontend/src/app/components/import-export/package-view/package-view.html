@@ -11,7 +11,7 @@
     </div>
 
     <!-- -1 = Registration Received -->
-     <!-- currService().status_id == -1 -->
+    <!-- currService().status_id == -1 -->
     @if (currService().status_id == -1) {
 
     <div class="edit-message">
@@ -142,12 +142,14 @@
 
                         <mat-form-field class="input">
                             <mat-label>Volume (m³)</mat-label>
-                            <input type="number" matInput [(ngModel)]="package.volumen_m3" maxlength="24" name="volume" />
+                            <input type="number" matInput [(ngModel)]="package.volumen_m3" maxlength="24"
+                                name="volume" />
                         </mat-form-field>
 
                         <mat-form-field class="input">
                             <mat-label>Content Price ($)</mat-label>
-                            <input type="number" matInput [(ngModel)]="package.precio_cont_$" maxlength="24" name="price" />
+                            <input type="number" matInput [(ngModel)]="package.precio_cont_$" maxlength="24"
+                                name="price" />
                         </mat-form-field>
 
                     </form>
@@ -380,7 +382,8 @@
             @for (currCategory of categoriesAPI(); track $index) {
 
             @if (package.categoria == currCategory.idCategoria) {
-            <p>Package: {{package.description}} - ${{(package.precio_cont_$ * currCategory.Impuesto).toFixed(2)}} USD</p>
+            <p>Package: {{package.description}} - ${{(package.precio_cont_$ * currCategory.Impuesto).toFixed(2)}} USD
+            </p>
             }
 
             }
@@ -399,12 +402,30 @@
 
     <mat-card appearance="outlined" class="bottom-card">
 
-        @if (adminView() && (currService().status_id == -1)) {
+        @if (adminView()) {
 
-        <button mat-flat-button (click)="approveRegistration()" class="submit-button">
-            <mat-icon>check</mat-icon>
-            Approve Registration
-        </button>
+            @switch (currService().status_id) {
+
+                @case (-1) {
+                <button mat-flat-button (click)="approveRegistration()" class="submit-button">
+                    <mat-icon>check</mat-icon>
+                    Approve Registration
+                </button>
+                }
+
+                @case (1) {
+                <button mat-flat-button class="submit-button">
+                    <mat-icon>check</mat-icon>
+                    Send Payment Confirmation
+                </button>
+                }
+
+                @case (3) {
+                The process has been completed!
+                }
+
+
+            }
 
         }
 
