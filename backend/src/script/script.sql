@@ -45,21 +45,6 @@ CREATE TABLE usuarios
     FOREIGN KEY(rol) REFERENCES rol (id)
 );
 
-CREATE TABLE paquetes
-(
-	id INT NOT NULL AUTO_INCREMENT, 
-    usuario_id INT NOT NULL,
-    descripcion VARCHAR(24) NOT NULL,
-    fecha_carga_sistema DATE,
-    unidades INT NOT NULL,
-    peso_kg INT NOT NULL,
-    volumen_m3 INT NOT NULL,
-    precio_cont_$ INT NOT NULL,
-    categoria INT NOT NULL,
-    PRIMARY KEY(id),
-    FOREIGN KEY(usuario_id) REFERENCES usuarios (id)
-);
-
 CREATE TABLE status_imp_exp
 (
 	id INT NOT NULL AUTO_INCREMENT,
@@ -84,10 +69,17 @@ CREATE TABLE exportaciones_importaciones
     FOREIGN KEY(status_id) REFERENCES status_imp_exp (id)
 );
 
-CREATE TABLE exportaciones_importaciones_paquetes
+CREATE TABLE paquetes
 (
-	tracking_number VARCHAR(16) NOT NULL,
-    paquete_id INT NOT NULL,
-    FOREIGN KEY(tracking_number) REFERENCES exportaciones_importaciones (tracking_number),
-    FOREIGN KEY(paquete_id) REFERENCES paquetes (id)
+	id INT NOT NULL AUTO_INCREMENT, 
+    tracking_number VARCHAR(16) NOT NULL,
+    descripcion VARCHAR(24) NOT NULL,
+    fecha_carga_sistema DATE,
+    unidades INT NOT NULL,
+    peso_kg INT NOT NULL,
+    volumen_m3 INT NOT NULL,
+    precio_cont_$ INT NOT NULL,
+    categoria INT NOT NULL,
+    PRIMARY KEY(id),
+    FOREIGN KEY(tracking_number) REFERENCES exportaciones_importaciones (tracking_number)
 );

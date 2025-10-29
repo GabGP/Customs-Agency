@@ -1,0 +1,493 @@
+const pool = require("../../config/database");
+
+module.exports = (app) => {
+
+    // REGISTER SERVICE
+    app.post("/service-register", async (req, res) => {
+        let connection = null;
+
+        try {
+            service = req.body.servicio
+            packages = req.body.paquetes
+
+            connection = await pool.getConnection();
+
+            await connection.query("ROLLBACK; SET TRANSACTION ISOLATION LEVEL REPEATABLE READ; START TRANSACTION;");
+
+            await connection.query(
+                "INSERT INTO exportaciones_importaciones (tracking_number, documento_id, exp_imp, transporte, pais_origen, pais_destino, status_id) VALUES (?, ?, ?, ?, ?, ?, ?);",
+                [service.tracking_number, service.documento_id, service.exp_imp, service.transporte, service.pais_origen, service.pais_destino, service.status_id]
+            );
+
+            for (let index = 0; index < packages.length; index++) {
+                const currPackage = packages[index];
+
+                await connection.query(
+                    "INSERT INTO paquetes (tracking_number, descripcion, fecha_carga_sistema, unidades, peso_kg, volumen_m3, precio_cont_$, categoria) VALUES (?, ?, DATE_FORMAT(NOW(),'%Y%m%d'), ?, ?, ?, ?, ?);",
+                    [currPackage.tracking_number, currPackage.descripcion, currPackage.unidades, currPackage.peso_kg, currPackage.volumen_m3, currPackage.precio_cont_$, currPackage.categoria]
+                );
+
+            }
+
+            await connection.query("COMMIT;");
+
+            res.json({
+                status: 0,
+                message: "Transaction succesfully done!"
+            });
+
+        } catch (error) {
+            connection = await pool.getConnection();
+            await connection.query("ROLLBACK;");
+
+            res.json({
+                status: 1,
+                message: `${error}`
+            });
+
+        } finally {
+            if (connection) {
+                connection.release();
+            }
+        }
+
+    });
+
+    // UPDATE PACKAGES
+    app.post("/service-update", async (req, res) => {
+        let connection = null;
+
+        try {
+            packages = req.body.paquetes
+
+            connection = await pool.getConnection();
+
+            await connection.query("ROLLBACK; SET TRANSACTION ISOLATION LEVEL REPEATABLE READ; START TRANSACTION;");
+
+            for (let index = 0; index < packages.length; index++) {
+                const currPackage = packages[index];
+
+                await connection.query(
+                    "UPDATE paquetes SET descripcion = ?, unidades = ?, peso_kg = ?, volumen_m3 = ?, precio_cont_$ = ?, categoria = ? WHERE id = ? and tracking_number = ?;",
+                    [currPackage.descripcion, currPackage.unidades, currPackage.peso_kg, currPackage.volumen_m3, currPackage.precio_cont_$, currPackage.categoria, currPackage.id, currPackage.tracking_number]
+                );
+
+            }
+
+            await connection.query("COMMIT;");
+
+            res.json({
+                status: 0,
+                message: "Transaction succesfully done!"
+            });
+
+        } catch (error) {
+            connection = await pool.getConnection();
+            await connection.query("ROLLBACK;");
+
+            res.json({
+                status: 1,
+                message: `${error}`
+            });
+
+        } finally {
+            if (connection) {
+                connection.release();
+            }
+        }
+
+    });
+
+    // UPDATE SERVICE STATUS
+    app.post("/service-status-update", async (req, res) => {
+        let connection = null;
+
+        try {
+            connection = await pool.getConnection();
+            await connection.query("UPDATE exportaciones_importaciones SET status_id = ? WHERE tracking_number = ?",
+                [req.body.status_id, req.body.tracking_number]);
+
+            res.json({
+                status: 0,
+                message: "Status succesfully updated!"
+            });
+
+        } catch (error) {
+            res.json({
+                status: 1,
+                message: `${error}`
+            });
+
+        } finally {
+            if (connection) {
+                connection.release();
+            }
+        }
+
+    });
+
+    // UPDATE SERVICE DUCA ID
+
+    // GET SERVICES SUMMARY
+    app.post("/services-summary", async (req, res) => {
+        let connection = null;
+
+        try {
+            connection = await pool.getConnection();
+            const data = await connection.query(
+                `SELECT
+                    ei.tracking_number ,
+                    count(p.id) AS packages_count,
+                    ei.exp_imp ,
+                    po.codigo_iso AS pais_origen,
+                    pd.codigo_iso AS pais_destino ,
+                    sie.descripcion AS status
+                FROM
+                    exportaciones_importaciones ei,
+                    paquetes p,
+                    status_imp_exp sie ,
+                    (
+                        SELECT
+                            ei.tracking_number ,
+                            cp.codigo_iso
+                        FROM
+                            exportaciones_importaciones ei ,
+                            codigo_pais cp
+                        WHERE
+                            ei.pais_origen = cp.id
+                    ) AS po,
+                    (
+                        SELECT
+                            ei.tracking_number ,
+                            cp.codigo_iso
+                        FROM
+                            exportaciones_importaciones ei ,
+                            codigo_pais cp
+                        WHERE
+                            ei.pais_destino = cp.id
+                    ) AS pd
+                WHERE
+                    ei.tracking_number = p.tracking_number
+                    AND ei.status_id = sie.id
+                    AND ei.tracking_number = po.tracking_number
+                    AND ei.tracking_number = pd.tracking_number
+                    AND ei.documento_id = ?
+                GROUP BY
+                    ei.tracking_number
+                ORDER BY
+                    sie.descripcion ASC;`,
+                [req.body.documento_id]);
+
+
+            var newData = [];
+
+            data.forEach(element => {
+                var newJSON = {
+                    tracking_number: element.tracking_number,
+                    packages_count: Number(element.packages_count),
+                    service_type: element.exp_imp,
+                    pais_origen: element.pais_origen,
+                    pais_destino: element.pais_destino,
+                    status: element.status
+                }
+                newData.push(newJSON);
+            });
+
+            if (data != "") {
+                res.json({
+                    status: 0,
+                    message: "Package service obtained!",
+                    data: newData
+                });
+
+            } else {
+                res.json({
+                    status: 2,
+                    message: "Request failed"
+                });
+            }
+
+        } catch (error) {
+            res.json({
+                status: 1,
+                message: `${error}`
+            });
+
+        } finally {
+            if (connection) {
+                connection.release();
+            }
+        }
+
+    });
+
+    // GET SERVICES SUMMARY (ADMIN)
+    app.get("/services-summary-admin", async (req, res) => {
+        let connection = null;
+
+        try {
+            connection = await pool.getConnection();
+            const data = await connection.query(
+                `SELECT
+                    ei.tracking_number ,
+                    count(p.id) AS packages_count,
+                    ei.exp_imp ,
+                    po.codigo_iso AS pais_origen,
+                    pd.codigo_iso AS pais_destino ,
+                    sie.descripcion AS status
+                FROM
+                    exportaciones_importaciones ei,
+                    paquetes p,
+                    status_imp_exp sie ,
+                    (
+                        SELECT
+                            ei.tracking_number ,
+                            cp.codigo_iso
+                        FROM
+                            exportaciones_importaciones ei ,
+                            codigo_pais cp
+                        WHERE
+                            ei.pais_origen = cp.id
+                    ) AS po,
+                    (
+                        SELECT
+                            ei.tracking_number ,
+                            cp.codigo_iso
+                        FROM
+                            exportaciones_importaciones ei ,
+                            codigo_pais cp
+                        WHERE
+                            ei.pais_destino = cp.id
+                    ) AS pd
+                WHERE
+                    ei.tracking_number = p.tracking_number
+                    AND ei.status_id = sie.id
+                    AND ei.tracking_number = po.tracking_number
+                    AND ei.tracking_number = pd.tracking_number
+                GROUP BY
+                    ei.tracking_number
+                ORDER BY
+                    sie.descripcion ASC;`);
+
+            var newData = [];
+
+            data.forEach(element => {
+                var newJSON = {
+                    tracking_number: element.tracking_number,
+                    packages_count: Number(element.packages_count),
+                    service_type: element.exp_imp,
+                    pais_origen: element.pais_origen,
+                    pais_destino: element.pais_destino,
+                    status: element.status
+                }
+                newData.push(newJSON);
+            });
+
+            if (data != "") {
+                res.json({
+                    status: 0,
+                    message: "Package service obtained!",
+                    data: newData
+                });
+
+            } else {
+                res.json({
+                    status: 2,
+                    message: "Request failed"
+                });
+            }
+
+        } catch (error) {
+            res.json({
+                status: 1,
+                message: `${error}`
+            });
+
+        } finally {
+            if (connection) {
+                connection.release();
+            }
+        }
+
+    });
+
+    // GET PACKAGE-SERVICE
+    app.get("/package-service-get/:tracking_number/:documento_id", async (req, res) => {
+        let connection = null;
+
+        try {
+            connection = await pool.getConnection();
+            const data = await connection.query(`
+                SELECT
+                    ei.documento_id ,
+                    ei.exp_imp,
+                    ei.transporte ,
+                    ei.pais_origen ,
+                    po.nombre_pais AS nombre_pais_origen,
+                    po.codigo_iso AS codigo_iso_origen,
+                    ei.pais_destino ,
+                    pd.nombre_pais AS nombre_pais_destino,
+                    pd.codigo_iso AS codigo_iso_destino,
+                    p.id AS paquete_id,
+                    p.fecha_carga_sistema ,
+                    p.descripcion ,
+                    p.categoria ,
+                    p.unidades ,
+                    p.peso_kg ,
+                    p.volumen_m3 ,
+                    p.precio_cont_$ ,
+                    ei.status_id ,
+                    sie.descripcion AS status
+                FROM
+                    exportaciones_importaciones ei,
+                    paquetes p,
+                    status_imp_exp sie ,
+                    (
+                        SELECT
+                            ei.tracking_number ,
+                            cp.codigo_iso ,
+                            cp.nombre_pais
+                        FROM
+                            exportaciones_importaciones ei ,
+                            codigo_pais cp
+                        WHERE
+                            ei.pais_origen = cp.id
+                    ) AS po,
+                    (
+                        SELECT
+                            ei.tracking_number ,
+                            cp.codigo_iso ,
+                            cp.nombre_pais
+                        FROM
+                            exportaciones_importaciones ei ,
+                            codigo_pais cp
+                        WHERE
+                            ei.pais_destino = cp.id
+                    ) AS pd
+                WHERE
+                    ei.tracking_number = p.tracking_number
+                    AND ei.tracking_number = po.tracking_number
+                    AND ei.tracking_number = pd.tracking_number
+                    AND sie.id = ei.status_id
+                    AND ei.tracking_number = ?
+                    AND ei.documento_id = ?
+                ;`, [req.params.tracking_number, req.params.documento_id]);
+
+            if (data != "") {
+                res.json({
+                    status: 0,
+                    message: "Package service obtained!",
+                    data: data
+                });
+
+            } else {
+                res.json({
+                    status: 2,
+                    message: "Request failed"
+                });
+            }
+
+        } catch (error) {
+            res.json({
+                status: 1,
+                message: `${error}`
+            });
+
+        } finally {
+            if (connection) {
+                connection.release();
+            }
+        }
+
+    });
+
+    //GET PACKAGE-SERVICE (ADMIN)
+    app.get("/package-service-get-admin/:tracking_number", async (req, res) => {
+        let connection = null;
+
+        try {
+            connection = await pool.getConnection();
+            const data = await connection.query(`
+                SELECT
+                    ei.documento_id ,
+                    ei.exp_imp,
+                    ei.transporte ,
+                    ei.pais_origen ,
+                    po.nombre_pais AS nombre_pais_origen,
+                    po.codigo_iso AS codigo_iso_origen,
+                    ei.pais_destino ,
+                    pd.nombre_pais AS nombre_pais_destino,
+                    pd.codigo_iso AS codigo_iso_destino,
+                    p.id AS paquete_id,
+                    p.fecha_carga_sistema ,
+                    p.descripcion ,
+                    p.categoria ,
+                    p.unidades ,
+                    p.peso_kg ,
+                    p.volumen_m3 ,
+                    p.precio_cont_$ ,
+                    ei.status_id ,
+                    sie.descripcion AS status
+                FROM
+                    exportaciones_importaciones ei,
+                    paquetes p,
+                    status_imp_exp sie ,
+                    (
+                        SELECT
+                            ei.tracking_number ,
+                            cp.codigo_iso ,
+                            cp.nombre_pais
+                        FROM
+                            exportaciones_importaciones ei ,
+                            codigo_pais cp
+                        WHERE
+                            ei.pais_origen = cp.id
+                    ) AS po,
+                    (
+                        SELECT
+                            ei.tracking_number ,
+                            cp.codigo_iso ,
+                            cp.nombre_pais
+                        FROM
+                            exportaciones_importaciones ei ,
+                            codigo_pais cp
+                        WHERE
+                            ei.pais_destino = cp.id
+                    ) AS pd
+                WHERE
+                    ei.tracking_number = p.tracking_number
+                    AND ei.tracking_number = po.tracking_number
+                    AND ei.tracking_number = pd.tracking_number
+                    AND sie.id = ei.status_id
+                    AND ei.tracking_number = ?
+                ;`, [req.params.tracking_number]);
+
+            if (data != "") {
+                res.json({
+                    status: 0,
+                    message: "Package service obtained!",
+                    data: data
+                });
+
+            } else {
+                res.json({
+                    status: 2,
+                    message: "Request failed"
+                });
+            }
+
+        } catch (error) {
+            res.json({
+                status: 1,
+                message: `${error}`
+            });
+
+        } finally {
+            if (connection) {
+                connection.release();
+            }
+        }
+
+    });
+
+}
