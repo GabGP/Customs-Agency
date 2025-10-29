@@ -56,6 +56,7 @@ export class PackageViewComponent {
 
   changeEditState() {
     this.editMode = !this.editMode;
+    this.ngOnInit();
   }
 
   goTo(route: string) {
@@ -75,25 +76,7 @@ export class PackageViewComponent {
     this.status.clearCountriesTable();
     this.status.clearCurrServiceTable();
     this.status.clearCurrPackagesTable();
-
-    this.backend.getUserInformation(this.getUserID()).subscribe(x => {
-
-      switch (x.status) {
-        case 1:
-          this.openSnackbar("ERROR! Document ID retrieval failed.");
-          break;
-
-        case 2:
-          this.openSnackbar(x.message); // User 
-          break;
-
-        default:
-
-          if (x.data != null) {
-            this.documentID = x.data[0].documento_id;
-          }
-      }
-    });
+    this.clearThesePackages();
 
     this.backend.getCountriesOrderedByName().subscribe(x => {
       //console.log(`Countries: ${JSON.stringify(x)}`);
@@ -158,65 +141,6 @@ export class PackageViewComponent {
 
               x.data.forEach(currPackage => {
                 var newPackage = {
-                  package_id: currPackage.paquete_id,
-                  description: currPackage.descripcion,
-                  category: currPackage.categoria,
-                  units: currPackage.unidades,
-                  weight: currPackage.peso_kg,
-                  volume: currPackage.volumen_m3,
-                  price: currPackage.precio_cont_$
-                };
-
-                this.packages.push(newPackage);
-              });
-
-              this.status.updateCurrPackagesTable(this.packages);
-
-            }
-            break;
-        }
-
-      });
-
-    } else {
-
-      this.backend.getPackagesFromService(this.currTrackingNumber, this.documentID).subscribe(x => {
-        //console.log(`Package from Service: ${JSON.stringify(x)}`);
-
-        switch (x.status) {
-          case 1:
-            console.log("ERROR! Packages couldn't be retrieved");
-            //console.log(x);
-            break;
-
-          case 2:
-            //console.log(x); // No packages
-            break;
-
-          default:
-            //console.log(x); // Success
-
-            if (x.data != null) {
-              this.documentID = x.data[0].documento_id;
-
-              var newService = {
-                document_id: x.data[0].documento_id,
-                transport: x.data[0].transporte,
-                service_type: x.data[0].exp_imp,
-                country_origin: x.data[0].pais_origen,
-                country_name_origin: x.data[0].nombre_pais_origen,
-                country_iso_code_origin: x.data[0].codigo_iso_origen,
-                country_destination: x.data[0].pais_destino,
-                country_name_destination: x.data[0].nombre_pais_destino,
-                country_iso_code_destination: x.data[0].codigo_iso_destino,
-                status_id: x.data[0].status_id,
-                status: x.data[0].status
-              };
-
-              this.status.updateCurrServiceTable(newService);
-
-              x.data.forEach(currPackage => {
-                var newPackage = {
                   "paquete_id": currPackage.paquete_id,
                   "tracking_number": currPackage.tracking_number,
                   "descripcion": currPackage.descripcion,
@@ -231,6 +155,7 @@ export class PackageViewComponent {
               });
 
               this.status.updateCurrPackagesTable(this.packages);
+              //console.log(this.currPackages())
 
             }
             break;
@@ -238,9 +163,89 @@ export class PackageViewComponent {
 
       });
 
+    } else {
+
+      this.backend.getUserInformation(this.getUserID()).subscribe(x => {
+
+        switch (x.status) {
+          case 1:
+            this.openSnackbar("ERROR! Document ID retrieval failed.");
+            break;
+
+          case 2:
+            this.openSnackbar(x.message); // User 
+            break;
+
+          default:
+
+            if (x.data != null) {
+              this.documentID = x.data[0].documento_id;
+
+              this.backend.getPackagesFromService(this.currTrackingNumber, this.documentID).subscribe(x => {
+                //console.log(`Package from Service: ${JSON.stringify(x)}`);
+
+                switch (x.status) {
+                  case 1:
+                    console.log("ERROR! Packages couldn't be retrieved");
+                    //console.log(x);
+                    break;
+
+                  case 2:
+                    //console.log(x); // No packages
+                    break;
+
+                  default:
+                    //console.log(x); // Success
+
+                    if (x.data != null) {
+                      this.documentID = x.data[0].documento_id;
+
+                      var newService = {
+                        document_id: x.data[0].documento_id,
+                        transport: x.data[0].transporte,
+                        service_type: x.data[0].exp_imp,
+                        country_origin: x.data[0].pais_origen,
+                        country_name_origin: x.data[0].nombre_pais_origen,
+                        country_iso_code_origin: x.data[0].codigo_iso_origen,
+                        country_destination: x.data[0].pais_destino,
+                        country_name_destination: x.data[0].nombre_pais_destino,
+                        country_iso_code_destination: x.data[0].codigo_iso_destino,
+                        status_id: x.data[0].status_id,
+                        status: x.data[0].status
+                      };
+
+                      this.status.updateCurrServiceTable(newService);
+
+                      x.data.forEach(currPackage => {
+                        var newPackage = {
+                          "paquete_id": currPackage.paquete_id,
+                          "tracking_number": currPackage.tracking_number,
+                          "descripcion": currPackage.descripcion,
+                          "categoria": currPackage.categoria,
+                          "unidades": currPackage.unidades,
+                          "peso_kg": currPackage.peso_kg,
+                          "volumen_m3": currPackage.volumen_m3,
+                          "precio_cont_$": currPackage.precio_cont_$
+                        };
+
+                        this.packages.push(newPackage);
+                      });
+
+                      this.status.updateCurrPackagesTable(this.packages);
+
+                    }
+                    break;
+                }
+
+              });
+
+            }
+        }
+      });
+
+
+
     }
-
-
 
     this.backend.getTransports().subscribe(x => {
       //console.log(`Transports: ${JSON.stringify(x)}`);
@@ -304,6 +309,10 @@ export class PackageViewComponent {
   removeThisPackage(packageNumber: number) {
     var deleteCount = 1;
     this.packages.splice(packageNumber, deleteCount);
+  }
+
+  clearThesePackages() {
+    this.packages = [];
   }
 
   // Submit Registration
@@ -442,7 +451,7 @@ export class PackageViewComponent {
 
         default:
           this.openSnackbar("Submission successful!"); // Success!
-          
+
           var duca_id = x.data;
 
           this.backend.updateServiceDUCA(duca_id, this.currTrackingNumber).subscribe(x => {
@@ -500,7 +509,7 @@ export class PackageViewComponent {
       });
     });
 
-    return result.toFixed(2);
+    return result;
   }
 
 }
