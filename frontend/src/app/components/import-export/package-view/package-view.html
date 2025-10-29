@@ -116,7 +116,7 @@
                             <mat-label>Description</mat-label>
                             <input type="text" matInput [(ngModel)]="package.descripcion" maxlength="24"
                                 name="description" />
-                            <mat-hint align="end">{{package.description.length}}/24</mat-hint>
+                            <mat-hint align="end">{{package.descripcion.length}}/24</mat-hint>
                         </mat-form-field>
 
                         <mat-form-field class="input">
@@ -191,7 +191,7 @@
             @for (currCategory of categoriesAPI(); track $index) {
 
             @if (package.category == currCategory.idCategoria) {
-            <p>Package: {{package.description}} - ${{(package.price * currCategory.Impuesto).toFixed(2)}} USD</p>
+            <p>Package: {{package.description}} - ${{(package.price * currCategory.Impuesto)}} USD</p>
             }
 
             }
@@ -311,7 +311,7 @@
 
                     <p>
 
-                        {{package.description}}
+                        {{package.descripcion}}
 
                     </p>
 
@@ -357,7 +357,7 @@
 
                     <p>
 
-                        ${{package.precio_cont_$.toFixed(2)}} USD
+                        ${{package.precio_cont_$}} USD
 
                     </p>
 
@@ -382,7 +382,7 @@
             @for (currCategory of categoriesAPI(); track $index) {
 
             @if (package.categoria == currCategory.idCategoria) {
-            <p>Package: {{package.description}} - ${{(package.precio_cont_$ * currCategory.Impuesto).toFixed(2)}} USD
+            <p>Package: {{package.descripcion}} - ${{(package.precio_cont_$ * currCategory.Impuesto)}} USD
             </p>
             }
 

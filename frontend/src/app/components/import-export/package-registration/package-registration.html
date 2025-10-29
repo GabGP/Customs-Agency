@@ -83,7 +83,7 @@
                 <mat-expansion-panel>
                     <mat-expansion-panel-header>
                         <mat-panel-title> Package #{{$index + 1}} </mat-panel-title>
-                        <mat-panel-description> {{package.description}} </mat-panel-description>
+                        <mat-panel-description> {{package.descripcion}} </mat-panel-description>
                     </mat-expansion-panel-header>
 
                     <form class="package-registration-form">
@@ -92,7 +92,7 @@
                             <mat-label>Description</mat-label>
                             <input type="text" matInput [(ngModel)]="package.descripcion" maxlength="24"
                                 name="description" />
-                            <mat-hint align="end">{{package.description.length}}/24</mat-hint>
+                            <mat-hint align="end">{{package.descripcion.length}}/24</mat-hint>
                         </mat-form-field>
 
                         <mat-form-field class="input">
@@ -164,7 +164,7 @@
             @for (currCategory of categoriesAPI(); track $index) {
 
             @if (package.category == currCategory.idCategoria) {
-            <p>Package: {{package.description}} - ${{(package.price * currCategory.Impuesto).toFixed(2)}} USD</p>
+            <p>Package: {{package.description}} - ${{(package.price * currCategory.Impuesto)}} USD</p>
             }
 
             }
