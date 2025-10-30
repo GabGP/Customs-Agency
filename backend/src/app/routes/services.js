@@ -12,7 +12,9 @@ module.exports = (app) => {
 
             connection = await pool.getConnection();
 
-            await connection.query("ROLLBACK; SET TRANSACTION ISOLATION LEVEL REPEATABLE READ; START TRANSACTION;");
+            await connection.query("ROLLBACK;");
+            //await connection.query("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ;");
+            await connection.query("START TRANSACTION;");
 
             await connection.query(
                 "INSERT INTO exportaciones_importaciones (tracking_number, documento_id, exp_imp, transporte, pais_origen, pais_destino, status_id) VALUES (?, ?, ?, ?, ?, ?, ?);",
@@ -62,14 +64,18 @@ module.exports = (app) => {
 
             connection = await pool.getConnection();
 
-            await connection.query("ROLLBACK; SET TRANSACTION ISOLATION LEVEL REPEATABLE READ; START TRANSACTION;");
+            await connection.query("ROLLBACK;");
+            //await connection.query("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ;");
+            await connection.query("START TRANSACTION;");
 
             for (let index = 0; index < packages.length; index++) {
                 const currPackage = packages[index];
 
+                console.log(currPackage)
+
                 await connection.query(
-                    "UPDATE paquetes SET descripcion = ?, unidades = ?, peso_kg = ?, volumen_m3 = ?, precio_cont_$ = ?, categoria = ? WHERE id = ? and tracking_number = ?;",
-                    [currPackage.descripcion, currPackage.unidades, currPackage.peso_kg, currPackage.volumen_m3, currPackage.precio_cont_$, currPackage.categoria, currPackage.id, currPackage.tracking_number]
+                    "UPDATE paquetes SET descripcion = ?, unidades = ?, peso_kg = ?, volumen_m3 = ?, precio_cont_$ = ?, categoria = ? WHERE id = ? AND tracking_number = ?;",
+                    [currPackage.descripcion, currPackage.unidades, currPackage.peso_kg, currPackage.volumen_m3, currPackage.precio_cont_$, currPackage.categoria, currPackage.paquete_id, currPackage.tracking_number]
                 );
 
             }
@@ -346,6 +352,7 @@ module.exports = (app) => {
             const data = await connection.query(`
                 SELECT
                     ei.documento_id ,
+                    ei.tracking_number ,
                     ei.exp_imp,
                     ei.transporte ,
                     ei.pais_origen ,
@@ -436,6 +443,7 @@ module.exports = (app) => {
             const data = await connection.query(`
                 SELECT
                     ei.documento_id ,
+                    ei.tracking_number ,
                     ei.exp_imp,
                     ei.transporte ,
                     ei.pais_origen ,
