@@ -376,6 +376,8 @@ export class PackageViewComponent {
     this.country_destination = "";
   }
 
+  // Update Registration
+
   updateRegistration() {
 
     this.backend.updateServicePackages(this.packages).subscribe(x => {
@@ -387,7 +389,13 @@ export class PackageViewComponent {
 
   }
 
+  // Submit Packages to Verification
+
+  // Request Updates or Verification
+
   // Approve Registration
+
+  duca_id: number = 0;
 
   approveRegistration() {
     const CUSTOMS_ID = "522165433216";
@@ -437,9 +445,11 @@ export class PackageViewComponent {
         default:
           this.openSnackbar("Submission successful!"); // Success!
 
-          var duca_id = x.data;
+          if (x.data[0].ID != null) {
 
-          this.backend.updateServiceDUCA(duca_id, this.currTrackingNumber).subscribe(x => {
+          this.duca_id = x.data[0].ID;
+
+          this.backend.updateServiceDUCA(this.duca_id, this.currTrackingNumber).subscribe(x => {
 
             if (x.status != 0) {
               this.openSnackbar("ERROR! DUCA ID couldn't be stored.");
@@ -470,7 +480,8 @@ export class PackageViewComponent {
             }
 
           });
-
+            
+          }
 
           break;
       }
@@ -478,6 +489,8 @@ export class PackageViewComponent {
     });
 
   }
+
+  // Send Payment Confirmation
 
   getEstimatedTotal() {
     var result = 0;
