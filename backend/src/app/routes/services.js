@@ -532,7 +532,7 @@ module.exports = (app) => {
                 SELECT
                     ei.duca_id
                 FROM
-                    exportaciones_importaciones ei,
+                    exportaciones_importaciones ei
                 WHERE
                     ei.tracking_number = ?
                 ;`, [req.params.tracking_number]);

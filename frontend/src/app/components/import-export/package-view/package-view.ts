@@ -160,6 +160,46 @@ export class PackageViewComponent {
               this.status.updateCurrPackagesTable(this.packages);
               //console.log(this.currPackages())
 
+              if (this.currService().status_id > 1) {
+
+                this.backend.getDUCAFromService(this.currTrackingNumber).subscribe(x => {
+
+                  switch (x.status) {
+                    case 1:
+                      console.log("ERROR! DUCA ID couldn't be retrieved");
+                      //console.log(x);
+                      break;
+
+                    case 2:
+                      //console.log(x); // No DUCA
+                      break;
+
+                    default:
+                      //console.log(x); // Success
+
+                      if (x.data != null) {
+                        this.duca_id = x.data[0].duca_id;
+
+                        if (this.currService().status_id == 2) {
+
+                          this.backend.consultDUCA(this.duca_id).subscribe(x => {
+                            //console.log(`DUCA: ${JSON.stringify(x)}`);
+
+                            if (x.data[0].Saldo != null) {
+                              this.toPay = x.data[0].Saldo
+                            }
+
+                          });
+
+                        }
+                      }
+                      break;
+                  }
+
+                });
+
+              }
+
             }
             break;
         }
@@ -235,6 +275,46 @@ export class PackageViewComponent {
                       });
 
                       this.status.updateCurrPackagesTable(this.packages);
+
+                      if (this.currService().status_id > 1) {
+
+                        this.backend.getDUCAFromService(this.currTrackingNumber).subscribe(x => {
+
+                          switch (x.status) {
+                            case 1:
+                              console.log("ERROR! DUCA ID couldn't be retrieved");
+                              //console.log(x);
+                              break;
+
+                            case 2:
+                              //console.log(x); // No DUCA
+                              break;
+
+                            default:
+                              //console.log(x); // Success
+
+                              if (x.data != null) {
+                                this.duca_id = x.data[0].duca_id;
+
+                                if (this.currService().status_id == 2) {
+
+                                  this.backend.consultDUCA(this.duca_id).subscribe(x => {
+                                    //console.log(`DUCA: ${JSON.stringify(x)}`);
+
+                                    if (x.data[0].Saldo != null) {
+                                      this.toPay = x.data[0].Saldo
+                                    }
+
+                                  });
+
+                                }
+                              }
+                              break;
+                          }
+
+                        });
+
+                      }
 
                     }
                     break;
@@ -315,46 +395,6 @@ export class PackageViewComponent {
       }
 
     });
-
-    if (this.currService().status_id > 1) {
-
-      this.backend.getDUCAFromService(this.currTrackingNumber).subscribe(x => {
-
-        switch (x.status) {
-          case 1:
-            console.log("ERROR! DUCA ID couldn't be retrieved");
-            //console.log(x);
-            break;
-
-          case 2:
-            //console.log(x); // No DUCA
-            break;
-
-          default:
-            //console.log(x); // Success
-
-            if (x.data != null) {
-              this.duca_id = x.data[0].duca_id;
-            }
-            break;
-        }
-
-      });
-
-    }
-
-    if (this.currService().status_id == 2) {
-
-      this.backend.consultDUCA(this.duca_id).subscribe(x => {
-        //console.log(`DUCA: ${JSON.stringify(x)}`);
-
-        if (x.data[0].Saldo != null) {
-          this.toPay = x.data[0].Saldo
-        }
-
-      });
-
-    }
 
   }
 
