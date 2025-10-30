@@ -168,7 +168,7 @@ export class PackageRegistrationComponent {
 
   addPackage() {
     var newPackage = {
-      "tracking_number": "",
+      "tracking_number": this.currTrackingNumber,
       "descripcion": "",
       "categoria": 0,
       "unidades": 0,
