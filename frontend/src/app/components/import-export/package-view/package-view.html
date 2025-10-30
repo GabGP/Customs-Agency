@@ -6,8 +6,31 @@
 
     <div class="title">
         Service #{{currTrackingNumber}}
-        <hr>
+
         <p class="status">Status: {{currService().status}}</p>
+
+        @switch (currService().status_id) {
+
+        @case (-1) {
+        <mat-progress-bar mode="determinate" value="20"></mat-progress-bar>
+        }
+
+        @case (0) {
+        <mat-progress-bar mode="determinate" value="40"></mat-progress-bar>
+        }
+
+        @case (1) {
+        <mat-progress-bar mode="determinate" value="60"></mat-progress-bar>
+        }
+
+        @case (2) {
+        <mat-progress-bar mode="determinate" value="80"></mat-progress-bar>
+        }
+
+        @case (3) {
+        <mat-progress-bar mode="determinate" value="100"></mat-progress-bar>
+        }
+        }
     </div>
 
     <!-- -1 = Registration Received -->
@@ -17,7 +40,7 @@
     <div class="edit-message">
         <!--check if role == admin or customer-->
 
-        The registration has not been approved yet. So it can still be edited.
+        The registration has not been submitted yet. So it can still be edited.
 
         <button (click)="changeEditState()" mat-button>
             <mat-icon>
@@ -38,57 +61,79 @@
 
         <div class="information">
 
-            <b>Document ID</b>
+            <div class="left">
 
-            <p>
+                <b>Document ID</b>
 
-                {{currService().document_id}}
+                <p>
 
-            </p>
+                    {{currService().document_id}}
 
-            <b>Service Type</b>
+                </p>
 
-            <p>
+                <b>DUCA ID</b>
 
-                @if (currService().service_type == 0) {
-                Export
-                }
+                <p>
 
-                @else {
-                Import
-                }
+                    @if (duca_id == 0) {
+                    N/A
+                    }
 
-            </p>
+                    @else {
+                    {{duca_id}}
+                    }
 
-            <b>Mode of Transport</b>
+                </p>
 
-            <p>
+                <b>Service Type</b>
 
-                @for (currTransport of transportAPI(); track $index) {
+                <p>
 
-                @if (currService().transport == currTransport.idTransporte) {
-                {{currTransport.Nombre}}
-                }
+                    @if (currService().service_type == 0) {
+                    Export
+                    }
 
-                }
+                    @else {
+                    Import
+                    }
 
-            </p>
+                </p>
 
-            <b>Origin</b>
+            </div>
 
-            <p>
+            <div class="right">
 
-                {{currService().country_name_origin}}
+                <b>Mode of Transport</b>
 
-            </p>
+                <p>
 
-            <b>Destination</b>
+                    @for (currTransport of transportAPI(); track $index) {
 
-            <p>
+                    @if (currService().transport == currTransport.idTransporte) {
+                    {{currTransport.Nombre}}
+                    }
 
-                {{currService().country_name_destination}}
+                    }
 
-            </p>
+                </p>
+
+                <b>Origin</b>
+
+                <p>
+
+                    {{currService().country_name_origin}}
+
+                </p>
+
+                <b>Destination</b>
+
+                <p>
+
+                    {{currService().country_name_destination}}
+
+                </p>
+
+            </div>
 
         </div>
 
@@ -235,57 +280,79 @@
 
         <div class="information">
 
-            <b>Document ID</b>
+            <div class="left">
 
-            <p>
+                <b>Document ID</b>
 
-                {{currService().document_id}}
+                <p>
 
-            </p>
+                    {{currService().document_id}}
 
-            <b>Service Type</b>
+                </p>
 
-            <p>
+                <b>DUCA ID</b>
 
-                @if (currService().service_type == 0) {
-                Export
-                }
+                <p>
 
-                @else {
-                Import
-                }
+                    @if (duca_id == 0) {
+                    N/A
+                    }
 
-            </p>
+                    @else {
+                    {{duca_id}}
+                    }
 
-            <b>Mode of Transport</b>
+                </p>
 
-            <p>
+                <b>Service Type</b>
 
-                @for (currTransport of transportAPI(); track $index) {
+                <p>
 
-                @if (currService().transport == currTransport.idTransporte) {
-                {{currTransport.Nombre}}
-                }
+                    @if (currService().service_type == 0) {
+                    Export
+                    }
 
-                }
+                    @else {
+                    Import
+                    }
 
-            </p>
+                </p>
 
-            <b>Origin</b>
+            </div>
 
-            <p>
+            <div class="right">
 
-                {{currService().country_name_origin}}
+                <b>Mode of Transport</b>
 
-            </p>
+                <p>
 
-            <b>Destination</b>
+                    @for (currTransport of transportAPI(); track $index) {
 
-            <p>
+                    @if (currService().transport == currTransport.idTransporte) {
+                    {{currTransport.Nombre}}
+                    }
 
-                {{currService().country_name_destination}}
+                    }
 
-            </p>
+                </p>
+
+                <b>Origin</b>
+
+                <p>
+
+                    {{currService().country_name_origin}}
+
+                </p>
+
+                <b>Destination</b>
+
+                <p>
+
+                    {{currService().country_name_destination}}
+
+                </p>
+
+            </div>
 
         </div>
 
@@ -371,23 +438,23 @@
 
     </mat-card>
 
-    
+
 
     <mat-card appearance="outlined" class="total-card">
 
         @switch (currService().status_id) {
 
-            @case (2) {
-                <h2>Pending Payment</h2>
-            }
+        @case (2) {
+        <h2>Pending Payment</h2>
+        }
 
-            @case (3) {
-                <h2>Payment Completed</h2>
-            }
+        @case (3) {
+        <h2>Payment Completed</h2>
+        }
 
-            @default {
-                <h2>Estimated Price</h2>
-            }
+        @default {
+        <h2>Estimated Price</h2>
+        }
         }
 
         <div class="information">
@@ -422,16 +489,16 @@
         @switch (currService().status_id) {
 
         @case (-1) {
-        <button mat-flat-button  class="submit-button">
+        <button mat-flat-button (click)="submitPackagesForVerification()" class="submit-button">
             <mat-icon>check</mat-icon>
-            Send Packages for Verification
+            Submit Packages for Verification
         </button>
         }
 
         @case (0) {
-        <button mat-flat-button  class="submit-button">
+        <button mat-flat-button (click)="requestUpdatesAndVerification()" class="submit-button">
             <mat-icon>check</mat-icon>
-            Request Updates or Verification
+            Request Updates and Verification
         </button>
         }
 
@@ -443,7 +510,23 @@
         }
 
         @case (2) {
-        <button mat-flat-button class="submit-button">
+
+        <form class="receipt-form">
+            
+            <mat-form-field appearance="outline" class="input-field">
+                <mat-label>Receipt Nr.</mat-label>
+                <input type="number" matInput [(ngModel)]="receiptNumber" maxlength="16" name="status-id">
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="input-field">
+                <mat-label>Amount ($)</mat-label>
+                <input type="number" matInput [(ngModel)]="amount" maxlength="8" name="description">
+            </mat-form-field>
+
+        </form>
+
+
+        <button mat-flat-button (click)="sendPaymentConfirmation()" class="submit-button">
             <mat-icon>check</mat-icon>
             Send Payment Confirmation
         </button>

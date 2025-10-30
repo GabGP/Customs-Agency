@@ -39,6 +39,10 @@
 
         .information {
             width: 400px;
+
+            display: flex;
+            justify-content: space-around;
+
         }
 
         .package-view-form {
@@ -139,6 +143,19 @@
         .cancel {
             text-decoration: underline;
             cursor: pointer;
+        }
+
+        .receipt-form {
+            margin-top: 20px;
+            width: 400px;
+
+            display: flex;
+            justify-content: space-around;
+
+            .input-field {
+                width: 180px;
+            }
+
         }
     }
 

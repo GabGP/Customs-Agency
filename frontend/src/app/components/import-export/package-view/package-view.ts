@@ -16,6 +16,7 @@ import { MatCardModule } from '@angular/material/card';
 import { MatExpansionModule } from '@angular/material/expansion';
 import { DatePipe } from '@angular/common';
 import { HttpErrorResponse } from '@angular/common/http';
+import { MatProgressBarModule } from '@angular/material/progress-bar';
 
 @Component({
   selector: 'app-package-registration',
@@ -29,7 +30,8 @@ import { HttpErrorResponse } from '@angular/common/http';
     MatOptionModule,
     MatSelectModule,
     MatCardModule,
-    MatExpansionModule
+    MatExpansionModule,
+    MatProgressBarModule
   ],
   templateUrl: './package-view.html',
   styleUrl: './package-view.scss'
@@ -383,15 +385,65 @@ export class PackageViewComponent {
     this.backend.updateServicePackages(this.packages).subscribe(x => {
 
       this.openSnackbar(x.message);
-      this.goTo('services')
+      this.goTo("services")
 
     });
 
   }
 
-  // Submit Packages to Verification
+  // Submit Packages for Verification - Simulation
 
-  // Request Updates or Verification
+  submitPackagesForVerification() {
+
+    this.backend.updateServiceStatus(0, this.currTrackingNumber).subscribe(x => {
+      //console.log(`PackagesToService: ${JSON.stringify(x)}`);
+
+      switch (x.status) {
+        case 1:
+          this.openSnackbar("ERROR! Status change not possible.");
+          break;
+
+        case 2:
+          this.openSnackbar("Status change failed!"); // Status change failed
+          break;
+
+        default:
+          // Success!
+
+          this.ngOnInit();
+          break;
+      }
+
+    });
+
+  }
+
+  // Request Updates and Verification - Simulation
+
+  requestUpdatesAndVerification() {
+
+    this.backend.updateServiceStatus(1, this.currTrackingNumber).subscribe(x => {
+      //console.log(`PackagesToService: ${JSON.stringify(x)}`);
+
+      switch (x.status) {
+        case 1:
+          this.openSnackbar("ERROR! Status change not possible.");
+          break;
+
+        case 2:
+          this.openSnackbar("Status change failed!"); // Status change failed
+          break;
+
+        default:
+          // Success!
+
+          this.ngOnInit();
+          break;
+      }
+
+    });
+
+  }
 
   // Approve Registration
 
@@ -447,40 +499,40 @@ export class PackageViewComponent {
 
           if (x.data[0].ID != null) {
 
-          this.duca_id = x.data[0].ID;
+            this.duca_id = x.data[0].ID;
 
-          this.backend.updateServiceDUCA(this.duca_id, this.currTrackingNumber).subscribe(x => {
+            this.backend.updateServiceDUCA(this.duca_id, this.currTrackingNumber).subscribe(x => {
 
-            if (x.status != 0) {
-              this.openSnackbar("ERROR! DUCA ID couldn't be stored.");
-            } else {
-              // Success! Change status to DUCA submitted
+              if (x.status != 0) {
+                this.openSnackbar("ERROR! DUCA ID couldn't be stored.");
+              } else {
+                // Success! Change status to DUCA submitted
 
-              this.backend.updateServiceStatus(200, this.currTrackingNumber).subscribe(x => {
-                //console.log(`PackagesToService: ${JSON.stringify(x)}`);
+                this.backend.updateServiceStatus(2, this.currTrackingNumber).subscribe(x => {
+                  //console.log(`PackagesToService: ${JSON.stringify(x)}`);
 
-                switch (x.status) {
-                  case 1:
-                    this.openSnackbar("ERROR! Status change not possible.");
-                    break;
+                  switch (x.status) {
+                    case 1:
+                      this.openSnackbar("ERROR! Status change not possible.");
+                      break;
 
-                  case 2:
-                    this.openSnackbar("Status change failed!"); // Status change failed
-                    break;
+                    case 2:
+                      this.openSnackbar("Status change failed!"); // Status change failed
+                      break;
 
-                  default:
-                    // Success!
+                    default:
+                      // Success!
 
-                    this.goTo("services");
-                    break;
-                }
+                      this.ngOnInit();
+                      break;
+                  }
 
-              });
+                });
 
-            }
+              }
 
-          });
-            
+            });
+
           }
 
           break;
@@ -490,7 +542,35 @@ export class PackageViewComponent {
 
   }
 
-  // Send Payment Confirmation
+  // Send Payment Confirmation - Simulation
+
+  receiptNumber: number = 0;
+  amount: number = 0;
+
+  sendPaymentConfirmation() {
+
+    this.backend.updateServiceStatus(3, this.currTrackingNumber).subscribe(x => {
+      //console.log(`PackagesToService: ${JSON.stringify(x)}`);
+
+      switch (x.status) {
+        case 1:
+          this.openSnackbar("ERROR! Status change not possible.");
+          break;
+
+        case 2:
+          this.openSnackbar("Status change failed!"); // Status change failed
+          break;
+
+        default:
+          // Success!
+
+          this.ngOnInit();
+          break;
+      }
+
+    });
+
+  }
 
   getEstimatedTotal() {
     var result = 0;
