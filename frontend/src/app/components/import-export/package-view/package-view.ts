@@ -287,17 +287,17 @@ export class PackageViewComponent {
     this.backend.getCategories().subscribe({
 
       next: x => {
-      //console.log(`Categories: ${JSON.stringify(x)}`);
+        //console.log(`Categories: ${JSON.stringify(x)}`);
 
-      if (x != null) {
-        //console.log(x);
-        this.status.updateCategoriesAPI(x);
+        if (x != null) {
+          //console.log(x);
+          this.status.updateCategoriesAPI(x);
 
-      } else {
-        console.log("ERROR! Categories couldn't be retrieved");
-      }
+        } else {
+          console.log("ERROR! Categories couldn't be retrieved");
+        }
 
-    },
+      },
 
       error: err => {
 
@@ -380,68 +380,11 @@ export class PackageViewComponent {
 
   updateRegistration() {
 
-    var status_id = -1; // Registration Received
+    this.backend.updateServicePackages(this.packages).subscribe(x => {
 
-    var service =
-    {
-      "tracking_number": this.currTrackingNumber,
-      "documento_id": this.documentID,
-      "exp_imp": this.service_type,
-      "transporte": this.transport,
-      "pais_origen": this.country_origin,
-      "pais_destino": this.country_destination,
-      "status_id": status_id
-    }
+      this.openSnackbar(x.message);
 
-    // Export
-    if (this.service_type == 0) {
-
-      switch (this.country_origin) {
-        case '21': // Belgium
-
-          break;
-
-        case '12': // France
-
-          this.backend.addService(service, this.packages).subscribe(x => {
-
-            this.openSnackbar(x.message);
-
-          });
-
-          break;
-
-        case '14': // Italy
-
-          break;
-
-      }
-
-      // Import
-    } else if (this.service_type == 1) {
-
-      switch (this.country_destination) {
-        case '21': // Belgium
-
-          break;
-
-        case '12': // France
-
-          this.backend.addService(service, this.packages).subscribe(x => {
-
-            this.openSnackbar(x.message);
-
-          });
-
-          break;
-
-        case '14': // Italy
-
-          break;
-
-      }
-
-    }
+    });
 
   }
 
