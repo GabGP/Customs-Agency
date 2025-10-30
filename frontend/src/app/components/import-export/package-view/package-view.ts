@@ -244,8 +244,6 @@ export class PackageViewComponent {
         }
       });
 
-
-
     }
 
     this.backend.getTransports().subscribe({
@@ -337,7 +335,7 @@ export class PackageViewComponent {
 
   addPackage() {
     var newPackage = {
-      "tracking_number": "",
+      "tracking_number": this.currTrackingNumber,
       "descripcion": "",
       "categoria": 0,
       "unidades": 0,
@@ -383,6 +381,7 @@ export class PackageViewComponent {
     this.backend.updateServicePackages(this.packages).subscribe(x => {
 
       this.openSnackbar(x.message);
+      this.goTo('services')
 
     });
 
