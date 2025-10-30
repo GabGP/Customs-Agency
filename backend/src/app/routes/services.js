@@ -71,8 +71,6 @@ module.exports = (app) => {
             for (let index = 0; index < packages.length; index++) {
                 const currPackage = packages[index];
 
-                console.log(currPackage)
-
                 await connection.query(
                     "UPDATE paquetes SET descripcion = ?, unidades = ?, peso_kg = ?, volumen_m3 = ?, precio_cont_$ = ?, categoria = ? WHERE id = ? AND tracking_number = ?;",
                     [currPackage.descripcion, currPackage.unidades, currPackage.peso_kg, currPackage.volumen_m3, currPackage.precio_cont_$, currPackage.categoria, currPackage.paquete_id, currPackage.tracking_number]
