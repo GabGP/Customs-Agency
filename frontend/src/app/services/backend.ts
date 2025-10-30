@@ -1,6 +1,7 @@
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { CountriesResponse, ImportExportPackagesResponse, ImportExportResponse, ImportExportStatusResponse, PackagesResponse, UsersResponse } from '../models/response.model';
+import { catchError, throwError, timeout } from 'rxjs';
 
 const DOMAIN = "http://26.94.87.242:3333"
 
@@ -231,13 +232,28 @@ export class BackendService {
   getTransports() {
     let headers = this.getHeaders();
 
-    return this.http.get<any>('http://26.219.226.168/SAT/API/ListadoTransportes.php', { headers });
+    return this.http.get<any>('http://26.219.226.168/SAT/API/ListadoTransportes.php', { headers }).
+      pipe(
+        timeout(5000), // 5 seconds
+        catchError((error) => {
+          
+          return throwError(() => error);
+        })
+      );
+
   }
 
   getCategories() {
     let headers = this.getHeaders();
 
-    return this.http.get<any>('http://26.219.226.168/SAT/API/ListadoCategorias.php', { headers });
+    return this.http.get<any>('http://26.219.226.168/SAT/API/ListadoCategorias.php', { headers }).
+      pipe(
+        timeout(5000), // 5 seconds
+        catchError((error) => {
+          
+          return throwError(() => error);
+        })
+      );
   }
 
   submitDUCA(body: any) {

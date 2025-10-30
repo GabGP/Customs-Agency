@@ -15,6 +15,7 @@ import { LocalService } from '../../../services/local';
 import { MatCardModule } from '@angular/material/card';
 import { MatExpansionModule } from '@angular/material/expansion';
 import { DatePipe } from '@angular/common';
+import { HttpErrorResponse } from '@angular/common/http';
 
 @Component({
   selector: 'app-package-registration',
@@ -247,20 +248,45 @@ export class PackageViewComponent {
 
     }
 
-    this.backend.getTransports().subscribe(x => {
-      //console.log(`Transports: ${JSON.stringify(x)}`);
+    this.backend.getTransports().subscribe({
 
-      if (x != null) {
-        //console.log(x);
-        this.status.updateTransportAPI(x);
+      next: x => {
+        //console.log(`Transports: ${JSON.stringify(x)}`);
 
-      } else {
-        console.log("ERROR! Mode of transport couldn't be retrieved");
+        if (x != null) {
+          //console.log(x);
+          this.status.updateTransportAPI(x);
+
+        } else {
+          console.log("ERROR! Mode of transport couldn't be retrieved");
+        }
+
+      },
+
+      error: err => {
+        let body = [
+          {
+            idTransporte: "1",
+            Nombre: "Aereo"
+          },
+          {
+            idTransporte: "2",
+            Nombre: "Maritimo"
+          },
+          {
+            idTransporte: "3",
+            Nombre: "Terrestre"
+          }
+        ]
+        this.status.updateTransportAPI(body);
+        console.log(err.message + " while requesting transport API");
       }
 
     });
 
-    this.backend.getCategories().subscribe(x => {
+    this.backend.getCategories().subscribe({
+
+      next: x => {
       //console.log(`Categories: ${JSON.stringify(x)}`);
 
       if (x != null) {
@@ -269,6 +295,23 @@ export class PackageViewComponent {
 
       } else {
         console.log("ERROR! Categories couldn't be retrieved");
+      }
+
+    },
+
+      error: err => {
+
+        // This needs to be replaced in case of an error in the connection
+        let body = [
+          {
+
+          },
+          {
+
+          }
+        ]
+        this.status.updateCategoriesAPI(body);
+        console.log(err.message + " while requesting categories API");
       }
 
     });
