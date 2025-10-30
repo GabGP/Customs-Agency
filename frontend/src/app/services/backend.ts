@@ -156,21 +156,10 @@ export class BackendService {
 
   // Service Update
 
-  updatePackage(body: any) {
+  updateServicePackages(packages: any[]) {
     let headers = this.getHeaders();
 
-    /*
-    {
-      "descripcion": description,
-      "unidades": units,
-      "peso_kg": weight,
-      "volumen_m3": volume,
-      "precio_cont_$": price,
-      "categoria": category,
-      "tracking_number": tracking_number,
-      "id": package_id
-    }
-    */
+    let body = { "paquetes": packages };
 
     return this.http.post<PackagesResponse>(`${DOMAIN}/service-update`, body, { headers });
   }
@@ -227,7 +216,39 @@ export class BackendService {
     return this.http.get<ImportExportPackagesResponse>(`${DOMAIN}/package-service-get-admin/${tracking_number}`, { headers });
   }
 
+  // Belgium
+
+  // Service Creation
+
+  addServiceBE(service: any, packages: any[]) {
+    let headers = this.getHeaders();
+
+    let body = {
+      "servicio": service,
+      "paquetes": packages
+    };
+
+    return this.http.post<ImportExportResponse>(`${DOMAIN}/service-register`, body, { headers });
+  }
+
+  // Italy
+
+  // Service Creation
+
+  addServiceIT(service: any, packages: any[]) {
+    let headers = this.getHeaders();
+
+    let body = {
+      "servicio": service,
+      "paquetes": packages
+    };
+
+    return this.http.post<ImportExportResponse>(`${DOMAIN}/service-register`, body, { headers });
+  }
+
   //// SAT
+
+  // France
 
   getTransports() {
     let headers = this.getHeaders();
@@ -268,6 +289,64 @@ export class BackendService {
     let body = { "idDuca": duca_id }
 
     return this.http.post<any>('http://26.219.226.168/SAT/API/ConsultaDuca.php', body, { headers });
+  }
+
+  // Belgium
+
+  getTransportsBE() {
+    let headers = this.getHeaders();
+
+    return this.http.get<any>('http://26.219.226.168/SAT/API/ListadoTransportes.php', { headers }).
+      pipe(
+        timeout(5000), // 5 seconds
+        catchError((error) => {
+          
+          return throwError(() => error);
+        })
+      );
+
+  }
+
+  getCategoriesBE() {
+    let headers = this.getHeaders();
+
+    return this.http.get<any>('http://26.219.226.168/SAT/API/ListadoCategorias.php', { headers }).
+      pipe(
+        timeout(5000), // 5 seconds
+        catchError((error) => {
+          
+          return throwError(() => error);
+        })
+      );
+  }
+
+  // Italy
+
+  getTransportsIT() {
+    let headers = this.getHeaders();
+
+    return this.http.get<any>('http://26.219.226.168/SAT/API/ListadoTransportes.php', { headers }).
+      pipe(
+        timeout(5000), // 5 seconds
+        catchError((error) => {
+          
+          return throwError(() => error);
+        })
+      );
+
+  }
+
+  getCategoriesIT() {
+    let headers = this.getHeaders();
+
+    return this.http.get<any>('http://26.219.226.168/SAT/API/ListadoCategorias.php', { headers }).
+      pipe(
+        timeout(5000), // 5 seconds
+        catchError((error) => {
+          
+          return throwError(() => error);
+        })
+      );
   }
 
   //// Customs
