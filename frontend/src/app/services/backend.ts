@@ -216,6 +216,12 @@ export class BackendService {
     return this.http.get<ImportExportPackagesResponse>(`${DOMAIN}/package-service-get-admin/${tracking_number}`, { headers });
   }
 
+  getDUCAFromService(tracking_number: string) {
+    let headers = this.getHeaders();
+
+    return this.http.get<ImportExportPackagesResponse>(`${DOMAIN}/service-duca-get/${tracking_number}`, { headers });
+  }
+
   // Belgium
 
   // Service Creation

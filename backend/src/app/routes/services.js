@@ -522,4 +522,47 @@ module.exports = (app) => {
 
     });
 
+    //GET DUCA
+    app.get("/service-duca-get/:tracking_number", async (req, res) => {
+        let connection = null;
+
+        try {
+            connection = await pool.getConnection();
+            const data = await connection.query(`
+                SELECT
+                    ei.duca_id
+                FROM
+                    exportaciones_importaciones ei,
+                WHERE
+                    ei.tracking_number = ?
+                ;`, [req.params.tracking_number]);
+
+            if (data != "") {
+                res.json({
+                    status: 0,
+                    message: "Package service obtained!",
+                    data: data
+                });
+
+            } else {
+                res.json({
+                    status: 2,
+                    message: "Request failed"
+                });
+            }
+
+        } catch (error) {
+            res.json({
+                status: 1,
+                message: `${error}`
+            });
+
+        } finally {
+            if (connection) {
+                connection.release();
+            }
+        }
+
+    });
+
 }
