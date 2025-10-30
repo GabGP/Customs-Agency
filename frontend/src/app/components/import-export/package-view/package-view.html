@@ -371,9 +371,24 @@
 
     </mat-card>
 
+    
+
     <mat-card appearance="outlined" class="total-card">
 
-        <h2>Estimated Price</h2>
+        @switch (currService().status_id) {
+
+            @case (2) {
+                <h2>Pending Payment</h2>
+            }
+
+            @case (3) {
+                <h2>Payment Completed</h2>
+            }
+
+            @default {
+                <h2>Estimated Price</h2>
+            }
+        }
 
         <div class="information">
 
@@ -404,28 +419,41 @@
 
         @if (adminView()) {
 
-            @switch (currService().status_id) {
+        @switch (currService().status_id) {
 
-                @case (-1) {
-                <button mat-flat-button (click)="approveRegistration()" class="submit-button">
-                    <mat-icon>check</mat-icon>
-                    Approve Registration
-                </button>
-                }
+        @case (-1) {
+        <button mat-flat-button  class="submit-button">
+            <mat-icon>check</mat-icon>
+            Send Packages for Verification
+        </button>
+        }
 
-                @case (1) {
-                <button mat-flat-button class="submit-button">
-                    <mat-icon>check</mat-icon>
-                    Send Payment Confirmation
-                </button>
-                }
+        @case (0) {
+        <button mat-flat-button  class="submit-button">
+            <mat-icon>check</mat-icon>
+            Request Updates or Verification
+        </button>
+        }
 
-                @case (3) {
-                The process has been completed!
-                }
+        @case (1) {
+        <button mat-flat-button (click)="approveRegistration()" class="submit-button">
+            <mat-icon>check</mat-icon>
+            Submit DUCA
+        </button>
+        }
 
+        @case (2) {
+        <button mat-flat-button class="submit-button">
+            <mat-icon>check</mat-icon>
+            Send Payment Confirmation
+        </button>
+        }
 
-            }
+        @case (3) {
+        The process has been completed!
+        }
+
+        }
 
         }
 
