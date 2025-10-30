@@ -316,6 +316,19 @@ export class PackageViewComponent {
 
     });
 
+    if (this.currService().status_id == 2) {
+
+      this.backend.consultDUCA(this.duca_id).subscribe(x => {
+        //console.log(`DUCA: ${JSON.stringify(x)}`);
+
+        if (x.data[0].Saldo != null) {
+          this.toPay = x.data[0].Saldo
+        }
+
+      });
+
+    }
+
   }
 
   isAuthenticated() {
@@ -546,6 +559,7 @@ export class PackageViewComponent {
 
   receiptNumber: number = 0;
   amount: number = 0;
+  toPay: number = -1;
 
   sendPaymentConfirmation() {
 
