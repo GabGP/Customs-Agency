@@ -531,7 +531,7 @@ export class PackageViewComponent {
 
   approveRegistration() {
     const CUSTOMS_ID = "522165433216";
-    const COUNTRY_ISSUED = "DE";
+    const COUNTRY_ISSUED = "FR";
     var currDateTime = new Date();
     const DATE_ISSUED = new DatePipe("en-US").transform(currDateTime, 'yMMdd');
 
@@ -542,7 +542,7 @@ export class PackageViewComponent {
         "fecha_emision": DATE_ISSUED,
         "Aduana_Origen": this.currService().country_name_origin,
         "Aduana_Destino": this.currService().country_name_destination,
-        "DUI": 0,
+        "DUI": this.documentID,
         "ModoTransporte": this.currService().transport,
         "PaisProcedencia": this.currService().country_iso_code_origin,
         "PaisDestino": this.currService().country_iso_code_destination
@@ -552,12 +552,12 @@ export class PackageViewComponent {
 
     this.currPackages().forEach(currPackage => {
       var currContent = {
-        "DescripcionMercancia": currPackage.description,
-        "CategoriaMercancia": currPackage.category,
-        "Unidades": currPackage.units,
-        "PesoKG": currPackage.weight,
-        "ValorMercancia": currPackage.price,
-        "Volumen": currPackage.volume
+        "DescripcionMercancia": currPackage.descripcion,
+        "CategoriaMercancia": currPackage.categoria,
+        "Unidades": currPackage.unidades,
+        "PesoKG": currPackage.peso_kg,
+        "ValorMercancia": currPackage.precio_cont_$,
+        "Volumen": currPackage.volumen_m3
       }
 
       message.Detalle.push(currContent);
@@ -577,9 +577,9 @@ export class PackageViewComponent {
         default:
           this.openSnackbar("Submission successful!"); // Success!
 
-          if (x.data[0].ID != null) {
+          if (x.ID != undefined) {
 
-            this.duca_id = x.data[0].ID;
+            this.duca_id = x.ID;
 
             this.backend.updateServiceDUCA(this.duca_id, this.currTrackingNumber).subscribe(x => {
 
