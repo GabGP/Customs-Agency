@@ -15,7 +15,6 @@ import { LocalService } from '../../../services/local';
 import { MatCardModule } from '@angular/material/card';
 import { MatExpansionModule } from '@angular/material/expansion';
 import { DatePipe } from '@angular/common';
-import { HttpErrorResponse } from '@angular/common/http';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
 
 @Component({
@@ -185,8 +184,8 @@ export class PackageViewComponent {
                           this.backend.consultDUCA(this.duca_id).subscribe(x => {
                             //console.log(`DUCA: ${JSON.stringify(x)}`);
 
-                            if (x.data[0].Saldo != null) {
-                              this.toPay = x.data[0].Saldo
+                            if (x.Saldo != undefined) {
+                              this.toPay = x.Saldo
                             }
 
                           });
