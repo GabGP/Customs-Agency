@@ -261,7 +261,7 @@ export class BackendService {
 
     return this.http.get<any>('http://26.219.226.168/SAT/API/ListadoTransportes.php', { headers }).
       pipe(
-        timeout(5000), // 5 seconds
+        timeout(3000), // 3 seconds
         catchError((error) => {
           
           return throwError(() => error);
@@ -275,7 +275,7 @@ export class BackendService {
 
     return this.http.get<any>('http://26.219.226.168/SAT/API/ListadoCategorias.php', { headers }).
       pipe(
-        timeout(5000), // 5 seconds
+        timeout(3000), // 3 seconds
         catchError((error) => {
           
           return throwError(() => error);
@@ -316,7 +316,7 @@ export class BackendService {
 
     return this.http.get<any>('http://26.219.226.168/SAT/API/ListadoTransportes.php', { headers }).
       pipe(
-        timeout(5000), // 5 seconds
+        timeout(3000), // 3 seconds
         catchError((error) => {
           
           return throwError(() => error);
@@ -330,7 +330,7 @@ export class BackendService {
 
     return this.http.get<any>('http://26.219.226.168/SAT/API/ListadoCategorias.php', { headers }).
       pipe(
-        timeout(5000), // 5 seconds
+        timeout(3000), // 3 seconds
         catchError((error) => {
           
           return throwError(() => error);
@@ -345,7 +345,7 @@ export class BackendService {
 
     return this.http.get<any>('http://26.219.226.168/SAT/API/ListadoTransportes.php', { headers }).
       pipe(
-        timeout(5000), // 5 seconds
+        timeout(3000), // 3 seconds
         catchError((error) => {
           
           return throwError(() => error);
@@ -359,7 +359,7 @@ export class BackendService {
 
     return this.http.get<any>('http://26.219.226.168/SAT/API/ListadoCategorias.php', { headers }).
       pipe(
-        timeout(5000), // 5 seconds
+        timeout(3000), // 3 seconds
         catchError((error) => {
           
           return throwError(() => error);
