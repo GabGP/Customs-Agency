@@ -545,7 +545,15 @@
             </button>
             }
 
-            @case (2) {
+            }
+
+            }
+
+            @if (currService().status_id == 2) {
+
+            <p>
+                Please enter the receipt of your payment.
+            </p>
 
             <form class="receipt-form">
 
@@ -561,28 +569,10 @@
 
             </form>
 
-            @if (!timeout()) {
-
             <button mat-flat-button (click)="sendPaymentConfirmation()" class="submit-button">
                 <mat-icon>check</mat-icon>
                 Send Payment Confirmation
             </button>
-
-            }
-
-            @else {
-
-            <button mat-flat-button (click)="sendPaymentConfirmation()" class="submit-button" disabled>
-                <mat-icon>check</mat-icon>
-                Send Payment Confirmation
-            </button>
-
-            }
-
-
-            }
-
-            }
 
             }
 
