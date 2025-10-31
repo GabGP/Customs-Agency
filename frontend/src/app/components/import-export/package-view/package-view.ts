@@ -179,11 +179,11 @@ export class PackageViewComponent {
                       //console.log(x); // Success
 
                       if (x.data != null) {
-                        this.duca_id = x.data[0].duca_id;
+                        this.duca_id.set(x.data[0].duca_id);
 
                         if (this.currService().status_id == 2) {
 
-                          this.backend.consultDUCA(this.duca_id).subscribe(x => {
+                          this.backend.consultDUCA(this.duca_id()).subscribe(x => {
                             //console.log(`DUCA: ${JSON.stringify(x)}`);
 
                             if (x.Saldo != undefined) {
@@ -296,11 +296,11 @@ export class PackageViewComponent {
                               //console.log(x); // Success
 
                               if (x.data != null) {
-                                this.duca_id = x.data[0].duca_id;
+                                this.duca_id.set(x.data[0].duca_id);
 
                                 if (this.currService().status_id == 2) {
 
-                                  this.backend.consultDUCA(this.duca_id).subscribe(x => {
+                                  this.backend.consultDUCA(this.duca_id()).subscribe(x => {
                                     //console.log(`DUCA: ${JSON.stringify(x)}`);
 
                                     if (x.Saldo != undefined) {
@@ -630,7 +630,7 @@ export class PackageViewComponent {
 
   // Approve Registration
 
-  duca_id: number = 0;
+  duca_id = signal(0);
 
   approveRegistration() {
     const CUSTOMS_ID = "522165433216";
@@ -682,9 +682,9 @@ export class PackageViewComponent {
 
           if (x.ID != undefined) {
 
-            this.duca_id = x.ID;
+            this.duca_id.set(x.ID);
 
-            this.backend.updateServiceDUCA(this.duca_id, this.currTrackingNumber).subscribe(x => {
+            this.backend.updateServiceDUCA(this.duca_id(), this.currTrackingNumber).subscribe(x => {
 
               if (x.status != 0) {
                 this.openSnackbar("ERROR! DUCA ID couldn't be stored.");
@@ -737,13 +737,13 @@ export class PackageViewComponent {
 
       if (this.amount > 0) {
 
-        this.backend.payDUCA(this.duca_id, this.amount, this.receiptNumber).subscribe(x => {
+        this.backend.payDUCA(this.duca_id(), this.amount, this.receiptNumber).subscribe(x => {
 
           this.openSnackbar(x.mensaje);
 
           if (x.codigo == 0) {
 
-            this.backend.consultDUCA(this.duca_id).subscribe(x => {
+            this.backend.consultDUCA(this.duca_id()).subscribe(x => {
               //console.log(`DUCA: ${JSON.stringify(x)}`);
 
               if (x.Saldo != undefined) {
