@@ -102,11 +102,11 @@ export class PackageRegistrationComponent {
           },
           {
             idTransporte: "2",
-            Nombre: "Maritimo"
+            Nombre: "Terrestre"
           },
           {
             idTransporte: "3",
-            Nombre: "Terrestre"
+            Nombre: "Maritimo"
           }
         ]
         this.status.updateTransportAPI(body);

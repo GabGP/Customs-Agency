@@ -301,8 +301,8 @@ export class PackageViewComponent {
                                   this.backend.consultDUCA(this.duca_id).subscribe(x => {
                                     //console.log(`DUCA: ${JSON.stringify(x)}`);
 
-                                    if (x.data[0].Saldo != null) {
-                                      this.toPay = x.data[0].Saldo
+                                    if (x.Saldo != undefined) {
+                                      this.toPay = x.Saldo
                                     }
 
                                   });
@@ -351,11 +351,11 @@ export class PackageViewComponent {
           },
           {
             idTransporte: "2",
-            Nombre: "Maritimo"
+            Nombre: "Terrestre"
           },
           {
             idTransporte: "3",
-            Nombre: "Terrestre"
+            Nombre: "Maritimo"
           }
         ]
         this.status.updateTransportAPI(body);
