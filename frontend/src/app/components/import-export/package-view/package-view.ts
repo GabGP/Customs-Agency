@@ -69,6 +69,8 @@ export class PackageViewComponent {
     this.snackbar.open(message, 'OK');
   }
 
+  timeout = signal(false);
+
   ngOnInit(): void {
 
     this.currRoute.queryParams.subscribe(params => {
@@ -345,6 +347,8 @@ export class PackageViewComponent {
       },
 
       error: err => {
+        this.timeout.set(true);
+
         let body = [
           {
             idTransporte: "1",
@@ -358,7 +362,8 @@ export class PackageViewComponent {
             idTransporte: "3",
             Nombre: "Maritimo"
           }
-        ]
+        ];
+
         this.status.updateTransportAPI(body);
         console.log(err.message + " while requesting transport API");
       }
@@ -381,16 +386,108 @@ export class PackageViewComponent {
       },
 
       error: err => {
+        this.timeout.set(true);
 
-        // This needs to be replaced in case of an error in the connection
         let body = [
           {
-
+            "idCategoria": 1,
+            "Nombre": "Electrónicos",
+            "Impuesto": "0.15"
           },
           {
-
+            "idCategoria": 2,
+            "Nombre": "Veh\u00edculos",
+            "Impuesto": "0.25"
+          },
+          {
+            "idCategoria": 3,
+            "Nombre": "Maquinariay Equipo Industrial", "Impuesto": "0.10"
+          },
+          {
+            "idCategoria": 4,
+            "Nombre": "Ropa y Textiles",
+            "Impuesto": "0.08"
+          },
+          {
+            "idCategoria": 5,
+            "Nombre": "Calzado",
+            "Impuesto": "0.08"
+          },
+          {
+            "idCategoria": 6,
+            "Nombre": "Muebles",
+            "Impuesto": "0.12"
+          },
+          {
+            "idCategoria": 7,
+            "Nombre": "Juguetes",
+            "Impuesto": "0.10"
+          },
+          {
+            "idCategoria": 8,
+            "Nombre": "Medicamentos y Productos Farmac\u00e9uticos",
+            "Impuesto": "0.00"
+          },
+          {
+            "idCategoria": 9,
+            "Nombre": "Productos Qu\u00edmicos",
+            "Impuesto": "0.18"
+          },
+          {
+            "idCategoria": 10,
+            "Nombre": "Alimentos Procesados",
+            "Impuesto": "0.05"
+          },
+          {
+            "idCategoria": 11,
+            "Nombre": "Bebidas",
+            "Impuesto": "0.12"
+          },
+          {
+            "idCategoria": 12,
+            "Nombre": "Tabaco",
+            "Impuesto": "0.40"
+          },
+          {
+            "idCategoria": 13,
+            "Nombre": "Metales y Minerales",
+            "Impuesto": "0.10"
+          },
+          {
+            "idCategoria": 14,
+            "Nombre": "Productos Agr\u00edcolas",
+            "Impuesto": "0.04"
+          },
+          {
+            "idCategoria": 15,
+            "Nombre": "Productos Pesqueros",
+            "Impuesto": "0.04"
+          },
+          {
+            "idCategoria": 16,
+            "Nombre": "Combustibles y Energ\u00eda",
+            "Impuesto": "0.20"
+          },
+          {
+            "idCategoria": 17,
+            "Nombre": "Papel y Productos de Papel",
+            "Impuesto": "0.08"
+          },
+          {
+            "idCategoria": 18, "Nombre": "Productos de Pl\u00e1stico",
+            "Impuesto": "0.12"
+          },
+          {
+            "idCategoria": 19, "Nombre": "Caucho y Derivados",
+            "Impuesto": "0.12"
+          },
+          {
+            "idCategoria": 20,
+            "Nombre": "Artesan\u00edas y Productos Culturales",
+            "Impuesto": "0.05"
           }
-        ]
+        ];
+
         this.status.updateCategoriesAPI(body);
         console.log(err.message + " while requesting categories API");
       }

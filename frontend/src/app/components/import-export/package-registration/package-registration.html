@@ -9,6 +9,22 @@
         <hr>
     </div>
 
+    @if (timeout()) {
+        <mat-card appearance="outlined" class="warning">
+
+            <h2>Warning!</h2>
+
+            <p class="information">
+                There has been a connection timeout while retrieving the information for either 
+                mode of transport or categories.
+                <br><br>
+                Take this into consideration, as the information could be wrong and change!
+
+            </p>
+        
+        </mat-card>
+    }
+
     <mat-card appearance="outlined" class="package-registration-card">
 
         <form class="package-registration-form">
