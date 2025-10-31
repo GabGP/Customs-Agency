@@ -205,7 +205,7 @@ module.exports = (app) => {
                 GROUP BY
                     ei.tracking_number
                 ORDER BY
-                    sie.descripcion ASC;`,
+                    sie.descripcion DESC;`,
                 [req.body.documento_id]);
 
 
@@ -297,7 +297,7 @@ module.exports = (app) => {
                 GROUP BY
                     ei.tracking_number
                 ORDER BY
-                    sie.descripcion ASC;`);
+                    sie.descripcion DESC;`);
 
             var newData = [];
 
