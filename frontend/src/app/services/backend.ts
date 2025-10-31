@@ -297,6 +297,18 @@ export class BackendService {
     return this.http.post<any>('http://26.219.226.168/SAT/API/ConsultaDuca.php', body, { headers });
   }
 
+  payDUCA(duca_id: number, amount: number, receiptNumber: number) {
+    let headers = this.getHeaders();
+
+    let body = { 
+      "idDuca": duca_id,
+      "Monto": amount,
+      "Recibo": receiptNumber
+     }
+    
+    return this.http.post<any>('http://26.219.226.168:80/SAT/API/PagoDuca.php', body, { headers });
+  }
+
   // Belgium
 
   getTransportsBE() {

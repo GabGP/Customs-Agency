@@ -438,18 +438,12 @@
 
     </mat-card>
 
-
-
-    <mat-card appearance="outlined" class="total-card">
+    @if (currService().status_id < 3) { <mat-card appearance="outlined" class="total-card">
 
         @switch (currService().status_id) {
 
         @case (2) {
         <h2>Pending Payment</h2>
-        }
-
-        @case (3) {
-        <h2>Payment Completed</h2>
         }
 
         @default {
@@ -459,13 +453,25 @@
 
         <div class="information">
 
+            @if (currService().status_id > 1) {
+
+            <p>
+                TOTAL to Pay: ${{toPay()}} USD
+            </p>
+            }
+
+            @else {
+
             @for (package of currPackages(); track $index) {
 
             @for (currCategory of categoriesAPI(); track $index) {
 
             @if (package.categoria == currCategory.idCategoria) {
-            <p>Package: {{package.descripcion}} - ${{(package.precio_cont_$ * currCategory.Impuesto)}} USD
+
+            <p>
+                Package: {{package.descripcion}} - ${{(package.precio_cont_$ * currCategory.Impuesto)}} USD
             </p>
+
             }
 
             }
@@ -477,69 +483,72 @@
             <p>
                 Total - ${{getEstimatedTotal()}} USD
             </p>
+            }
 
         </div>
 
-    </mat-card>
-
-    <mat-card appearance="outlined" class="bottom-card">
-
-        @if (adminView()) {
-
-        @switch (currService().status_id) {
-
-        @case (-1) {
-        <button mat-flat-button (click)="submitPackagesForVerification()" class="submit-button">
-            <mat-icon>check</mat-icon>
-            Submit Packages for Verification
-        </button>
-        }
-
-        @case (0) {
-        <button mat-flat-button (click)="requestUpdatesAndVerification()" class="submit-button">
-            <mat-icon>check</mat-icon>
-            Request Updates and Verification
-        </button>
-        }
-
-        @case (1) {
-        <button mat-flat-button (click)="approveRegistration()" class="submit-button">
-            <mat-icon>check</mat-icon>
-            Submit DUCA
-        </button>
-        }
-
-        @case (2) {
-
-        <form class="receipt-form">
-            
-            <mat-form-field appearance="outline" class="input-field">
-                <mat-label>Receipt Nr.</mat-label>
-                <input type="number" matInput [(ngModel)]="receiptNumber" maxlength="16" name="status-id">
-            </mat-form-field>
-
-            <mat-form-field appearance="outline" class="input-field">
-                <mat-label>Amount ($)</mat-label>
-                <input type="number" matInput [(ngModel)]="amount" maxlength="8" name="description">
-            </mat-form-field>
-
-        </form>
-
-
-        <button mat-flat-button (click)="sendPaymentConfirmation()" class="submit-button">
-            <mat-icon>check</mat-icon>
-            Send Payment Confirmation
-        </button>
-        }
+        </mat-card>
 
         }
 
+        <mat-card appearance="outlined" class="bottom-card">
+
+            @if (adminView()) {
+
+            @switch (currService().status_id) {
+
+            @case (-1) {
+            <button mat-flat-button (click)="submitPackagesForVerification()" class="submit-button">
+                <mat-icon>check</mat-icon>
+                Submit Packages for Verification
+            </button>
+            }
+
+            @case (0) {
+            <button mat-flat-button (click)="requestUpdatesAndVerification()" class="submit-button">
+                <mat-icon>check</mat-icon>
+                Request Updates and Verification
+            </button>
+            }
+
+            @case (1) {
+            <button mat-flat-button (click)="approveRegistration()" class="submit-button">
+                <mat-icon>check</mat-icon>
+                Submit DUCA
+            </button>
+            }
+
+            @case (2) {
+
+            <form class="receipt-form">
+
+                <mat-form-field appearance="outline" class="input-field">
+                    <mat-label>Receipt Nr.</mat-label>
+                    <input type="number" matInput [(ngModel)]="receiptNumber" min="0" max="99999999" name="status-id">
+                </mat-form-field>
+
+                <mat-form-field appearance="outline" class="input-field">
+                    <mat-label>Amount ($)</mat-label>
+                    <input type="number" matInput [(ngModel)]="amount" min="0" max="99999999" name="description">
+                </mat-form-field>
+
+            </form>
+
+
+            <button mat-flat-button (click)="sendPaymentConfirmation()" class="submit-button">
+                <mat-icon>check</mat-icon>
+                Send Payment Confirmation
+            </button>
+            }
+
+            }
+
+            }
+
+            <p class="cancel" (click)="goTo('services')">Go Back</p>
+
+        </mat-card>
+
         }
-
-        <p class="cancel" (click)="goTo('services')">Go Back</p>
-
-    </mat-card>
-
-    }
 
 </div>

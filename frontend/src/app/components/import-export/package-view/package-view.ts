@@ -1,4 +1,4 @@
-import { Component, computed, inject } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
 import { MatOptionModule } from '@angular/material/core';
@@ -185,7 +185,8 @@ export class PackageViewComponent {
                             //console.log(`DUCA: ${JSON.stringify(x)}`);
 
                             if (x.Saldo != undefined) {
-                              this.toPay = x.Saldo
+                              this.toPay.set(x.Saldo);
+
                             }
 
                           });
@@ -301,7 +302,8 @@ export class PackageViewComponent {
                                     //console.log(`DUCA: ${JSON.stringify(x)}`);
 
                                     if (x.Saldo != undefined) {
-                                      this.toPay = x.Saldo
+                                      this.toPay.set(x.Saldo);
+
                                     }
 
                                   });
@@ -468,9 +470,9 @@ export class PackageViewComponent {
       if (x.status == 0) {
         this.editMode = false;
         this.ngOnInit();
-        
+
       }
-      
+
     });
 
   }
@@ -630,30 +632,66 @@ export class PackageViewComponent {
 
   receiptNumber: number = 0;
   amount: number = 0;
-  toPay: number = -1;
+  toPay = signal(-1);
 
   sendPaymentConfirmation() {
 
-    this.backend.updateServiceStatus(3, this.currTrackingNumber).subscribe(x => {
-      //console.log(`PackagesToService: ${JSON.stringify(x)}`);
+    if (this.toPay() >= 0) {
 
-      switch (x.status) {
-        case 1:
-          this.openSnackbar("ERROR! Status change not possible.");
-          break;
+      if (this.amount > 0) {
 
-        case 2:
-          this.openSnackbar("Status change failed!"); // Status change failed
-          break;
+        this.backend.payDUCA(this.duca_id, this.amount, this.receiptNumber).subscribe(x => {
 
-        default:
-          // Success!
+          this.openSnackbar(x.mensaje);
 
-          this.ngOnInit();
-          break;
+          if (x.codigo == 0) {
+
+            this.backend.consultDUCA(this.duca_id).subscribe(x => {
+              //console.log(`DUCA: ${JSON.stringify(x)}`);
+
+              if (x.Saldo != undefined) {
+                this.toPay.set(x.Saldo);
+
+                if (this.toPay() <= 0) {
+
+                  this.backend.updateServiceStatus(3, this.currTrackingNumber).subscribe(x => {
+                    //console.log(`Service: ${JSON.stringify(x)}`);
+
+                    switch (x.status) {
+                      case 1:
+                        this.openSnackbar("ERROR! Status change not possible.");
+                        break;
+
+                      case 2:
+                        this.openSnackbar("Status change failed!"); // Status change failed
+                        break;
+
+                      default:
+                        // Success!
+
+                        this.ngOnInit();
+                        break;
+                    }
+
+                  });
+
+                }
+              }
+
+            });
+          }
+
+        });
+
+      } else {
+
+        this.openSnackbar("The amount cannot be less or equal to 0.");
       }
 
-    });
+    } else {
+
+      this.openSnackbar("The amount to be paid has not been retrieved correctly. Please try again later.")
+    }
 
   }
 
