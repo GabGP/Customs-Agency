@@ -464,8 +464,13 @@ export class PackageViewComponent {
     this.backend.updateServicePackages(this.packages).subscribe(x => {
 
       this.openSnackbar(x.message);
-      this.goTo("services")
 
+      if (x.status == 0) {
+        this.editMode = false;
+        this.ngOnInit();
+        
+      }
+      
     });
 
   }
