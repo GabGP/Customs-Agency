@@ -268,22 +268,26 @@ export class PackageRegistrationComponent {
             // Export
             if (this.service_type == 0) {
 
-              switch (this.country_origin) {
-                case '21': // Belgium
+              switch (Number(this.country_origin)) {
+                case 21: // Belgium
 
                   break;
 
-                case '12': // France
+                case 12: // France
 
                   this.backend.addService(service, this.packages).subscribe(x => {
 
                     this.openSnackbar(x.message);
 
+                    if (x.status == 0) {
+                      this.goTo("services");
+                    }
+
                   });
 
                   break;
 
-                case '14': // Italy
+                case 14: // Italy
 
                   break;
 
@@ -292,22 +296,26 @@ export class PackageRegistrationComponent {
               // Import
             } else if (this.service_type == 1) {
 
-              switch (this.country_destination) {
-                case '21': // Belgium
+              switch (Number(this.country_destination)) {
+                case 21: // Belgium
 
                   break;
 
-                case '12': // France
+                case 12: // France
 
                   this.backend.addService(service, this.packages).subscribe(x => {
 
                     this.openSnackbar(x.message);
 
+                    if (x.status == 0) {
+                      this.goTo("services");
+                    }
+
                   });
 
                   break;
 
-                case '14': // Italy
+                case 14: // Italy
 
                   break;
 
