@@ -40,7 +40,6 @@ export class ToolbarComponent {
   }
     
   logout() {
-    //this.status.logout();
     this.local.removeCurrentUser();
   }
 
@@ -74,7 +73,10 @@ export class ToolbarComponent {
             this.status.updateUserRole(x.data[0].rol)
 
             if (this.userRole() == 1) {
-              this.changeView();
+              this.status.updateAdminView(true);
+
+            } else {
+              this.status.updateAdminView(false);
             }
           }
           break;

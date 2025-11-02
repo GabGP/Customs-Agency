@@ -57,75 +57,6 @@ export class ImportExportComponent {
     return json.user_id != undefined ? json.user_id.valueOf() : 0;
   }
 
-  ngOnInit(): void {
-
-    this.status.clearServicesTable();
-
-    if (this.adminView()) {
-
-      this.backend.getServicesSummaryAdmin().subscribe(x => {
-        //console.log(`States: ${JSON.stringify(x)}`);
-
-        switch (x.status) {
-          case 1:
-            console.log("ERROR! Services couldn't be retrieved");
-            //console.log(x);
-            break;
-
-          case 2:
-            //console.log(x); // No services
-            break;
-
-          default:
-            //console.log(x); // Success
-
-            if (x.data != null) {
-              this.status.updateServicesTable(x.data);
-            }
-            break;
-        }
-
-      });
-
-    } else {
-
-      this.backend.getUserInformation(this.getUserID()).subscribe(x => {
-
-        if (x.data != null) {
-          let documentID = x.data[0].documento_id;
-
-          this.backend.getServicesSummary(documentID).subscribe(x => {
-            //console.log(`States: ${JSON.stringify(x)}`);
-
-            switch (x.status) {
-              case 1:
-                console.log("ERROR! Services couldn't be retrieved");
-                //console.log(x);
-                break;
-
-              case 2:
-                //console.log(x); // No services
-                break;
-
-              default:
-                //console.log(x); // Success
-
-                if (x.data != null) {
-                  this.status.updateServicesTable(x.data);
-                }
-                break;
-            }
-
-          });
-        }
-
-
-      });
-
-    }
-
-  }
-
   constructor() {
 
     effect(() => {
@@ -194,6 +125,73 @@ export class ImportExportComponent {
       }
 
     });
+  }
+
+  refreshTable(): void {
+
+    if (this.adminView()) {
+
+      this.backend.getServicesSummaryAdmin().subscribe(x => {
+        //console.log(`States: ${JSON.stringify(x)}`);
+
+        switch (x.status) {
+          case 1:
+            console.log("ERROR! Services couldn't be retrieved");
+            //console.log(x);
+            break;
+
+          case 2:
+            //console.log(x); // No services
+            break;
+
+          default:
+            //console.log(x); // Success
+
+            if (x.data != null) {
+              this.status.updateServicesTable(x.data);
+            }
+            break;
+        }
+
+      });
+
+    } else {
+
+      this.backend.getUserInformation(this.getUserID()).subscribe(x => {
+
+        if (x.data != null) {
+          let documentID = x.data[0].documento_id;
+
+          this.backend.getServicesSummary(documentID).subscribe(x => {
+            //console.log(`States: ${JSON.stringify(x)}`);
+
+            switch (x.status) {
+              case 1:
+                console.log("ERROR! Services couldn't be retrieved");
+                //console.log(x);
+                break;
+
+              case 2:
+                //console.log(x); // No services
+                break;
+
+              default:
+                //console.log(x); // Success
+
+                if (x.data != null) {
+                  this.status.updateServicesTable(x.data);
+                }
+                break;
+            }
+
+          });
+        }
+
+
+      });
+
+    }
+
   }
 
   // Enter Package View

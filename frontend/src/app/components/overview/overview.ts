@@ -22,40 +22,8 @@ export class OverviewComponent {
   adminView = computed(() => this.status.status().adminView);
   pendingServices = signal(0);
 
-  ngOnInit() {
-
-    if (this.adminView()) {
-
-      this.backend.getServicesCountAdmin().subscribe(x => {
-
-        if (x.data != null) {
-          this.pendingServices.set(x.data);
-        }
-
-      });
-
-    } else {
-
-      this.backend.getUserInformation(this.getUserID()).subscribe(x => {
-
-        if (x.data != null) {
-          let documentID = x.data[0].documento_id;
-
-          this.backend.getServicesCount(documentID).subscribe(x => {
-
-            if (x.data != null) {
-              this.pendingServices.set(x.data);
-            }
-
-          });
-        }
-      });
-
-    }
-
-  }
-
   constructor() {
+
     effect(() => {
 
       if (this.adminView()) {
