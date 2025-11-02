@@ -49,8 +49,6 @@ export class ImportExportComponent {
     return this.local.isAuthenticated();
   }
 
-  documentID: number = 0;
-
   getUserID() {
     const data = this.local.getCurrentUser();
     const jsonString = data != null ? data : '{}';
@@ -91,94 +89,36 @@ export class ImportExportComponent {
 
     } else {
 
-      this.backend.getServicesSummary(this.getUserID()).subscribe(x => {
-        //console.log(`States: ${JSON.stringify(x)}`);
-
-        switch (x.status) {
-          case 1:
-            console.log("ERROR! Services couldn't be retrieved");
-            //console.log(x);
-            break;
-
-          case 2:
-            //console.log(x); // No services
-            break;
-
-          default:
-            //console.log(x); // Success
-
-            if (x.data != null) {
-              this.status.updateServicesTable(x.data);
-            }
-            break;
-        }
-
-      });
-
       this.backend.getUserInformation(this.getUserID()).subscribe(x => {
 
         if (x.data != null) {
-          this.documentID = x.data[0].documento_id;
-        }
-      });
+          let documentID = x.data[0].documento_id;
 
-    }
+          this.backend.getServicesSummary(documentID).subscribe(x => {
+            //console.log(`States: ${JSON.stringify(x)}`);
 
-  }
+            switch (x.status) {
+              case 1:
+                console.log("ERROR! Services couldn't be retrieved");
+                //console.log(x);
+                break;
 
-  // ADD REFRESH BUTTON
+              case 2:
+                //console.log(x); // No services
+                break;
 
-  refreshTable() {
+              default:
+                //console.log(x); // Success
 
-    if (this.adminView()) {
-
-      this.backend.getServicesSummaryAdmin().subscribe(x => {
-        //console.log(`States: ${JSON.stringify(x)}`);
-
-        switch (x.status) {
-          case 1:
-            console.log("ERROR! Services couldn't be retrieved");
-            //console.log(x);
-            break;
-
-          case 2:
-            //console.log(x); // No services
-            break;
-
-          default:
-            //console.log(x); // Success
-
-            if (x.data != null) {
-              this.status.updateServicesTable(x.data);
+                if (x.data != null) {
+                  this.status.updateServicesTable(x.data);
+                }
+                break;
             }
-            break;
+
+          });
         }
 
-      });
-
-    } else {
-
-      this.backend.getServicesSummary(this.documentID).subscribe(x => {
-        //console.log(`States: ${JSON.stringify(x)}`);
-
-        switch (x.status) {
-          case 1:
-            console.log("ERROR! Services couldn't be retrieved");
-            //console.log(x);
-            break;
-
-          case 2:
-            //console.log(x); // No services
-            break;
-
-          default:
-            //console.log(x); // Success
-
-            if (x.data != null) {
-              this.status.updateServicesTable(x.data);
-            }
-            break;
-        }
 
       });
 
