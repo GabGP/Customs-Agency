@@ -796,18 +796,19 @@ export class PackageViewComponent {
     var result = 0;
 
     this.currPackages().forEach(currPackage => {
+
       this.categoriesAPI().forEach(currCategory => {
 
-        if (currPackage.category == currCategory.idCategoria) {
+        if (currPackage.categoria == currCategory.idCategoria) {
 
-          result = result + currPackage.price * currCategory.Impuesto;
+          result = result + currPackage.precio_cont_$ * currCategory.Impuesto;       
 
         }
 
       });
     });
 
-    return result;
+    return result.toFixed(2);
   }
 
 }

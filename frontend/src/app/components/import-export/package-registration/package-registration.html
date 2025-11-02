@@ -179,8 +179,8 @@
 
             @for (currCategory of categoriesAPI(); track $index) {
 
-            @if (package.category == currCategory.idCategoria) {
-            <p>Package: {{package.description}} - ${{(package.price * currCategory.Impuesto)}} USD</p>
+            @if (package.categoria == currCategory.idCategoria) {
+            <p>Package: {{package.descripcion}} - ${{(package.precio_cont_$ * currCategory.Impuesto).toFixed(2)}} USD</p>
             }
 
             }
