@@ -297,6 +297,92 @@ module.exports = (app) => {
 
     });
 
+    // GET PENDING SERVICES
+    app.post("/services-pending", async (req, res) => {
+        let connection = null;
+
+        try {
+            connection = await pool.getConnection();
+            const data = await connection.query(
+                `SELECT
+                    count(ei.tracking_number) AS services_count
+                FROM
+                    exportaciones_importaciones ei
+                WHERE
+                    ei.status_id < 3
+                    AND ei.documento_id = ?;`,
+                [req.body.documento_id]);
+
+            if (data != "") {
+                res.json({
+                    status: 0,
+                    message: "Services count obtained!",
+                    data: Number(data[0].services_count)
+                });
+
+            } else {
+                res.json({
+                    status: 2,
+                    message: "Request failed"
+                });
+            }
+
+        } catch (error) {
+            res.json({
+                status: 1,
+                message: `${error}`
+            });
+
+        } finally {
+            if (connection) {
+                connection.release();
+            }
+        }
+
+    });
+
+    // GET PENDING SERVICES (ADMIN)
+    app.get("/services-pending-admin", async (req, res) => {
+        let connection = null;
+
+        try {
+            connection = await pool.getConnection();
+            const data = await connection.query(
+                `SELECT
+                    count(ei.tracking_number) AS services_count
+                FROM
+                    exportaciones_importaciones ei
+                WHERE
+                    ei.status_id < 3;`);
+
+            if (data != "") {
+                res.json({
+                    status: 0,
+                    message: "Pending services obtained!",
+                    data: Number(data[0].services_count)
+                });
+
+            } else {
+                res.json({
+                    status: 2,
+                    message: "Request failed"
+                });
+            }
+
+        } catch (error) {
+            res.json({
+                status: 1,
+                message: `${error}`
+            });
+
+        } finally {
+            if (connection) {
+                connection.release();
+            }
+        }
+
+    });
+
     // GET PACKAGE-SERVICE
     app.get("/package-service-get/:tracking_number/:documento_id", async (req, res) => {
         let connection = null;

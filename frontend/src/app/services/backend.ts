@@ -204,6 +204,22 @@ export class BackendService {
     return this.http.get<ImportExportPackagesResponse>(`${DOMAIN}/services-summary-admin`, { headers });
   }
 
+  getServicesCount(documentID: number) {
+    let headers = this.getHeaders();
+
+    let body = {
+      "documento_id": documentID
+    }
+
+    return this.http.post<any>(`${DOMAIN}/services-pending`, body, { headers });
+  }
+
+  getServicesCountAdmin() {
+    let headers = this.getHeaders();
+
+    return this.http.get<any>(`${DOMAIN}/services-pending-admin`, { headers });
+  }
+
   getPackagesFromService(tracking_number: string, document_id: number) {
     let headers = this.getHeaders();
 
@@ -263,7 +279,7 @@ export class BackendService {
       pipe(
         timeout(3000), // 3 seconds
         catchError((error) => {
-          
+
           return throwError(() => error);
         })
       );
@@ -277,7 +293,7 @@ export class BackendService {
       pipe(
         timeout(3000), // 3 seconds
         catchError((error) => {
-          
+
           return throwError(() => error);
         })
       );
@@ -300,12 +316,12 @@ export class BackendService {
   payDUCA(duca_id: number, amount: number, receiptNumber: number) {
     let headers = this.getHeaders();
 
-    let body = { 
+    let body = {
       "idDuca": duca_id,
       "Monto": amount,
       "Recibo": receiptNumber
-     }
-    
+    }
+
     return this.http.post<any>('http://26.219.226.168:80/SAT/API/PagoDuca.php', body, { headers });
   }
 
@@ -318,7 +334,7 @@ export class BackendService {
       pipe(
         timeout(3000), // 3 seconds
         catchError((error) => {
-          
+
           return throwError(() => error);
         })
       );
@@ -332,7 +348,7 @@ export class BackendService {
       pipe(
         timeout(3000), // 3 seconds
         catchError((error) => {
-          
+
           return throwError(() => error);
         })
       );
@@ -347,7 +363,7 @@ export class BackendService {
       pipe(
         timeout(3000), // 3 seconds
         catchError((error) => {
-          
+
           return throwError(() => error);
         })
       );
@@ -361,7 +377,7 @@ export class BackendService {
       pipe(
         timeout(3000), // 3 seconds
         catchError((error) => {
-          
+
           return throwError(() => error);
         })
       );
