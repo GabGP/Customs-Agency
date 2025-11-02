@@ -45,7 +45,7 @@ module.exports = (app) => {
 
         try {
             connection = await pool.getConnection();
-            const user = await connection.query(`SELECT id, nombre, apellido, pais, documento_id, telefono, correo, codigo, rol
+            const user = await connection.query(`SELECT id, nombre, apellido, pais, documento_id, telefono, correo, rol
                                                 FROM usuarios
                                                 WHERE correo = ? 
                                                 AND codigo = SHA2(?, 256)`,
