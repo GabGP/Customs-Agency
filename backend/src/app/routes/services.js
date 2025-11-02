@@ -61,6 +61,7 @@ module.exports = (app) => {
 
         try {
             packages = req.body.paquetes
+            deletedPackages = req.body.paquetes_eliminados
 
             connection = await pool.getConnection();
 
@@ -86,6 +87,16 @@ module.exports = (app) => {
                     );
 
                 }
+
+            }
+
+            for (let index = 0; index < deletedPackages.length; index++) {
+                const currPackage = deletedPackages[index];
+
+                await connection.query(
+                    "DELETE FROM paquetes WHERE id = ? AND tracking_number = ?;",
+                    [currPackage.paquete_id, currPackage.tracking_number]
+                );
 
             }
 

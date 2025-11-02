@@ -511,6 +511,7 @@ export class PackageViewComponent {
   // Packages
 
   packages: any[] = [];
+  deletedPackages: any[] = [];
   packageCounter: number = 1;
 
   addPackage() {
@@ -527,13 +528,17 @@ export class PackageViewComponent {
     this.packages.push(newPackage);
   }
 
-  removeThisPackage(packageNumber: number) {
+  removeThisPackage(packageNumber: number, packageID: number) {
     var deleteCount = 1;
     this.packages.splice(packageNumber, deleteCount);
+
+    var deletedPackage = { "paquete_id": packageID, "tracking_number": this.currTrackingNumber }
+    this.deletedPackages.push(deletedPackage);
   }
 
   clearThesePackages() {
     this.packages = [];
+    this.deletedPackages = [];
   }
 
   // Submit Registration
@@ -560,7 +565,7 @@ export class PackageViewComponent {
 
   updateRegistration() {
 
-    this.backend.updateServicePackages(this.packages).subscribe(x => {
+    this.backend.updateServicePackages(this.packages, this.deletedPackages).subscribe(x => {
 
       this.openSnackbar(x.message);
 

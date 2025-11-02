@@ -156,10 +156,10 @@ export class BackendService {
 
   // Service Update
 
-  updateServicePackages(packages: any[]) {
+  updateServicePackages(packages: any[], deletedPackages: any[]) {
     let headers = this.getHeaders();
 
-    let body = { "paquetes": packages };
+    let body = { "paquetes": packages, "paquetes_eliminados": deletedPackages };
 
     return this.http.post<PackagesResponse>(`${DOMAIN}/service-update`, body, { headers });
   }
