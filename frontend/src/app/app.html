@@ -1,14 +1,24 @@
+@if (isAuthenticated()) {
 <div class="header">
 
-@if (isAuthenticated()) {
     <app-toolbar></app-toolbar>
-}
 
 </div>
 
-<div class="content">
+<div class="main-content">
     <router-outlet></router-outlet>
 </div>
+}
+
+@else {
+
+<div class="logout-content">
+    <router-outlet></router-outlet>
+</div>
+
+}
+
+
 
 <div class="footer">
     <app-footer></app-footer>

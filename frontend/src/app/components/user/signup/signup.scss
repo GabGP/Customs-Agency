@@ -1,9 +1,9 @@
 #signup-screen {
-    height: 100vh;
+    height: 100%;
     background-color: lightblue;
 
     .screen-limit {
-        height: 70vh;
+        height: 70%;
 
         display: flex;
         flex-direction: column;
@@ -11,6 +11,9 @@
         justify-content: space-evenly;
 
         .title {
+            padding-top: 20px;
+            padding-bottom: 20px;
+
             font-weight: bold;
             font-size: xx-large;
             color: black;
