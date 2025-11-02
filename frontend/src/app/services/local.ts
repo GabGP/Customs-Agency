@@ -27,7 +27,7 @@ export class LocalService {
 
   // Local Storage
 
-  setLocalData(key: string, value: string) {
+  setLocalData(key: string, value: any) {
     localStorage.setItem(key, value);
   }
 
