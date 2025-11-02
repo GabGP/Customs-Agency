@@ -365,12 +365,22 @@ export class PackageRegistrationComponent {
             // Export
             if (this.service_type == 0) {
 
-              switch (Number(this.country_origin)) {
-                case 21: // Belgium
+              switch (this.country_origin) {
+                case "BE": // Belgium
+
+                  this.backend.addServiceBE(service, this.packages).subscribe(x => {
+
+                    this.openSnackbar(x.message);
+
+                    if (x.status == 0) {
+                      this.goTo("services");
+                    }
+
+                  });
 
                   break;
 
-                case 12: // France
+                case "FR": // France
 
                   this.backend.addService(service, this.packages).subscribe(x => {
 
@@ -384,7 +394,17 @@ export class PackageRegistrationComponent {
 
                   break;
 
-                case 14: // Italy
+                case "IT": // Italy
+
+                  this.backend.addServiceIT(service, this.packages).subscribe(x => {
+
+                    this.openSnackbar(x.message);
+
+                    if (x.status == 0) {
+                      this.goTo("services");
+                    }
+
+                  });
 
                   break;
 
@@ -393,12 +413,22 @@ export class PackageRegistrationComponent {
               // Import
             } else if (this.service_type == 1) {
 
-              switch (Number(this.country_destination)) {
-                case 21: // Belgium
+              switch (this.country_destination) {
+                case "BE": // Belgium
+
+                  this.backend.addServiceBE(service, this.packages).subscribe(x => {
+
+                    this.openSnackbar(x.message);
+
+                    if (x.status == 0) {
+                      this.goTo("services");
+                    }
+
+                  });
 
                   break;
 
-                case 12: // France
+                case "FR": // France
 
                   this.backend.addService(service, this.packages).subscribe(x => {
 
@@ -412,7 +442,17 @@ export class PackageRegistrationComponent {
 
                   break;
 
-                case 14: // Italy
+                case "IT": // Italy
+
+                  this.backend.addServiceIT(service, this.packages).subscribe(x => {
+
+                    this.openSnackbar(x.message);
+
+                    if (x.status == 0) {
+                      this.goTo("services");
+                    }
+
+                  });
 
                   break;
 
