@@ -136,15 +136,47 @@ export class SignupComponent {
         default:
 
           /* Authenticate User */
-          this.backend.authUser(this.email, this.password_).subscribe(y => {
+          this.backend.authUser(this.email, this.password_).subscribe(x => {
             //console.log(`User: ${JSON.stringify(y)}`);
 
             /* if data is not null, then it logs in and goes to /menu/ */
-            if (y.data != null) {
-              var user_id = y.data[0].id;
-              this.local.setCurrentUser(user_id, this.email);
-              this.openSnackbar(x.message); // Success
-              this.goTo('menu');
+            if (x.data != null) {
+              let user_id = x.data[0].id;
+              let email = x.data[0].correo;
+              this.local.setCurrentUser(user_id, email);
+
+              this.backend.getUserInformation(user_id).subscribe(x => {
+                //console.log(`User Info: ${JSON.stringify(x)}`);
+
+                switch (x.status) {
+                  case 1:
+                    console.log("ERROR! Users couldn't be retrieved");
+                    this.local.deleteData();
+                    //console.log(x);
+                    break;
+
+                  case 2:
+                    //console.log(x); // No users
+                    this.local.deleteData();
+                    break;
+
+                  default:
+                    //console.log(x); // Success
+
+                    if (x.data != null) {
+                      let user_role = x.data[0].rol;
+                      let admin_view = (user_role == 1) ? true : false;
+                      let settings = JSON.stringify({ "admin_view": admin_view, "user_role": user_role });
+                      this.local.setLocalData("settings", settings);
+
+                      this.openSnackbar("Signup successful!"); // Success
+                      this.goTo('menu');
+                    }
+                    break;
+                }
+
+              });
+
             }
           });
 

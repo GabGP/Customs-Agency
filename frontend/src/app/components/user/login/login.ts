@@ -45,7 +45,7 @@ export class LoginComponent {
   }
 
   authUser() {
-    
+
     this.backend.authUser(this.email, this.password_).subscribe(x => {
       //console.log(`User: ${JSON.stringify(x)}`);
 
@@ -61,20 +61,51 @@ export class LoginComponent {
           break;
 
         default:
-          this.openSnackbarTimed(x.message, 5); // Success
-          
+
           if (x.data != null) {
             let user_id = x.data[0].id;
             let email = x.data[0].correo;
             this.local.setCurrentUser(user_id, email);
-            this.goTo('menu');
+
+            this.backend.getUserInformation(user_id).subscribe(x => {
+              //console.log(`User Info: ${JSON.stringify(x)}`);
+
+              switch (x.status) {
+                case 1:
+                  console.log("ERROR! Users couldn't be retrieved");
+                  this.local.deleteData();
+                  //console.log(x);
+                  break;
+
+                case 2:
+                  //console.log(x); // No users
+                  this.local.deleteData();
+                  break;
+
+                default:
+                  //console.log(x); // Success
+
+                  if (x.data != null) {
+                    let user_role = x.data[0].rol;
+                    let admin_view = (user_role == 1)? true : false;
+                    let settings = JSON.stringify({ "admin_view": admin_view, "user_role": user_role });
+                    this.local.setLocalData("settings", settings);
+
+                    this.openSnackbarTimed("Login successful!", 5); // Success
+                    this.goTo('menu');
+                  }
+                  break;
+              }
+
+            });
+
           }
-          
+
           break;
       }
 
     });
-    
+
   }
 
   isAuthenticated() {

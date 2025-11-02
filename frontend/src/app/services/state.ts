@@ -1,6 +1,7 @@
-import { computed, Injectable, signal } from '@angular/core';
+import { computed, inject, Injectable, signal } from '@angular/core';
 import { Countries } from '../models/countries.model';
 import { ImportExportStatus } from '../models/import_export_status.model';
+import { LocalService } from './local';
 
 export interface State {
   countries: Countries[];
@@ -19,14 +20,18 @@ export interface State {
   providedIn: 'root'
 })
 export class StateService {
+  private local = inject(LocalService);
+  private defaultSettings = JSON.stringify({ "admin_view": false, "user_role": 2 });
+  private settings = JSON.parse((this.local.getLocalData("settings") != null)? String(this.local.getLocalData("settings")) : this.defaultSettings);
+
   private _status = signal<State>({
     countries: [],
     states: [],
     services: [],
     currService: {},
     currPackages: [],
-    adminView: false,
-    userRole: 2,
+    adminView: this.settings.admin_view,
+    userRole: this.settings.user_role,
     transportAPI: [],
     categoriesAPI: []
   }); // Default values

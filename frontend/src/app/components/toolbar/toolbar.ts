@@ -17,18 +17,40 @@ export class ToolbarComponent {
   private status = inject(StateService);
   private router = inject(Router);
   private local = inject(LocalService);
-  private backend = inject(BackendService);
 
   // Signal
   adminView = computed(() => this.status.status().adminView);
   userRole = computed(() => this.status.status().userRole); // Admin == 1, Customer == 2
 
+  ngOnInit() {
+    let settings = this.getSettings();
+
+    this.status.updateUserRole(settings.user_role);
+    this.status.updateAdminView(settings.admin_view);
+  }
+
+  changeView() {
+    let settings = this.getSettings();
+
+    settings.admin_view = !this.adminView();
+
+    this.status.updateAdminView(settings.admin_view);
+    this.local.setLocalData("settings", JSON.stringify(settings));
+  }
+
+  getSettings() {
+    let defaultSettings = JSON.stringify({ "admin_view": false, "user_role": 2 });
+    let settings = JSON.parse((this.local.getLocalData("settings") != null) ? String(this.local.getLocalData("settings")) : defaultSettings);
+
+    return settings;
+  }
+
   getEmail() {
     const data = this.local.getCurrentUser();
-    const jsonString = (data != null)? data : "{}";
+    const jsonString = (data != null) ? data : "{}";
     const json = JSON.parse(jsonString);
 
-    return (json.email != undefined)? json.email : "";
+    return (json.email != undefined) ? json.email : "";
   }
 
   getUserID() {
@@ -38,52 +60,14 @@ export class ToolbarComponent {
 
     return json.user_id != undefined ? json.user_id.valueOf() : 0;
   }
-    
+
   logout() {
     this.local.removeCurrentUser();
+    this.local.removeLocalData("settings");
   }
 
   goTo(route: string) {
     this.router.navigateByUrl(route);
-  }
-
-  changeView() {
-    this.status.updateAdminView(!this.adminView());
-  } 
-
-  ngOnInit(): void {
-
-    this.backend.getUserInformation(this.getUserID()).subscribe(x => {
-      //console.log(`User Info: ${JSON.stringify(x)}`);
-
-      switch (x.status) {
-        case 1:
-          console.log("ERROR! Users couldn't be retrieved");
-          //console.log(x);
-          break;
-
-        case 2:
-          //console.log(x); // No users
-          break;
-
-        default:
-          //console.log(x); // Success
-
-          if (x.data != null) {
-            this.status.updateUserRole(x.data[0].rol)
-
-            if (this.userRole() == 1) {
-              this.status.updateAdminView(true);
-
-            } else {
-              this.status.updateAdminView(false);
-            }
-          }
-          break;
-      }
-
-    });
-
   }
 
 }
