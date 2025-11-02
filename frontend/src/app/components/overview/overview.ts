@@ -1,4 +1,4 @@
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, computed, effect, inject, signal } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { Router } from '@angular/router';
 import { MatCardModule } from '@angular/material/card';
@@ -53,6 +53,41 @@ export class OverviewComponent {
 
     }
 
+  }
+
+  constructor() {
+    effect(() => {
+
+      if (this.adminView()) {
+
+      this.backend.getServicesCountAdmin().subscribe(x => {
+
+        if (x.data != null) {
+          this.pendingServices.set(x.data);
+        }
+
+      });
+
+    } else {
+
+      this.backend.getUserInformation(this.getUserID()).subscribe(x => {
+
+        if (x.data != null) {
+          let documentID = x.data[0].documento_id;
+
+          this.backend.getServicesCount(documentID).subscribe(x => {
+
+            if (x.data != null) {
+              this.pendingServices.set(x.data);
+            }
+
+          });
+        }
+      });
+
+    }
+      
+    });
   }
 
   getUserID() {

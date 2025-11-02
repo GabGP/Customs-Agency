@@ -1,4 +1,4 @@
-import { Component, computed, inject } from '@angular/core';
+import { Component, computed, effect, inject } from '@angular/core';
 import { MatTableModule } from '@angular/material/table';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
@@ -124,6 +124,76 @@ export class ImportExportComponent {
 
     }
 
+  }
+
+  constructor() {
+
+    effect(() => {
+
+      if (this.adminView()) {
+
+        this.backend.getServicesSummaryAdmin().subscribe(x => {
+          //console.log(`States: ${JSON.stringify(x)}`);
+
+          switch (x.status) {
+            case 1:
+              console.log("ERROR! Services couldn't be retrieved");
+              //console.log(x);
+              break;
+
+            case 2:
+              //console.log(x); // No services
+              break;
+
+            default:
+              //console.log(x); // Success
+
+              if (x.data != null) {
+                this.status.updateServicesTable(x.data);
+              }
+              break;
+          }
+
+        });
+
+      } else {
+
+        this.backend.getUserInformation(this.getUserID()).subscribe(x => {
+
+          if (x.data != null) {
+            let documentID = x.data[0].documento_id;
+
+            this.backend.getServicesSummary(documentID).subscribe(x => {
+              //console.log(`States: ${JSON.stringify(x)}`);
+
+              switch (x.status) {
+                case 1:
+                  console.log("ERROR! Services couldn't be retrieved");
+                  //console.log(x);
+                  break;
+
+                case 2:
+                  //console.log(x); // No services
+                  break;
+
+                default:
+                  //console.log(x); // Success
+
+                  if (x.data != null) {
+                    this.status.updateServicesTable(x.data);
+                  }
+                  break;
+              }
+
+            });
+          }
+
+
+        });
+
+      }
+
+    });
   }
 
   // Enter Package View
