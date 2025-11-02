@@ -305,12 +305,12 @@ export class PackageRegistrationComponent {
   checkIfNotEmpty() {
     var result = true;
 
-    if ((this.transport != 0) && (this.country_origin != "") && (this.country_origin != "")) {
+    if ((this.transport != 0) && (this.country_origin != "") && (this.country_destination != "")) {
 
       if (this.packages.length != 0) {
 
         this.packages.forEach(currPackage => {
-          if ((currPackage.description == "") || (currPackage.category == 0) || (currPackage.units <= 0) || (currPackage.weight <= 0) || (currPackage.volume <= 0) || (currPackage.price <= 0)) {
+          if ((currPackage.descripcion == "") || (currPackage.categoria <= 0) || (currPackage.unidades <= 0) || (currPackage.peso_kg <= 0) || (currPackage.volumen_m3 <= 0) || (currPackage.precio_cont_$ <= 0)) {
             result = false;
           }
         });

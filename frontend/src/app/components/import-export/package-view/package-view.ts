@@ -561,21 +561,47 @@ export class PackageViewComponent {
     this.country_destination = "";
   }
 
+  checkIfNotEmpty() {
+    var result = true;
+
+    if (this.packages.length != 0) {
+
+      this.packages.forEach(currPackage => {
+        if ((currPackage.descripcion == "") || (currPackage.categoria <= 0) || (currPackage.unidades <= 0) || (currPackage.peso_kg <= 0) || (currPackage.volumen_m3 <= 0) || (currPackage.precio_cont_$ <= 0)) {
+          result = false;
+        }
+      });
+
+    } else {
+      result = false;
+    }
+
+    return result;
+  }
+
   // Update Registration
 
   updateRegistration() {
 
-    this.backend.updateServicePackages(this.packages, this.deletedPackages).subscribe(x => {
+    if (this.checkIfNotEmpty()) {
 
-      this.openSnackbar(x.message);
+      this.backend.updateServicePackages(this.packages, this.deletedPackages).subscribe(x => {
 
-      if (x.status == 0) {
-        this.editMode = false;
-        this.ngOnInit();
+        this.openSnackbar(x.message);
 
-      }
+        if (x.status == 0) {
+          this.editMode = false;
+          this.ngOnInit();
 
-    });
+        }
+
+      });
+
+    } else {
+
+      this.openSnackbar("ERROR! Check your input. One or more fields are either empty or contain default values.");
+
+    }
 
   }
 
@@ -806,7 +832,7 @@ export class PackageViewComponent {
 
         if (currPackage.categoria == currCategory.idCategoria) {
 
-          result = result + currPackage.precio_cont_$ * currCategory.Impuesto;       
+          result = result + currPackage.precio_cont_$ * currCategory.Impuesto;
 
         }
 
