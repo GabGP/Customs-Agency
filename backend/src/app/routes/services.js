@@ -169,38 +169,16 @@ module.exports = (app) => {
                     ei.tracking_number ,
                     count(p.id) AS packages_count,
                     ei.exp_imp ,
-                    po.codigo_iso AS pais_origen,
-                    pd.codigo_iso AS pais_destino ,
+                    ei.pais_origen,
+                    ei.pais_destino ,
                     sie.descripcion AS status
                 FROM
                     exportaciones_importaciones ei,
                     paquetes p,
-                    status_imp_exp sie ,
-                    (
-                        SELECT
-                            ei.tracking_number ,
-                            cp.codigo_iso
-                        FROM
-                            exportaciones_importaciones ei ,
-                            codigo_pais cp
-                        WHERE
-                            ei.pais_origen = cp.id
-                    ) AS po,
-                    (
-                        SELECT
-                            ei.tracking_number ,
-                            cp.codigo_iso
-                        FROM
-                            exportaciones_importaciones ei ,
-                            codigo_pais cp
-                        WHERE
-                            ei.pais_destino = cp.id
-                    ) AS pd
+                    status_imp_exp sie
                 WHERE
                     ei.tracking_number = p.tracking_number
                     AND ei.status_id = sie.id
-                    AND ei.tracking_number = po.tracking_number
-                    AND ei.tracking_number = pd.tracking_number
                     AND ei.documento_id = ?
                 GROUP BY
                     ei.tracking_number
@@ -262,38 +240,16 @@ module.exports = (app) => {
                     ei.tracking_number ,
                     count(p.id) AS packages_count,
                     ei.exp_imp ,
-                    po.codigo_iso AS pais_origen,
-                    pd.codigo_iso AS pais_destino ,
+                    ei.pais_origen,
+                    ei.pais_destino ,
                     sie.descripcion AS status
                 FROM
                     exportaciones_importaciones ei,
                     paquetes p,
-                    status_imp_exp sie ,
-                    (
-                        SELECT
-                            ei.tracking_number ,
-                            cp.codigo_iso
-                        FROM
-                            exportaciones_importaciones ei ,
-                            codigo_pais cp
-                        WHERE
-                            ei.pais_origen = cp.id
-                    ) AS po,
-                    (
-                        SELECT
-                            ei.tracking_number ,
-                            cp.codigo_iso
-                        FROM
-                            exportaciones_importaciones ei ,
-                            codigo_pais cp
-                        WHERE
-                            ei.pais_destino = cp.id
-                    ) AS pd
+                    status_imp_exp sie
                 WHERE
                     ei.tracking_number = p.tracking_number
                     AND ei.status_id = sie.id
-                    AND ei.tracking_number = po.tracking_number
-                    AND ei.tracking_number = pd.tracking_number
                 GROUP BY
                     ei.tracking_number
                 ORDER BY
@@ -382,7 +338,7 @@ module.exports = (app) => {
                             exportaciones_importaciones ei ,
                             codigo_pais cp
                         WHERE
-                            ei.pais_origen = cp.id
+                            ei.pais_origen = cp.codigo_iso
                     ) AS po,
                     (
                         SELECT
@@ -393,7 +349,7 @@ module.exports = (app) => {
                             exportaciones_importaciones ei ,
                             codigo_pais cp
                         WHERE
-                            ei.pais_destino = cp.id
+                            ei.pais_destino = cp.codigo_iso
                     ) AS pd
                 WHERE
                     ei.tracking_number = p.tracking_number
@@ -473,7 +429,7 @@ module.exports = (app) => {
                             exportaciones_importaciones ei ,
                             codigo_pais cp
                         WHERE
-                            ei.pais_origen = cp.id
+                            ei.pais_origen = cp.codigo_iso
                     ) AS po,
                     (
                         SELECT
@@ -484,7 +440,7 @@ module.exports = (app) => {
                             exportaciones_importaciones ei ,
                             codigo_pais cp
                         WHERE
-                            ei.pais_destino = cp.id
+                            ei.pais_destino = cp.codigo_iso
                     ) AS pd
                 WHERE
                     ei.tracking_number = p.tracking_number
