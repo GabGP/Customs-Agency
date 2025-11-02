@@ -58,15 +58,12 @@ CREATE TABLE exportaciones_importaciones
 	duca_id INT,
 	documento_id INT NOT NULL,
 	transporte INT NOT NULL,
-    pais_origen INT NOT NULL,
-    pais_destino INT NOT NULL,
+    pais_origen VARCHAR(3) NOT NULL,
+    pais_destino VARCHAR(3) NOT NULL,
     exp_imp INT NOT NULL,
     status_id INT NOT NULL,
-    UNIQUE(tracking_number),
     PRIMARY KEY(tracking_number),
     FOREIGN KEY(documento_id) REFERENCES usuarios (documento_id),
-    FOREIGN KEY(pais_origen) REFERENCES codigo_pais (id),
-    FOREIGN KEY(pais_destino) REFERENCES codigo_pais (id),
     FOREIGN KEY(status_id) REFERENCES status_imp_exp (id)
 );
 
@@ -76,11 +73,11 @@ CREATE TABLE paquetes
     tracking_number VARCHAR(16) NOT NULL,
     descripcion VARCHAR(24) NOT NULL,
     fecha_carga_sistema DATE,
+    categoria INT NOT NULL,
     unidades INT NOT NULL,
     peso_kg INT NOT NULL,
     volumen_m3 INT NOT NULL,
     precio_cont_$ INT NOT NULL,
-    categoria INT NOT NULL,
     PRIMARY KEY(id),
     FOREIGN KEY(tracking_number) REFERENCES exportaciones_importaciones (tracking_number)
 );
