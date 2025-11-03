@@ -101,6 +101,24 @@ export class BackendService {
     return this.http.post<UsersResponse>(`${DOMAIN}/account-information`, body, { headers });
   }
 
+  updateUserInformation(body: any) {
+    let headers = this.getHeaders();
+
+    return this.http.post<UsersResponse>(`${DOMAIN}/account-update`, body, { headers });
+  }
+
+  updateLoginInformation(body: any) {
+    let headers = this.getHeaders();
+
+    return this.http.post<UsersResponse>(`${DOMAIN}/account-login-update`, body, { headers });
+  }
+
+  deleteAccount(body: any) {
+    let headers = this.getHeaders();
+
+    return this.http.post<UsersResponse>(`${DOMAIN}/account-delete`, body, { headers });
+  }
+
   // STATUS
 
   addStatus(status_id: number, description: string) {

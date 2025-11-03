@@ -1,59 +1,68 @@
 @if (!isAuthenticated()) {
-    {{this.goTo('usr/login')}}
+{{this.goTo('usr/login')}}
 }
 
 <div id="account-management">
 
     <div class="title">
-        Account Management
+        My Account
+        <hr>
     </div>
 
-    <div id="account-box">
+    <mat-card appearance="outlined" id="account-box">
 
-        <span class="sub-title">User Information</span>
+        <h2>Personal Information</h2>
 
-        <form class="account-form">
+        <mat-form-field class="input">
+            <mat-label>First Name</mat-label>
+            <input type="text" matInput [(ngModel)]="name_" maxlength="32" name="name_" />
+        </mat-form-field>
 
-            <mat-form-field class="input">
-                <mat-label>Name (Optional)</mat-label>
-                <input type="text" matInput [(ngModel)]="name_" maxlength="32" name="name_">
-            </mat-form-field>
+        <mat-form-field class="input">
+            <mat-label>Last Name</mat-label>
+            <input type="text" matInput [(ngModel)]="last_name" maxlength="32" name="last_name" />
+        </mat-form-field>
 
-            <mat-form-field class="input">
-                <mat-label>Date of Birth (Optional)</mat-label>
-                <input type="date" matInput [(ngModel)]="date_of_birth" name="date_of_birth">
-            </mat-form-field>
+        <mat-form-field class="input">
+            <mat-label>Country</mat-label>
+            <mat-select matInput [(ngModel)]="country_id" name="country">
+                @for (country of countries(); track $index) {
+                <mat-option [value]="country.id">{{country.nombre_pais}}</mat-option>
+                }
+            </mat-select>
+        </mat-form-field>
 
-        </form>
+        <mat-form-field class="input">
+            <mat-label>Official ID</mat-label>
+            <input type="number" matInput [(ngModel)]="personal_id" min="0" name="personal_id" disabled />
+            <mat-hint>Contact an admin to change your official ID.</mat-hint>
 
-        <mat-label class="radio-group">Select your sex (optional)</mat-label>
-        <mat-radio-group [(ngModel)]="sex" name="sex">
-            <mat-radio-button value="1">Male</mat-radio-button>
-            <mat-radio-button value="2">Female</mat-radio-button>
-            <mat-radio-button value="3">Other</mat-radio-button>
-        </mat-radio-group>
+        </mat-form-field>
+
+        <mat-form-field class="input">
+            <mat-label>Phone Number</mat-label>
+            <input type="number" matInput [(ngModel)]="phone" min="0" name="phone" />
+        </mat-form-field>
 
         <button mat-flat-button class="button" (click)="openDialog(0, templateDialog)">Update Information</button>
 
-    </div>
+    </mat-card>
 
-    <div id="account-box">
+    <mat-card appearance="outlined" id="account-box">
 
-        <span class="sub-title">Login Information</span>
+        <h2>Login Information</h2>
 
-        <form class="account-form">
+        <form class="login-form">
+
             <mat-form-field class="input">
                 <mat-label>Email</mat-label>
-                <input type="email" matInput [(ngModel)]="email" maxlength="32" name="email">
+                <input type="email" autocomplete="email" matInput [(ngModel)]="email" maxlength="32" name="email" />
             </mat-form-field>
 
             <mat-form-field class="input">
                 <mat-label>Password</mat-label>
-                <input type="{{passwordFieldStatus()? 'text' : 'password'}}" matInput [(ngModel)]="password_"
-                    maxlength="32" name="password_">
-                <button mat-icon-button matSuffix (click)="changePasswordFieldStatus()">
-                    <mat-icon>{{passwordFieldStatus()? "visibility" : "visibility_off"}}</mat-icon>
-                </button>
+                <input type="password" autocomplete="new-password" matInput [(ngModel)]="password_" maxlength="32"
+                    name="password_" />
             </mat-form-field>
 
         </form>
@@ -62,44 +71,68 @@
 
         <button mat-flat-button class="button" (click)="openDialog(1, templateDialog)">Update Login Information</button>
 
-    </div>
+    </mat-card>
 
-    <div id="deletion-box">
+    <mat-card appearance="outlined" id="deletion-box">
 
-        <span class="sub-title">Account Deletion</span>
-
+        <h2>Account Deletion</h2>
 
         <div class="information">
-            Deleting your account will also permanently delete all your data.
+
+            <mat-checkbox (change)="changeDeleteButton()">
+                I want to delete my account and all my data.
+            </mat-checkbox>
+
         </div>
 
         <div class="buttons">
-            <button mat-flat-button class="delete-button" (click)="openDialog(2, templateDialog)">Delete My Account</button>
+
+            @if (accountDeletion() && (role() != 1)) {
+
+            <button mat-flat-button class="delete-button" (click)="openDialog(2, templateDialog)">
+                Delete My Account
+            </button>
+
+            }
+
+            @else {
+
+            <button mat-flat-button class="delete-disabled-button" (click)="openDialog(2, templateDialog)" disabled>
+                Delete My Account
+            </button>
+
+            }
+
         </div>
 
-    </div>
+    </mat-card>
 
 </div>
+
+
+
 
 <ng-template #templateDialog>
     <h2 mat-dialog-title>{{dialogData.title}}</h2>
     <mat-dialog-content>{{dialogData.message}}</mat-dialog-content>
     <mat-dialog-actions>
-        <button mat-button mat-dialog-close>No</button>
+
         @switch (dialogData.function) {
-            @case (0) {
-                <button mat-button mat-dialog-close cdkFocusInitial (click)="updateInformation()">Yes</button>
-                
-            }
-            @case (1) {
-                <button mat-button mat-dialog-close cdkFocusInitial (click)="updateLoginInformation()">Yes</button>
+        @case (0) {
+        <button mat-button mat-dialog-close (click)="updateInformation()">Yes</button>
 
-            }
-            @case (2) {
-                <button mat-button mat-dialog-close cdkFocusInitial (click)="deleteAccount()">Yes</button>
-
-            }
         }
+        @case (1) {
+        <button mat-button mat-dialog-close (click)="updateLoginInformation()">Yes</button>
+
+        }
+        @case (2) {
+        <button mat-button mat-dialog-close (click)="deleteAccount()">Yes</button>
+
+        }
+        }
+
+        <button mat-button mat-dialog-close cdkFocusInitial>No</button>
     </mat-dialog-actions>
 
 </ng-template>

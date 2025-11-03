@@ -11,9 +11,9 @@ module.exports = (app) => {
             await connection.query(
                 "INSERT INTO usuarios (nombre, apellido, pais, documento_id, telefono, correo, codigo, rol) VALUES (?, ?, ?, ?, ?, ?, SHA2(?, 256), 2)",
                 [
-                    req.body.nombre, 
-                    req.body.apellido, 
-                    req.body.pais, 
+                    req.body.nombre,
+                    req.body.apellido,
+                    req.body.pais,
                     req.body.documento_id,
                     req.body.telefono,
                     req.body.correo,
@@ -49,7 +49,7 @@ module.exports = (app) => {
                                                 FROM usuarios
                                                 WHERE correo = ? 
                                                 AND codigo = SHA2(?, 256)`,
-                                                [req.body.correo, req.body.codigo]
+                [req.body.correo, req.body.codigo]
             );
 
             if (user != "") {
@@ -126,8 +126,8 @@ module.exports = (app) => {
 
         try {
             connection = await pool.getConnection();
-            await connection.query("UPDATE usuarios SET nombre = ?, apellido = ?, pais = ?, documento_id = ?, telefono = ? WHERE id = ?",
-                [req.body.nombre, req.body.apellido, req.body.pais, req.body.documento_id, req.body.telefono, req.body.id]);
+            await connection.query("UPDATE usuarios SET nombre = ?, apellido = ?, pais = ?, telefono = ? WHERE id = ?",
+                [req.body.nombre, req.body.apellido, req.body.pais, req.body.telefono, req.body.id]);
 
             res.json({
                 status: 0,
@@ -177,7 +177,7 @@ module.exports = (app) => {
     });
 
     // UPDATE LOGIN INFORMATION
-    app.post("/login-information", async (req, res) => {
+    app.post("/account-login-update", async (req, res) => {
         let connection = null;
 
         try {
@@ -216,8 +216,32 @@ module.exports = (app) => {
 
         try {
             connection = await pool.getConnection();
+
+            await connection.query("ROLLBACK;");
+            //await connection.query("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ;");
+            await connection.query("START TRANSACTION;");
+
+            let user = await connection.query("SELECT documento_id FROM usuarios WHERE id = ?",
+                [req.body.id]);
+
+            let services = await connection.query("SELECT tracking_number FROM exportaciones_importaciones WHERE documento_id = ?",
+                [user[0].documento_id]);
+
+            for (let index = 0; index < services.length; index++) {
+                const currService = services[index];
+
+                await connection.query("DELETE FROM paquetes WHERE tracking_number = ?",
+                [currService.tracking_number]);
+
+                await connection.query("DELETE FROM exportaciones_importaciones WHERE tracking_number = ?",
+                [currService.tracking_number]);
+                
+            }
+
             await connection.query("DELETE FROM usuarios WHERE id = ?",
                 [req.body.id]);
+
+            await connection.query("COMMIT;");
 
             res.json({
                 status: 0,
@@ -225,6 +249,9 @@ module.exports = (app) => {
             });
 
         } catch (error) {
+            connection = await pool.getConnection();
+            await connection.query("ROLLBACK;");
+
             res.json({
                 status: 1,
                 message: `${error}`

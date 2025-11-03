@@ -1,4 +1,4 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
 import { MatFormFieldModule } from '@angular/material/form-field';
@@ -7,22 +7,29 @@ import { MatInputModule } from '@angular/material/input';
 import { MatRadioModule } from '@angular/material/radio';
 import { Router } from '@angular/router';
 import { MatSnackBar } from '@angular/material/snack-bar';
-//import { Users } from '../../models/users.model';
-import { DatePipe } from '@angular/common';
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { LocalService } from '../../../services/local';
 import { BackendService } from '../../../services/backend';
+import { StateService } from '../../../services/state';
+import { MatOptionModule } from '@angular/material/core';
+import { MatSelectModule } from '@angular/material/select';
+import { MatCheckboxModule } from '@angular/material/checkbox';
+import { MatCardModule } from '@angular/material/card';
 
 @Component({
   selector: 'app-account',
   imports: [
+    MatOptionModule,
+    MatSelectModule,
     FormsModule,
     MatFormFieldModule,
     MatInputModule,
     MatButtonModule,
     MatRadioModule,
     MatIconModule,
-    MatDialogModule
+    MatDialogModule,
+    MatCheckboxModule,
+    MatCardModule
   ],
   templateUrl: './account.html',
   styleUrl: './account.scss',
@@ -33,37 +40,90 @@ export class AccountComponent {
   private local = inject(LocalService);
   private dialog = inject(MatDialog);
   private snackbar = inject(MatSnackBar);
+  private status = inject(StateService);
+
+  // SIGNAl
+  countries = computed(() => this.status.status().countries);
+  adminView = computed(() => this.status.status().adminView);
+  role = computed(() => this.status.status().userRole);
 
   readonly passwordFieldStatus = signal(false); // Default: Not visible
 
-  email: string = '';
-  password_: string = '';
-  name_: string = '';
-  date_of_birth: string = '2025-06-11';
-  sex: string = '';
   dialogData = { title: '', message: '', function: 0 };
 
+  name_: string = '';
+  last_name: string = '';
+  country_id: number = 0;
+  personal_id: number = 0;
+  phone: number = 0;
+
+  email: string = '';
+  password_: string = '';
+
+  accountDeletion = signal(false);
+
   ngOnInit(): void {
-    // Get User
-    /*
-    this.backend.retrieveUser(this.getData()).subscribe((y) => {
-      this.clearData();
 
-      // if data is not null, then the data can be used
-      if (y.data != null) {
-        this.email = y.data[0].email;
-        this.name_ = y.data[0].name_ != null ? y.data[0].name_ : '';
+    this.accountDeletion.set(false);
 
-        let date = new DatePipe('en-US').transform(
-          y.data[0].date_of_birth,
-          'yyyy-MM-dd'
-        );
-        this.date_of_birth = date != null ? date : '';
+    this.backend.getCountries().subscribe(x => {
+      //console.log(`Countries: ${JSON.stringify(x)}`);
 
-        this.sex = y.data[0].sex != null ? y.data[0].sex : '';
+      switch (x.status) {
+        case 1:
+          console.log("ERROR! Countries couldn't be retrieved");
+          //console.log(x);
+          this.status.clearCountriesTable(); // Clear
+          break;
+
+        case 2:
+          //console.log(x); // No countries
+          this.status.clearCountriesTable(); // Clear
+          break;
+
+        default:
+          //console.log(x); // Success
+
+          if (x.data != null) {
+            this.status.updateCountriesTable(x.data);
+          }
+          break;
       }
+
     });
-    */    
+
+    this.backend.getUserInformation(this.getUserID()).subscribe(x => {
+      //console.log(`User: ${JSON.stringify(x)}`);
+
+      switch (x.status) {
+        case 1:
+          console.log("ERROR! User couldn't be retrieved");
+          //console.log(x);
+          break;
+
+        case 2:
+          //console.log(x); // No User
+          break;
+
+        default:
+          //console.log(x); // Success
+
+          if (x.data != null) {
+
+            this.name_ = x.data[0].nombre;
+            this.last_name = x.data[0].apellido;
+            this.country_id = x.data[0].pais
+            this.personal_id = x.data[0].documento_id
+            this.phone = x.data[0].telefono
+            this.email = x.data[0].correo
+
+          }
+          break;
+      }
+
+
+    });
+
   }
 
   goTo(route: string) {
@@ -74,151 +134,131 @@ export class AccountComponent {
     this.snackbar.open(message, 'OK');
   }
 
-  openSnackbarTimed(message: string, duration: number) {
-    this.snackbar.open(message, 'OK', { duration: duration * 1000 }); // duration in ms
-  }
-
   isAuthenticated() {
     return this.local.isAuthenticated();
   }
 
   getUserID() {
-    /*const data = this.session.getSession();
+    const data = this.local.getCurrentUser();
     const jsonString = data != null ? data : '{}';
     const json = JSON.parse(jsonString);
 
     return json.user_id != undefined ? json.user_id.valueOf() : 0;
-    */
-  }
-
-  getData() {
-    /*const data = this.session.getSession();
-    const jsonString = data != null ? data : '{}';
-    const json = JSON.parse(jsonString);
-
-    return json;
-    */
   }
 
   clearData() {
+    this.name_ = '';
+    this.last_name = '';
+    this.country_id = 0;
+    this.personal_id = 0;
+    this.phone = 0;
+
     this.email = '';
     this.password_ = '';
-    this.name_ = '';
-    this.date_of_birth = '';
-    this.sex = '';
     //console.log("login credentials have been cleared");
   }
 
-  createUser() {
-    /*
-    let user = new Users(
-      0,
-      this.email,
-      this.password_,
-      this.name_ != '' ? this.name_ : null,
-      this.date_of_birth != '' ? this.date_of_birth : null,
-      this.sex != '' ? this.sex : null
-    );
+  changeDeleteButton() {
 
-    this.backend.createUser(user).subscribe((x) => {
-      //console.log(`User: ${JSON.stringify(x)}`);
+    this.accountDeletion.set(!this.accountDeletion());
 
-      if (x.status != 0) {
-        this.openSnackbar('ERROR!');
-      } else {
-        this.openSnackbar(x.message); //  User created
+  }
 
-        // Authenticate User
-        this.backend.authUser(this.email, this.password_).subscribe((y) => {
-          this.clearData();
+  checkNotEmptyUser() {
+    let result = true;
 
-          // if data is not null, then it logs in and goes to /tasks_view/
-          if (y.data != null) {
-            let user_id = y.data[0].user_id;
-            let email = y.data[0].email;
-            this.session.setSession(user_id, email);
-            this.goTo('tasks-view');
-          }
-        });
-      }
-    });
-    */
+    if ((this.name_ == '') || (this.last_name == '') || (this.country_id == 0) || (this.phone == 0)) {
+      result = false;
+    }
+
+    return result;
   }
 
   updateInformation(): void {
-    /*
-    let data = {
-      name_: this.name_ != '' ? this.name_ : null,
-      date_of_birth: this.date_of_birth != '' ? this.date_of_birth : null,
-      sex: this.sex != '' ? this.sex : null,
-      user_id: this.getUserID(),
+
+    let body = {
+      "nombre": this.name_,
+      "apellido": this.last_name,
+      "pais": this.country_id,
+      "telefono": this.phone,
+      "id": this.getUserID()
     };
 
-    // Update Information
-    this.backend.updateInformation(JSON.stringify(data)).subscribe((x) => {
-      console.log(x);
+    if (this.checkNotEmptyUser()) {
 
-      if (x.status != 0) {
-        this.openSnackbar('ERROR!');
-      } else {
-        this.openSnackbarTimed(x.message, 2); // Information updated
-      }
-    });
-    */
+      // Update User Information
+      this.backend.updateUserInformation(body).subscribe((x) => {
+        //console.log(x);
+
+        if (x.status != 0) {
+          this.openSnackbar('ERROR!');
+        } else {
+          this.openSnackbar(x.message); // Information Updated
+        }
+      });
+
+    } else {
+
+      this.openSnackbar("ERROR! Check your input. One or more fields are either empty or contain default values.");
+
+    }
+
   }
 
   updateLoginInformation(): void {
-    /*
-    let data = {
+
+    let body = {
       email: this.email,
       password_: this.password_,
       user_id: this.getUserID(),
     };
 
-    // Update Information
-    this.backend.updateLogin(JSON.stringify(data)).subscribe((x) => {
-      // console.log(x);
+    if (this.email != '') {
 
-      if (x.status != 0) {
-        this.openSnackbar('ERROR!');
-      } else {
-        this.openSnackbarTimed(x.message, 2); // Login information updated
+      // Update Information
+      this.backend.updateLoginInformation(body).subscribe((x) => {
+        // console.log(x);
 
-        this.session.setSession(this.getUserID(), this.email); // Updating the session information in local storage
-        this.password_ = ''; // Clears the password
-      }
-    });
-    */
+        if (x.status != 0) {
+          this.openSnackbar('ERROR!');
+        } else {
+          this.local.setCurrentUser(this.getUserID(), this.email); // Updating the session information in local storage
+          this.password_ = ''; // Clears the password
+
+          this.openSnackbar("Login information updated! Please login again.");
+        }
+      });
+
+    } else {
+
+      this.openSnackbar("ERROR! Check your input. One or more fields are either empty or contain default values.");
+
+    }
+
+  }
+
+  logout() {
+    this.local.removeCurrentUser();
+    this.local.removeLocalData("settings");
+    this.goTo("usr/login")
   }
 
   deleteAccount(): void {
-    /*
-    let data = { user_id: this.getUserID() };
+    
+    let body = { "id": this.getUserID() };
 
     // Deleting tasks
-    this.backend.deleteTasks(JSON.stringify(data)).subscribe((x) => {
-      // console.log(x);
+    this.backend.deleteAccount(body).subscribe((x) => {
+      console.log(x);
 
       if (x.status != 0) {
         this.openSnackbar('ERROR!');
       } else {
-        this.openSnackbarTimed(x.message, 2); // Tasks successfully deleted
-
-        // Deleting account
-        this.backend.deleteAccount(JSON.stringify(data)).subscribe((x) => {
-          // console.log(x);
-
-          if (x.status != 0) {
-            this.openSnackbar('ERROR!');
-          } else {
-            this.openSnackbar(x.message); // Account successfully deleted
-            this.session.endSession();
-            this.goTo('login');
-          }
-        });
+        this.openSnackbar(x.message); // Account successfully deleted
+        this.logout();
       }
     });
-    */
+    
   }
 
   openDialog(key: number, template: any) {
@@ -247,7 +287,4 @@ export class AccountComponent {
     this.dialog.open(template);
   }
 
-  changePasswordFieldStatus() {
-    this.passwordFieldStatus.set(!this.passwordFieldStatus());
-  }
 }
