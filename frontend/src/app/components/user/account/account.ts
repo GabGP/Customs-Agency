@@ -226,6 +226,8 @@ export class AccountComponent {
           this.password_ = ''; // Clears the password
 
           this.openSnackbar("Login information updated! Please login again.");
+
+          this.logout()
         }
       });
 
