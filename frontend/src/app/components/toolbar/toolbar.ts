@@ -64,6 +64,7 @@ export class ToolbarComponent {
   logout() {
     this.local.removeCurrentUser();
     this.local.removeLocalData("settings");
+    this.goTo("usr/login")
   }
 
   goTo(route: string) {
