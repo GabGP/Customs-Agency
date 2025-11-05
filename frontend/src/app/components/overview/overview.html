@@ -25,7 +25,7 @@
 
     </mat-card>
 
-    <mat-card appearance="outlined" class="overview-card">
+    <mat-card appearance="outlined" (click)="goTo('pricing')" class="overview-card">
 
       <mat-card-header>
         <mat-card-title>Pricing per Service</mat-card-title>
@@ -40,7 +40,7 @@
 
     </mat-card>
 
-    <mat-card appearance="outlined" class="overview-card">
+    <mat-card appearance="outlined" (click)="goTo('taxes')" class="overview-card">
 
       <mat-card-header>
         <mat-card-title>Taxes per Category</mat-card-title>

@@ -1,0 +1,67 @@
+#status {
+    width: 100%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    .title {
+        margin-top: 20px;
+        width: 600px;
+
+        font-size: x-large;
+        font-weight: bold;
+
+        text-align: left;
+        
+    }
+
+    app-status-add {
+        width: 100%;
+    }
+
+    .status-card {
+        margin-top: 20px;
+        width: 600px;
+
+        align-items: center;
+
+        .table {
+            width: 550px;
+            max-width: 575px;
+            height: 600px;
+            padding-right: 12px;
+            padding-left: 12px;
+            overflow: auto;
+
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+
+            .code-field {
+                margin: 20px 0px 20px 0px;
+                width: 60px;
+            }
+
+            .status-field {
+                width: 100px;
+            }
+        }
+    }
+
+    .bottom-card {
+        margin-top: 20px;
+        width: 600px;
+
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+
+        .cancel {
+            text-decoration: underline;
+            cursor: pointer;
+        }
+    }
+
+}
