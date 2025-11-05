@@ -17,7 +17,6 @@ import { MatExpansionModule } from '@angular/material/expansion';
 import { DatePipe } from '@angular/common';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
-import { waitForAngularReady } from '@angular/cdk/testing/selenium-webdriver';
 
 @Component({
   selector: 'app-package-registration',
