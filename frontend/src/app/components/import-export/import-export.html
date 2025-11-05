@@ -16,9 +16,14 @@
             Register Packages
         </button>
 
-        <button mat-stroked-button (click)="refreshTable()">
+        <button mat-stroked-button (click)="refreshTable()" class="refresh-button">
             <mat-icon>refresh</mat-icon>
             Refresh
+        </button>
+
+        <button mat-stroked-button (click)="goTo('services/deleted')" class="trash-button">
+            <mat-icon>delete</mat-icon>
+            Trash
         </button>
 
     </div>
@@ -98,5 +103,7 @@
         </div>
 
     </mat-card>
+
+
 
 </div>

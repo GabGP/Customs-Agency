@@ -22,8 +22,8 @@ import { LocalService } from '../../services/local';
     MatInputModule,
     FormsModule,
     MatDialogModule,
-    MatCardModule
-  ],
+    MatCardModule,
+],
   templateUrl: './import-export.html',
   styleUrl: './import-export.scss'
 })
