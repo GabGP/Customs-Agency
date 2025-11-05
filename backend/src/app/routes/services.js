@@ -17,8 +17,8 @@ module.exports = (app) => {
             await connection.query("START TRANSACTION;");
 
             await connection.query(
-                "INSERT INTO exportaciones_importaciones (tracking_number, documento_id, exp_imp, transporte, pais_origen, pais_destino, status_id) VALUES (?, ?, ?, ?, ?, ?, ?);",
-                [service.tracking_number, service.documento_id, service.exp_imp, service.transporte, service.pais_origen, service.pais_destino, service.status_id]
+                "INSERT INTO exportaciones_importaciones (tracking_number, blanding, documento_id, exp_imp, transporte, pais_origen, pais_destino, status_id) VALUES (?, ?, ?, ?, ?, ?, ?, ?);",
+                [service.tracking_number, service.blanding, service.documento_id, service.exp_imp, service.transporte, service.pais_origen, service.pais_destino, service.status_id]
             );
 
             for (let index = 0; index < packages.length; index++) {
@@ -415,6 +415,7 @@ module.exports = (app) => {
                 SELECT
                     ei.documento_id ,
                     ei.tracking_number ,
+                    ei.blanding ,
                     ei.exp_imp,
                     ei.transporte ,
                     ei.pais_origen ,
@@ -506,6 +507,7 @@ module.exports = (app) => {
                 SELECT
                     ei.documento_id ,
                     ei.tracking_number ,
+                    ei.blanding ,
                     ei.exp_imp,
                     ei.transporte ,
                     ei.pais_origen ,

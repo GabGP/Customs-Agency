@@ -57,6 +57,9 @@ export class PackageRegistrationComponent {
 
   ngOnInit(): void {
 
+    this.currTrackingNumber = this.generateRandomString(16);
+    this.blanding = this.generateRandomNumber(7);
+
     this.backend.getCountriesOrderedByName().subscribe(x => {
       //console.log(`Countries: ${JSON.stringify(x)}`);
 
@@ -284,8 +287,8 @@ export class PackageRegistrationComponent {
 
   // Submit Registration
 
-  currTrackingNumber: string = this.generateRandomString(16);;
-
+  currTrackingNumber: string = "";
+  blanding: number = 0;
   documentID = 0;
   transport: number = 0;
   service_type: number = 1; // Default: Import 
@@ -354,6 +357,7 @@ export class PackageRegistrationComponent {
             var service =
             {
               "tracking_number": this.currTrackingNumber,
+              "blanding": this.blanding,
               "documento_id": this.documentID,
               "exp_imp": this.service_type,
               "transporte": this.transport,
@@ -495,6 +499,13 @@ export class PackageRegistrationComponent {
     const array = new Uint8Array(length);
     window.crypto.getRandomValues(array);
     return Array.from(array, byte => chars[byte % chars.length]).join('');
+  }
+
+  generateRandomNumber(length: number): number {
+    const chars = '0123456789';
+    const array = new Uint8Array(length);
+    window.crypto.getRandomValues(array);
+    return Number(Array.from(array, byte => chars[byte % chars.length]).join(''));
   }
 
 }

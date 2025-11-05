@@ -128,6 +128,7 @@ export class PackageViewComponent {
               this.documentID = x.data[0].documento_id;
 
               var newService = {
+                blanding: x.data[0].blanding,
                 document_id: x.data[0].documento_id,
                 transport: x.data[0].transporte,
                 service_type: x.data[0].exp_imp,
@@ -246,6 +247,7 @@ export class PackageViewComponent {
                       this.documentID = x.data[0].documento_id;
 
                       var newService = {
+                        blanding: x.data[0].blanding,
                         document_id: x.data[0].documento_id,
                         transport: x.data[0].transporte,
                         service_type: x.data[0].exp_imp,
@@ -672,6 +674,7 @@ export class PackageViewComponent {
     var message = {
       "Encabezado": {
         "idAgenteAduanero": CUSTOMS_ID,
+        "Blanding": this.currService().blanding,
         "PaisEmision": COUNTRY_ISSUED,
         "fecha_emision": DATE_ISSUED,
         "Aduana_Origen": this.currService().country_name_origin,
@@ -697,7 +700,7 @@ export class PackageViewComponent {
       message.Detalle.push(currContent);
     });
 
-    //console.log(message);
+    console.log(message);
 
     this.backend.submitDUCA(message).subscribe(x => {
       //console.log(`PackagesToService: ${JSON.stringify(x)}`);
