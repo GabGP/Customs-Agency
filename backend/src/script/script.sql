@@ -56,12 +56,14 @@ CREATE TABLE exportaciones_importaciones
 (
 	tracking_number VARCHAR(16) NOT NULL,
 	duca_id INT,
+	blanding INT NOT NULL,
 	documento_id INT NOT NULL,
 	transporte INT NOT NULL,
     pais_origen VARCHAR(3) NOT NULL,
     pais_destino VARCHAR(3) NOT NULL,
     exp_imp INT NOT NULL,
     status_id INT NOT NULL,
+    UNIQUE(blanding),
     PRIMARY KEY(tracking_number),
     FOREIGN KEY(documento_id) REFERENCES usuarios (documento_id),
     FOREIGN KEY(status_id) REFERENCES status_imp_exp (id)
@@ -80,4 +82,11 @@ CREATE TABLE paquetes
     precio_cont_$ INT NOT NULL,
     PRIMARY KEY(id),
     FOREIGN KEY(tracking_number) REFERENCES exportaciones_importaciones (tracking_number)
+);
+
+CREATE TABLE paquetes_eliminados
+(
+	id INT NOT NULL,
+	comentario VARCHAR(128),
+	PRIMARY KEY (id)
 );
