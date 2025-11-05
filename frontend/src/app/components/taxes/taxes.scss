@@ -1,4 +1,4 @@
-#status {
+#taxes {
     width: 100%;
 
     display: flex;
@@ -13,14 +13,33 @@
         font-weight: bold;
 
         text-align: left;
+
+        .sender {
+            font-size: small;
+        }
         
     }
 
-    app-status-add {
-        width: 100%;
+    .warning {
+        margin-top: 20px;
+        width: 600px;
+
+        border-width: 4px;
+        border-color: brown;
+
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+
+        .information {
+            width: 500px;
+
+            text-align: center;
+        }
     }
 
-    .status-card {
+    .card {
         margin-top: 20px;
         width: 600px;
 

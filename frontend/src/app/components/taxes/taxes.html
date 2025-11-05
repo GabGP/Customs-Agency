@@ -6,89 +6,61 @@
     {{this.goTo('menu')}}
 }
 
-<div id="status">
+<div id="taxes">
 
     <div class="title">
-        Status
+        Taxes per Category
         <hr>
+        <p class="sender">Obtained from: {{sender()}}</p>
     </div>
 
-    <mat-card appearance="outlined" class="status-card">
+    @if (timeout()) {
+    <mat-card appearance="outlined" class="warning">
+
+        <h2>Warning!</h2>
+
+        <p class="information">
+            There has been a connection timeout while retrieving the information.
+            <br><br>
+            Take this into consideration, as the information could be wrong and change!
+
+        </p>
+
+    </mat-card>
+    }
+
+    <mat-card appearance="outlined" class="card">
 
         <div class="table">
 
-            <table mat-table [dataSource]="states()">
+            <table mat-table [dataSource]="categoriesAPI()">
 
-                <!-- Code Column -->
-                <ng-container matColumnDef="code">
-                    <th mat-header-cell *matHeaderCellDef> Code </th>
+                <!-- ID Column -->
+                <ng-container matColumnDef="id">
+                    <th mat-header-cell *matHeaderCellDef> ID </th>
                     <td mat-cell *matCellDef="let element">
 
-                        @if (onEditMode && statusToEdit == element.id) {
-                        <mat-form-field appearance="outline" class="code-field">
-                            <input type="number" matInput [(ngModel)]="status_id" placeholder="{{element.id}}">
-                        </mat-form-field>
-                        }
-
-                        @else { {{element.id}} }
+                        {{element.idCategoria}} 
 
                     </td>
                 </ng-container>
 
-                <!-- Status Column -->
-                <ng-container matColumnDef="status">
-                    <th mat-header-cell *matHeaderCellDef> Status </th>
+                <!-- Category Column -->
+                <ng-container matColumnDef="name">
+                    <th mat-header-cell *matHeaderCellDef> Category </th>
                     <td mat-cell *matCellDef="let element">
 
-                        @if (onEditMode && statusToEdit == element.id) {
-                        <mat-form-field appearance="outline" class="status-field">
-                            <input matInput [(ngModel)]="description" placeholder="{{element.descripcion}}">
-                        </mat-form-field>
-                        }
-
-                        @else { {{element.descripcion}} }
+                        {{element.Nombre}}
 
                     </td>
                 </ng-container>
 
-                <!-- Edit Column -->
-                <ng-container matColumnDef="edit">
-                    <th mat-header-cell *matHeaderCellDef> Edit </th>
+                <!-- Tax Column -->
+                <ng-container matColumnDef="tax">
+                    <th mat-header-cell *matHeaderCellDef> Tax </th>
                     <td mat-cell *matCellDef="let element">
 
-                        @if (onEditMode && statusToEdit == element.id) {
-                        <button matIconButton
-                            (click)="updateStatus(status_id, description, element.id, element.descripcion)"
-                            aria-label="confirm">
-                            <mat-icon>check_circle</mat-icon>
-                        </button>
-                        }
-
-                        @else {
-                        <button matIconButton (click)="editModeOn(element.id)" aria-label="edit">
-                            <mat-icon>edit</mat-icon>
-                        </button>
-                        }
-
-                    </td>
-                </ng-container>
-
-                <!-- Delete Column -->
-                <ng-container matColumnDef="delete">
-                    <th mat-header-cell *matHeaderCellDef> Delete </th>
-                    <td mat-cell *matCellDef="let element">
-
-                        @if (onEditMode && statusToEdit == element.id) {
-                        <button matIconButton (click)="editModeOff()" aria-label="cancel">
-                            <mat-icon>cancel</mat-icon>
-                        </button>
-                        }
-
-                        @else {
-                        <button matIconButton (click)="deleteStatus(element.id)" aria-label="delete">
-                            <mat-icon>delete</mat-icon>
-                        </button>
-                        }
+                        {{element.Impuesto * 100}}%
 
                     </td>
                 </ng-container>
