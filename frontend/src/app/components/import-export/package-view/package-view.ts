@@ -1,4 +1,4 @@
-import { Component, computed, inject, signal } from '@angular/core';
+import { ChangeDetectorRef, Component, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
 import { MatOptionModule } from '@angular/material/core';
@@ -16,6 +16,8 @@ import { MatCardModule } from '@angular/material/card';
 import { MatExpansionModule } from '@angular/material/expansion';
 import { DatePipe } from '@angular/common';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
+import { MatDialog, MatDialogModule } from '@angular/material/dialog';
+import { waitForAngularReady } from '@angular/cdk/testing/selenium-webdriver';
 
 @Component({
   selector: 'app-package-registration',
@@ -30,7 +32,8 @@ import { MatProgressBarModule } from '@angular/material/progress-bar';
     MatSelectModule,
     MatCardModule,
     MatExpansionModule,
-    MatProgressBarModule
+    MatProgressBarModule,
+    MatDialogModule
   ],
   templateUrl: './package-view.html',
   styleUrl: './package-view.scss'
@@ -42,6 +45,9 @@ export class PackageViewComponent {
   private status = inject(StateService);
   private snackbar = inject(MatSnackBar);
   private local = inject(LocalService);
+  private dialog = inject(MatDialog);
+
+  dialogData = { title: '', message: '', function: 0 };
 
   // SIGNAl
   countries = computed(() => this.status.status().countries);
@@ -514,6 +520,7 @@ export class PackageViewComponent {
 
   packages: any[] = [];
   deletedPackages: any[] = [];
+  comment: string = "";
   packageCounter: number = 1;
 
   addPackage() {
@@ -530,17 +537,51 @@ export class PackageViewComponent {
     this.packages.push(newPackage);
   }
 
-  removeThisPackage(packageNumber: number, packageID: number) {
-    var deleteCount = 1;
-    this.packages.splice(packageNumber, deleteCount);
+  getsRemoved: boolean = false;
 
-    var deletedPackage = { "paquete_id": packageID, "tracking_number": this.currTrackingNumber }
-    this.deletedPackages.push(deletedPackage);
+  confirmRemoval() {
+    this.getsRemoved = true;
   }
+
+  removeThisPackage(packageNumber: number, packageID: number, template: any) {
+
+    if (packageID != undefined) {
+
+      this.dialogData.title = 'Remove Package';
+      this.dialogData.message = 'Are you sure you want to make this change?';
+      this.dialog.open(template).afterClosed().subscribe(x => {
+
+        if (this.getsRemoved) {
+
+          var deletedPackage = { "paquete_id": packageID, "tracking_number": this.currTrackingNumber, "comentario": this.comment }
+          this.deletedPackages.push(deletedPackage);
+
+          var deleteCount = 1;
+          this.packages.splice(packageNumber, deleteCount);
+
+          this.cdRef.detectChanges();
+        }
+
+        this.getsRemoved = false;
+        this.comment = "";
+
+      });
+
+    } else {
+
+      var deleteCount = 1;
+      this.packages.splice(packageNumber, deleteCount);
+
+    }
+
+  }
+
+  constructor(private cdRef: ChangeDetectorRef) {}
 
   clearThesePackages() {
     this.packages = [];
     this.deletedPackages = [];
+    this.comment = "";
   }
 
   // Submit Registration

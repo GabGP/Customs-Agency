@@ -98,6 +98,11 @@ module.exports = (app) => {
                     [currPackage.paquete_id, currPackage.tracking_number]
                 );
 
+                await connection.query(
+                    "INSERT INTO paquetes (id, comentario) VALUES (?, ?);",
+                    [currPackage.paquete_id, currPackage.comentario]
+                );
+
             }
 
             await connection.query("COMMIT;");

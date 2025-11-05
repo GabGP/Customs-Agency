@@ -216,7 +216,7 @@
                     </form>
 
                     <mat-action-row>
-                        <button matButton (click)="removeThisPackage($index, package.paquete_id)">
+                        <button matButton (click)="removeThisPackage($index, package.paquete_id, packageRemoval)">
                             <mat-icon>delete</mat-icon>
                             Remove
                         </button>
@@ -252,7 +252,8 @@
             @for (currCategory of categoriesAPI(); track $index) {
 
             @if (package.categoria == currCategory.idCategoria) {
-            <p>Package: {{package.descripcion}} - ${{(package.precio_cont_$ * currCategory.Impuesto).toFixed(2)}} USD</p>
+            <p>Package: {{package.descripcion}} - ${{(package.precio_cont_$ * currCategory.Impuesto).toFixed(2)}} USD
+            </p>
             }
 
             }
@@ -583,3 +584,24 @@
         }
 
 </div>
+
+
+
+
+<ng-template #packageRemoval>
+    <h2 mat-dialog-title>Package Removal</h2>
+    <mat-dialog-content>
+        
+        <mat-form-field hintLabel="Max 128 characters" class="input">
+            <mat-label>Reason for removal:</mat-label>
+            <input type="text" matInput [(ngModel)]="comment" maxlength="128" name="comment" />
+            <mat-hint align="end">{{comment.length}}/128</mat-hint>
+        </mat-form-field>
+
+    </mat-dialog-content>
+    <mat-dialog-actions>
+        <button mat-button mat-dialog-close (click)="confirmRemoval()">Remove Package</button>
+        <button mat-button mat-dialog-close cdkFocusInitial>Cancel</button>
+    </mat-dialog-actions>
+
+</ng-template>
