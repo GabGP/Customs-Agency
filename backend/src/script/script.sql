@@ -86,7 +86,16 @@ CREATE TABLE paquetes
 
 CREATE TABLE paquetes_eliminados
 (
-	id INT NOT NULL,
+	id INT NOT NULL, 
+    tracking_number VARCHAR(16) NOT NULL,
+    descripcion VARCHAR(24) NOT NULL,
+    fecha_carga_sistema DATE,
+    categoria INT NOT NULL,
+    unidades INT NOT NULL,
+    peso_kg INT NOT NULL,
+    volumen_m3 INT NOT NULL,
+    precio_cont_$ INT NOT NULL,
 	comentario VARCHAR(128),
-	PRIMARY KEY (id)
+	PRIMARY KEY (id),
+    FOREIGN KEY(tracking_number) REFERENCES exportaciones_importaciones (tracking_number)
 );

@@ -93,14 +93,30 @@ module.exports = (app) => {
             for (let index = 0; index < deletedPackages.length; index++) {
                 const currPackage = deletedPackages[index];
 
-                await connection.query(
-                    "DELETE FROM paquetes WHERE id = ? AND tracking_number = ?;",
+                const deletedPackage = await connection.query(
+                    "SELECT * FROM paquetes WHERE id = ? AND tracking_number = ?;",
                     [currPackage.paquete_id, currPackage.tracking_number]
                 );
 
                 await connection.query(
-                    "INSERT INTO paquetes (id, comentario) VALUES (?, ?);",
-                    [currPackage.paquete_id, currPackage.comentario]
+                    "INSERT INTO paquetes_eliminados (id, tracking_number, descripcion, fecha_carga_sistema, unidades, peso_kg, volumen_m3, precio_cont_$, categoria, comentario) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?);",
+                    [
+                        currPackage.paquete_id,
+                        currPackage.tracking_number,
+                        deletedPackage[0].descripcion,
+                        deletedPackage[0].fecha_carga_sistema,
+                        deletedPackage[0].unidades,
+                        deletedPackage[0].peso_kg,
+                        deletedPackage[0].volumen_m3,
+                        deletedPackage[0].precio_cont_$,
+                        deletedPackage[0].categoria,
+                        currPackage.comentario
+                    ]
+                );
+
+                await connection.query(
+                    "DELETE FROM paquetes WHERE id = ? AND tracking_number = ?;",
+                    [currPackage.paquete_id, currPackage.tracking_number]
                 );
 
             }
