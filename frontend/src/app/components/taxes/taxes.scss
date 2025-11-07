@@ -41,9 +41,11 @@
 
     .card {
         margin-top: 20px;
+        min-height: 600px;
         width: 600px;
 
         align-items: center;
+        justify-content: center;
 
         .table {
             width: 550px;

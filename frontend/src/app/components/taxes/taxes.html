@@ -1,9 +1,9 @@
 @if (!isAuthenticated()) {
-    {{this.goTo('usr/login')}}
+{{this.goTo('usr/login')}}
 }
 
 @if (!adminView()) {
-    {{this.goTo('menu')}}
+{{this.goTo('menu')}}
 }
 
 <div id="taxes">
@@ -11,7 +11,21 @@
     <div class="title">
         Taxes per Category
         <hr>
-        <p class="sender">Obtained from: {{sender()}}</p>
+        <p class="sender">Obtained from:
+
+            @if (isLoading()) {
+
+            ...
+
+            }
+
+            @else {
+
+            {{sender()}}
+
+            }
+
+        </p>
     </div>
 
     @if (timeout()) {
@@ -31,6 +45,14 @@
 
     <mat-card appearance="outlined" class="card">
 
+        @if (isLoading()) {
+
+        <mat-spinner diameter="50"></mat-spinner>
+
+        }
+
+        @else {
+
         <div class="table">
 
             <table mat-table [dataSource]="categoriesAPI()">
@@ -40,7 +62,7 @@
                     <th mat-header-cell *matHeaderCellDef> ID </th>
                     <td mat-cell *matCellDef="let element">
 
-                        {{element.idCategoria}} 
+                        {{element.idCategoria}}
 
                     </td>
                 </ng-container>
@@ -70,6 +92,8 @@
             </table>
 
         </div>
+
+        }
 
     </mat-card>
 
