@@ -299,19 +299,6 @@ export class BackendService {
 
   }
 
-  getCategories() {
-    let headers = this.getHeaders();
-
-    return this.http.get<any>(`${E_DOMAIN}/sat/api/listado_categorias.php`, { headers }).
-      pipe(
-        timeout(3000), // 3 seconds
-        catchError((error) => {
-
-          return this.http.get<any>(`${V_DOMAIN}/SAT/API/ListadoCategorias.php`, { headers })
-        })
-      );
-  }
-
   getCategories_BE() {
     let headers = this.getHeaders();
 
