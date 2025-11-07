@@ -147,6 +147,9 @@ export class PackageViewComponent {
                 status: x.data[0].status
               };
 
+              this.country_origin = x.data[0].pais_origen;
+              this.country_destination = x.data[0].pais_destino;
+
               this.status.updateCurrServiceTable(newService);
 
               x.data.forEach(currPackage => {
@@ -189,7 +192,9 @@ export class PackageViewComponent {
 
                         if (this.currService().status_id == 2) {
 
-                          this.backend.consultDUCA(this.duca_id()).subscribe(x => {
+                          const COUNTRY = (this.service_type == 0) ? this.country_origin : this.country_destination;
+
+                          this.backend.consultDUCA(this.duca_id(), COUNTRY).subscribe(x => {
                             //console.log(`DUCA: ${JSON.stringify(x)}`);
 
                             if (x.Saldo != undefined) {
@@ -266,6 +271,9 @@ export class PackageViewComponent {
                         status: x.data[0].status
                       };
 
+                      this.country_origin = x.data[0].pais_origen;
+                      this.country_destination = x.data[0].pais_destino;
+
                       this.status.updateCurrServiceTable(newService);
 
                       x.data.forEach(currPackage => {
@@ -306,8 +314,9 @@ export class PackageViewComponent {
                                 this.duca_id.set(x.data[0].duca_id);
 
                                 if (this.currService().status_id == 2) {
+                                  const COUNTRY = (this.service_type == 0) ? this.country_origin : this.country_destination;
 
-                                  this.backend.consultDUCA(this.duca_id()).subscribe(x => {
+                                  this.backend.consultDUCA(this.duca_id(), COUNTRY).subscribe(x => {
                                     //console.log(`DUCA: ${JSON.stringify(x)}`);
 
                                     if (x.Saldo != undefined) {
@@ -575,7 +584,7 @@ export class PackageViewComponent {
 
   }
 
-  constructor(private cdRef: ChangeDetectorRef) {}
+  constructor(private cdRef: ChangeDetectorRef) { }
 
   clearThesePackages() {
     this.packages = [];
@@ -708,6 +717,7 @@ export class PackageViewComponent {
   approveRegistration() {
     const CUSTOMS_ID = "522165433216";
     const COUNTRY_ISSUED = "FR";
+    const COUNTRY = (this.service_type == 0) ? this.country_origin : this.country_destination;
     var currDateTime = new Date();
     const DATE_ISSUED = new DatePipe("en-US").transform(currDateTime, 'yMMdd');
 
@@ -740,59 +750,51 @@ export class PackageViewComponent {
       message.Detalle.push(currContent);
     });
 
-    console.log(message);
+    // console.log(message);
 
-    this.backend.submitDUCA(message).subscribe(x => {
+    this.backend.submitDUCA(message, COUNTRY).subscribe(x => {
       //console.log(`PackagesToService: ${JSON.stringify(x)}`);
+      console.log(COUNTRY)
 
-      switch (x.status) {
+      if (x.ID != undefined) {
+        this.openSnackbar("Submission successful!"); // Success!
 
-        case 1:
-          this.openSnackbar(x.message); // Submission failed
-          break;
+        this.duca_id.set(x.ID);
 
-        default:
-          this.openSnackbar("Submission successful!"); // Success!
+        this.backend.updateServiceDUCA(this.duca_id(), this.currTrackingNumber).subscribe(x => {
 
-          if (x.ID != undefined) {
+          if (x.status != 0) {
+            this.openSnackbar("ERROR! DUCA ID couldn't be stored.");
+          } else {
+            // Success! Change status to DUCA submitted
 
-            this.duca_id.set(x.ID);
+            this.backend.updateServiceStatus(2, this.currTrackingNumber).subscribe(x => {
+              //console.log(`PackagesToService: ${JSON.stringify(x)}`);
 
-            this.backend.updateServiceDUCA(this.duca_id(), this.currTrackingNumber).subscribe(x => {
+              switch (x.status) {
+                case 1:
+                  this.openSnackbar("ERROR! Status change not possible.");
+                  break;
 
-              if (x.status != 0) {
-                this.openSnackbar("ERROR! DUCA ID couldn't be stored.");
-              } else {
-                // Success! Change status to DUCA submitted
+                case 2:
+                  this.openSnackbar("Status change failed!"); // Status change failed
+                  break;
 
-                this.backend.updateServiceStatus(2, this.currTrackingNumber).subscribe(x => {
-                  //console.log(`PackagesToService: ${JSON.stringify(x)}`);
+                default:
+                  // Success!
 
-                  switch (x.status) {
-                    case 1:
-                      this.openSnackbar("ERROR! Status change not possible.");
-                      break;
-
-                    case 2:
-                      this.openSnackbar("Status change failed!"); // Status change failed
-                      break;
-
-                    default:
-                      // Success!
-
-                      this.ngOnInit();
-                      break;
-                  }
-
-                });
-
+                  this.ngOnInit();
+                  break;
               }
 
             });
 
           }
 
-          break;
+        });
+
+      } else {
+        this.openSnackbar(x);
       }
 
     });
@@ -807,17 +809,19 @@ export class PackageViewComponent {
 
   sendPaymentConfirmation() {
 
+    const COUNTRY = (this.service_type == 0) ? this.country_origin : this.country_destination;
+
     if (this.toPay() >= 0) {
 
       if (this.amount > 0) {
 
-        this.backend.payDUCA(this.duca_id(), this.amount, this.receiptNumber).subscribe(x => {
+        this.backend.payDUCA(this.duca_id(), this.amount, this.receiptNumber, COUNTRY).subscribe(x => {
 
           this.openSnackbar(x.mensaje);
 
           if (x.codigo == 0) {
 
-            this.backend.consultDUCA(this.duca_id()).subscribe(x => {
+            this.backend.consultDUCA(this.duca_id(), COUNTRY).subscribe(x => {
               //console.log(`DUCA: ${JSON.stringify(x)}`);
 
               if (x.Saldo != undefined) {

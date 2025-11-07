@@ -366,103 +366,17 @@ export class PackageRegistrationComponent {
               "status_id": status_id
             }
 
-            // Export
-            if (this.service_type == 0) {
+            const COUNTRY = (this.service_type == 0) ? this.country_origin : this.country_destination;
 
-              switch (this.country_origin) {
-                case "BE": // Belgium
+            this.backend.addService(service, this.packages, COUNTRY).subscribe(x => {
 
-                  this.backend.addServiceBE(service, this.packages).subscribe(x => {
+              this.openSnackbar(x.message);
 
-                    this.openSnackbar(x.message);
-
-                    if (x.status == 0) {
-                      this.goTo("services");
-                    }
-
-                  });
-
-                  break;
-
-                case "FR": // France
-
-                  this.backend.addService(service, this.packages).subscribe(x => {
-
-                    this.openSnackbar(x.message);
-
-                    if (x.status == 0) {
-                      this.goTo("services");
-                    }
-
-                  });
-
-                  break;
-
-                case "IT": // Italy
-
-                  this.backend.addServiceIT(service, this.packages).subscribe(x => {
-
-                    this.openSnackbar(x.message);
-
-                    if (x.status == 0) {
-                      this.goTo("services");
-                    }
-
-                  });
-
-                  break;
-
+              if (x.status == 0) {
+                this.goTo("services");
               }
 
-              // Import
-            } else if (this.service_type == 1) {
-
-              switch (this.country_destination) {
-                case "BE": // Belgium
-
-                  this.backend.addServiceBE(service, this.packages).subscribe(x => {
-
-                    this.openSnackbar(x.message);
-
-                    if (x.status == 0) {
-                      this.goTo("services");
-                    }
-
-                  });
-
-                  break;
-
-                case "FR": // France
-
-                  this.backend.addService(service, this.packages).subscribe(x => {
-
-                    this.openSnackbar(x.message);
-
-                    if (x.status == 0) {
-                      this.goTo("services");
-                    }
-
-                  });
-
-                  break;
-
-                case "IT": // Italy
-
-                  this.backend.addServiceIT(service, this.packages).subscribe(x => {
-
-                    this.openSnackbar(x.message);
-
-                    if (x.status == 0) {
-                      this.goTo("services");
-                    }
-
-                  });
-
-                  break;
-
-              }
-
-            }
+            });
         }
 
       });
@@ -479,7 +393,7 @@ export class PackageRegistrationComponent {
     var result = 0;
 
     this.packages.forEach(currPackage => {
-      
+
       this.categoriesAPI().forEach(currCategory => {
 
         if (currPackage.categoria == currCategory.idCategoria) {

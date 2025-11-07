@@ -4,6 +4,15 @@ import { CountriesResponse, ImportExportPackagesResponse, ImportExportResponse, 
 import { catchError, throwError, timeout } from 'rxjs';
 
 const DOMAIN = "http://26.94.87.242:3333"
+const C_DOMAIN = "http://26.94.87.242:3333"
+const J_DOMAIN = "http://26.94.87.242:3333"
+
+const V_DOMAIN = "http://26.219.226.168"
+const E_DOMAIN = "http://26.197.237.32"
+const D_DOMAIN = "http://26.219.226.168"
+
+const EC_DOMAIN = ""
+const F_DOMAIN = ""
 
 @Injectable({
   providedIn: 'root'
@@ -151,38 +160,7 @@ export class BackendService {
     return this.http.post<ImportExportStatusResponse>(`${DOMAIN}/status-delete`, body, { headers });
   }
 
-  ////////////////////////////////
-  // API
-  ////////////////////////////////
-
-  //// Customs Agency
-
-  // ME
-
-  // Service Creation
-
-  addService(service: any, packages: any[]) {
-    let headers = this.getHeaders();
-
-    let body = {
-      "servicio": service,
-      "paquetes": packages
-    };
-
-    return this.http.post<ImportExportResponse>(`${DOMAIN}/service-register`, body, { headers });
-  }
-
-  // Service Update
-
-  updateServicePackages(packages: any[], deletedPackages: any[]) {
-    let headers = this.getHeaders();
-
-    let body = { "paquetes": packages, "paquetes_eliminados": deletedPackages };
-
-    return this.http.post<PackagesResponse>(`${DOMAIN}/service-update`, body, { headers });
-  }
-
-  // Update Service Status
+  // SERVICE
 
   updateServiceStatus(status_id: number, tracking_number: string) {
     let headers = this.getHeaders();
@@ -194,8 +172,6 @@ export class BackendService {
 
     return this.http.post<ImportExportResponse>(`${DOMAIN}/service-status-update`, body, { headers });
   }
-
-  // Update Service DUCA
 
   updateServiceDUCA(duca_id: number, tracking_number: string) {
     let headers = this.getHeaders();
@@ -256,11 +232,19 @@ export class BackendService {
     return this.http.get<ImportExportPackagesResponse>(`${DOMAIN}/service-duca-get/${tracking_number}`, { headers });
   }
 
-  // Belgium
+  ////////////////////////////////
+  //
+  //              API
+  //
+  ////////////////////////////////
 
-  // Service Creation
+  ///////////////////////
+  //
+  //   CUSTOMS AGENCY
+  //
+  ///////////////////////
 
-  addServiceBE(service: any, packages: any[]) {
+  addService(service: any, packages: any[], country: string) {
     let headers = this.getHeaders();
 
     let body = {
@@ -268,32 +252,43 @@ export class BackendService {
       "paquetes": packages
     };
 
-    return this.http.post<ImportExportResponse>(`${DOMAIN}/service-register`, body, { headers });
+    switch (country) {
+      case 'BE':
+        return this.http.post<ImportExportResponse>(`${DOMAIN}/service-register`, body, { headers });
+
+
+      case 'FR':
+        return this.http.post<ImportExportResponse>(`${DOMAIN}/service-register`, body, { headers });
+
+
+      case 'IT':
+        return this.http.post<ImportExportResponse>(`${DOMAIN}/service-register`, body, { headers });
+
+
+      default:
+        return this.http.post<ImportExportResponse>(`${DOMAIN}/service-register`, body, { headers });
+    }
+
   }
 
-  // Italy
-
-  // Service Creation
-
-  addServiceIT(service: any, packages: any[]) {
+  updateServicePackages(packages: any[], deletedPackages: any[]) {
     let headers = this.getHeaders();
 
-    let body = {
-      "servicio": service,
-      "paquetes": packages
-    };
+    let body = { "paquetes": packages, "paquetes_eliminados": deletedPackages };
 
-    return this.http.post<ImportExportResponse>(`${DOMAIN}/service-register`, body, { headers });
+    return this.http.post<PackagesResponse>(`${DOMAIN}/service-update`, body, { headers });
   }
 
-  //// SAT
-
-  // France
+  ///////////////////////
+  //
+  //         SAT
+  //
+  ///////////////////////
 
   getTransports() {
     let headers = this.getHeaders();
 
-    return this.http.get<any>('http://26.219.226.168/SAT/API/ListadoTransportes.php', { headers }).
+    return this.http.get<any>(`${V_DOMAIN}/SAT/API/ListadoTransportes.php`, { headers }).
       pipe(
         timeout(3000), // 3 seconds
         catchError((error) => {
@@ -307,31 +302,64 @@ export class BackendService {
   getCategories() {
     let headers = this.getHeaders();
 
-    return this.http.get<any>('http://26.219.226.168/SAT/API/ListadoCategorias.php', { headers }).
+    return this.http.get<any>(`${V_DOMAIN}/SAT/API/ListadoCategorias.php`, { headers }).
       pipe(
         timeout(3000), // 3 seconds
         catchError((error) => {
 
-          return throwError(() => error);
+          return this.http.get<any>(`${E_DOMAIN}/sat/api/listado_categorias.php`, { headers }).
+            pipe(
+              timeout(3000), // 3 seconds
+              catchError((error) => {
+
+                return throwError(() => error);
+              })
+            );
         })
       );
   }
 
-  submitDUCA(body: any) {
+  submitDUCA(body: any, country: string) {
     let headers = this.getHeaders();
 
-    return this.http.post<any>('http://26.219.226.168:80/SAT/API/RecepcionDuca.php', body, { headers });
+    switch (country) {
+      case 'BE':
+        return this.http.post<any>(`${E_DOMAIN}/sat/api/recibir_duca.php`, body, { headers });
+
+      case 'FR':
+        return this.http.post<any>(`${V_DOMAIN}:80/SAT/API/RecepcionDuca.php`, body, { headers });
+
+      case 'IT':
+        return this.http.post<any>(`${V_DOMAIN}:80/SAT/API/RecepcionDuca.php`, body, { headers });
+
+      default:
+        return this.http.post<any>(`${V_DOMAIN}:80/SAT/API/RecepcionDuca.php`, body, { headers });
+    }
+
   }
 
-  consultDUCA(duca_id: number) {
+  consultDUCA(duca_id: number, country: string) {
     let headers = this.getHeaders();
 
     let body = { "idDuca": duca_id }
 
-    return this.http.post<any>('http://26.219.226.168/SAT/API/ConsultaDuca.php', body, { headers });
+    switch (country) {
+      case 'BE':
+        return this.http.get<any>(`${E_DOMAIN}/sat/api/consultar_duca.php?id=${duca_id}`, { headers });
+
+      case 'FR':
+        return this.http.post<any>(`${V_DOMAIN}/SAT/API/ConsultaDuca.php`, body, { headers });
+
+      case 'IT':
+        return this.http.post<any>(`${V_DOMAIN}/SAT/API/ConsultaDuca.php`, body, { headers });
+
+      default:
+        return this.http.post<any>(`${V_DOMAIN}/SAT/API/ConsultaDuca.php`, body, { headers });
+    }
+
   }
 
-  payDUCA(duca_id: number, amount: number, receiptNumber: number) {
+  payDUCA(duca_id: number, amount: number, receiptNumber: number, country: string) {
     let headers = this.getHeaders();
 
     let body = {
@@ -340,69 +368,27 @@ export class BackendService {
       "Recibo": receiptNumber
     }
 
-    return this.http.post<any>('http://26.219.226.168:80/SAT/API/PagoDuca.php', body, { headers });
-  }
+    switch (country) {
+      case 'BE':
+        return this.http.post<any>(`${E_DOMAIN}/sat/api/registrar_pago.php`, body, { headers });
 
-  // Belgium
+      case 'FR':
+        return this.http.post<any>(`${V_DOMAIN}:80/SAT/API/PagoDuca.php`, body, { headers });
 
-  getTransportsBE() {
-    let headers = this.getHeaders();
+      case 'IT':
+        return this.http.post<any>(`${V_DOMAIN}:80/SAT/API/PagoDuca.php`, body, { headers });
 
-    return this.http.get<any>('http://26.219.226.168/SAT/API/ListadoTransportes.php', { headers }).
-      pipe(
-        timeout(3000), // 3 seconds
-        catchError((error) => {
-
-          return throwError(() => error);
-        })
-      );
+      default:
+        return this.http.post<any>(`${V_DOMAIN}:80/SAT/API/PagoDuca.php`, body, { headers });
+    }
 
   }
 
-  getCategoriesBE() {
-    let headers = this.getHeaders();
-
-    return this.http.get<any>('http://26.219.226.168/SAT/API/ListadoCategorias.php', { headers }).
-      pipe(
-        timeout(3000), // 3 seconds
-        catchError((error) => {
-
-          return throwError(() => error);
-        })
-      );
-  }
-
-  // Italy
-
-  getTransportsIT() {
-    let headers = this.getHeaders();
-
-    return this.http.get<any>('http://26.219.226.168/SAT/API/ListadoTransportes.php', { headers }).
-      pipe(
-        timeout(3000), // 3 seconds
-        catchError((error) => {
-
-          return throwError(() => error);
-        })
-      );
-
-  }
-
-  getCategoriesIT() {
-    let headers = this.getHeaders();
-
-    return this.http.get<any>('http://26.219.226.168/SAT/API/ListadoCategorias.php', { headers }).
-      pipe(
-        timeout(3000), // 3 seconds
-        catchError((error) => {
-
-          return throwError(() => error);
-        })
-      );
-  }
-
-  //// Customs
-
+  ///////////////////////
+  //
+  //       CUSTOMS
+  //
+  ///////////////////////
 
 
 }
