@@ -46,7 +46,11 @@
 
                 <!-- Packages Column -->
                 <ng-container matColumnDef="packages">
-                    <th mat-header-cell *matHeaderCellDef> Packages </th>
+                    <th mat-header-cell *matHeaderCellDef>
+                        <mat-icon>
+                            inventory_2
+                        </mat-icon>
+                    </th>
                     <td mat-cell *matCellDef="let element">
 
                         {{element.packages_count}}

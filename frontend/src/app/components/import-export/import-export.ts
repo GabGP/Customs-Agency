@@ -39,7 +39,7 @@ export class ImportExportComponent {
   adminView = computed(() => this.status.status().adminView);
 
   // Table Attributes
-  displayedColumns = ['tracking', 'packages', 'type', 'origin', 'destination', 'status'];
+  displayedColumns = ['tracking', 'type', 'origin', 'destination', 'packages', 'status'];
 
   goTo(route: string) {
     this.router.navigateByUrl(route);
