@@ -4,7 +4,7 @@ import { CountriesResponse, ImportExportPackagesResponse, ImportExportResponse, 
 import { catchError, throwError, timeout } from 'rxjs';
 
 const DOMAIN = "http://26.94.87.242:3333"
-const C_DOMAIN = "http://26.94.87.242:3333"
+const C_DOMAIN = "http://26.52.44.2:3030"
 const J_DOMAIN = "http://26.94.87.242:3333"
 
 const V_DOMAIN = "http://26.219.226.168"
@@ -254,7 +254,7 @@ export class BackendService {
 
     switch (country) {
       case 'BE':
-        return this.http.post<ImportExportResponse>(`${DOMAIN}/service-register`, body, { headers });
+        return this.http.post<ImportExportResponse>(`${J_DOMAIN}/service-register`, body, { headers });
 
 
       case 'FR':
@@ -262,7 +262,7 @@ export class BackendService {
 
 
       case 'IT':
-        return this.http.post<ImportExportResponse>(`${DOMAIN}/service-register`, body, { headers });
+        return this.http.post<any>(`${C_DOMAIN}/api/registrarPaquetes`, body, { headers });
 
 
       default:
