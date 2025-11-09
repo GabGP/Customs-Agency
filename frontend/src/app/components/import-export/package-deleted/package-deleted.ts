@@ -354,7 +354,7 @@ export class PackageDeletedComponent {
     const currPackage = this.deletedPackages()[index];
 
     this.backend.recoverDeletedPackage(currPackage).subscribe(x => {
-      console.log(`Recover Package: ${JSON.stringify(x)}`);
+      //console.log(`Recover Package: ${JSON.stringify(x)}`);
 
       switch (x.status) {
         case 1:
