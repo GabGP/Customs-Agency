@@ -99,3 +99,11 @@ CREATE TABLE paquetes_eliminados
 	PRIMARY KEY (id),
     FOREIGN KEY(tracking_number) REFERENCES exportaciones_importaciones (tracking_number)
 );
+
+CREATE TABLE  precio_servicio
+(
+	precio_id INT NOT NULL,
+	descripcion VARCHAR(16),
+	cantidad INT NOT NULL,
+	PRIMARY	KEY (precio_id)
+)

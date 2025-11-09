@@ -4,6 +4,7 @@ require("./app/routes/roles")(app);
 require("./app/routes/users")(app);
 require("./app/routes/services")(app);
 require("./app/routes/service_status")(app);
+require("./app/routes/pricing")(app);
 
 
 const port = 3333;
