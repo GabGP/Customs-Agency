@@ -21,10 +21,23 @@
             Refresh
         </button>
 
+        @if (deletedPackagesCount() == 0) {
+
+        <button mat-stroked-button matTooltip="Trash" class="trash-button" disabled>
+            <mat-icon>delete</mat-icon>
+            {{deletedPackagesCount()}}
+        </button>
+
+        }
+
+        @else {
+
         <button mat-stroked-button matTooltip="Trash" (click)="goTo('services/packages-deleted')" class="trash-button">
             <mat-icon>delete</mat-icon>
             {{deletedPackagesCount()}}
         </button>
+
+        }
 
     </div>
 
