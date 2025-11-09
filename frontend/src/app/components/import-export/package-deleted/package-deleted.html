@@ -9,57 +9,146 @@
         <hr>
     </div>
 
+    @if (timeout()) {
+    <mat-card appearance="outlined" class="warning">
+
+        <h2>Warning!</h2>
+
+        <p class="information">
+            There has been a connection timeout while retrieving the information for either
+            mode of transport or categories.
+            <br><br>
+            Take this into consideration, as the information could be wrong and change!
+
+        </p>
+
+    </mat-card>
+    }
+
     <mat-card appearance="outlined" class="deleted-packages-card">
 
-        <div class="table">
+        <div class="package-information">
 
-            <table mat-table [dataSource]="deletedPackages()">
+            <mat-accordion class="package-accordion">
 
-                <!-- ID Column -->
-                <ng-container matColumnDef="id">
-                    <th mat-header-cell *matHeaderCellDef> Package Nr. </th>
-                    <td mat-cell *matCellDef="let element">
+                @for (package of deletedPackages(); track $index) {
 
-                        {{element.id}}
+                <mat-expansion-panel>
+                    <mat-expansion-panel-header>
+                        <mat-panel-title> Package #{{package.id}} </mat-panel-title>
+                        <mat-panel-description> {{package.descripcion}} </mat-panel-description>
+                    </mat-expansion-panel-header>
 
-                    </td>
-                </ng-container>
+                    <b>Tracking Nr.</b>
 
-                <!-- Status Column -->
-                <ng-container matColumnDef="tracking_number">
-                    <th mat-header-cell *matHeaderCellDef> Tracking Nr. </th>
-                    <td mat-cell *matCellDef="let element">
+                    <p>
 
-                        {{element.tracking_number}}
+                        {{package.tracking_number}}
 
-                    </td>
-                </ng-container>
+                    </p>
 
-                <!-- Status Column -->
-                <ng-container matColumnDef="descripcion">
-                    <th mat-header-cell *matHeaderCellDef> Description </th>
-                    <td mat-cell *matCellDef="let element">
+                    <b>Document ID</b>
 
-                        {{element.descripcion}}
+                    <p>
 
-                    </td>
-                </ng-container>
+                        {{package.documento_id}}
 
-                <!-- Edit Column -->
-                <ng-container matColumnDef="view">
-                    <th mat-header-cell *matHeaderCellDef> View </th>
-                    <td mat-cell *matCellDef="let element">
+                    </p>
 
-                       <button matIconButton (click)="viewModeOn(element.id)" aria-label="view-package">
-                            <mat-icon>visibility</mat-icon>
+                    <b>Date of Registration</b>
+
+                    <p>
+
+                        {{package.fecha_carga_sistema}}
+
+                    </p>
+
+                    <b>Category</b>
+
+                    <p>
+
+                        @for (currCategory of categoriesAPI(); track $index) {
+
+                        @if (package.categoria == currCategory.idCategoria) {
+                        {{currCategory.Nombre}} {{currCategory.Impuesto * 100}}%
+                        }
+
+                        }
+
+                    </p>
+
+                    <b>Units</b>
+
+                    <p>
+
+                        {{package.unidades}}
+
+                    </p>
+
+                    <b>Weight (kg)</b>
+
+                    <p>
+
+                        {{package.peso_kg}}
+
+                    </p>
+
+                    <b>Volume (m³)</b>
+
+                    <p>
+
+                        {{package.volumen_m3}}
+
+                    </p>
+
+                    <b>Content Price ($)</b>
+
+                    <p>
+
+                        ${{package.precio_cont_usd}} USD
+
+                    </p>
+
+                    <mat-action-row>
+                        @if (package.status_id == -1) {
+
+                        <button matButton (click)="recoverPackage($index)">
+                            <mat-icon>restore_from_trash</mat-icon>
+                            Recover
                         </button>
 
-                    </td>
-                </ng-container>
+                        <button matButton (click)="deletePackageForever(package.id, package.tracking_number)"
+                            class="delete-button">
+                            <mat-icon>delete_forever</mat-icon>
+                            Delete Forever
+                        </button>
 
-                <tr mat-header-row *matHeaderRowDef="displayedColumns; sticky: true"></tr>
-                <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
-            </table>
+                        }
+
+                        @else {
+
+                        <button matButton disabled>
+                            <mat-icon>restore_from_trash</mat-icon>
+                            Recover
+                        </button>
+
+                        <button matButton (click)="deletePackageForever(package.id, package.tracking_number)"
+                            matTooltip="Only packages of a service on the first step can be recovered."
+                            class="delete-button">
+                            <mat-icon>delete_forever</mat-icon>
+                            Delete Forever
+                        </button>
+
+                        }
+
+
+                    </mat-action-row>
+
+                </mat-expansion-panel>
+
+                }
+
+            </mat-accordion>
 
         </div>
 

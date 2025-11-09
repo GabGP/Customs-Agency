@@ -13,39 +13,56 @@
         font-weight: bold;
 
         text-align: left;
-        
+
     }
 
-    app-status-add {
-        width: 100%;
+    .warning {
+        margin-top: 20px;
+        width: 600px;
+
+        border-width: 4px;
+        border-color: brown;
+
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+
+        .information {
+            width: 500px;
+
+            text-align: center;
+        }
     }
 
     .deleted-packages-card {
         margin-top: 20px;
+        min-height: 600px;
         width: 600px;
 
         align-items: center;
 
-        .table {
-            width: 550px;
-            max-width: 575px;
-            height: 600px;
-            padding-right: 12px;
-            padding-left: 12px;
-            overflow: auto;
+        .package-information {
+            width: 575px;
 
             display: flex;
             flex-direction: column;
             align-items: center;
+            justify-content: center;
 
-            .code-field {
-                margin: 20px 0px 20px 0px;
-                width: 60px;
+            .package-accordion {
+                margin-top: 20px;
+                margin-bottom: 20px;
+
+                width: 550px;
+                height: 100%;
+
+                .delete-button {
+                background-color: salmon;
+                color: black;
+            }
             }
 
-            .status-field {
-                width: 100px;
-            }
         }
     }
 

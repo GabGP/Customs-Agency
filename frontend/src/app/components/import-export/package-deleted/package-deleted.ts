@@ -12,6 +12,9 @@ import { Router } from '@angular/router';
 import { BackendService } from '../../../services/backend';
 import { StateService } from '../../../services/state';
 import { LocalService } from '../../../services/local';
+import { MatTooltip } from "@angular/material/tooltip";
+import { MatExpansionModule } from '@angular/material/expansion';
+import { MatSnackBar } from '@angular/material/snack-bar';
 
 @Component({
   selector: 'app-package-deleted',
@@ -23,7 +26,9 @@ import { LocalService } from '../../../services/local';
     MatInputModule,
     FormsModule,
     MatDialogModule,
-    MatCardModule
+    MatCardModule,
+    MatExpansionModule,
+    MatTooltip
   ],
   templateUrl: './package-deleted.html',
   styleUrl: './package-deleted.scss'
@@ -34,21 +39,15 @@ export class PackageDeletedComponent {
   private dialog = inject(MatDialog);
   private router = inject(Router);
   private local = inject(LocalService);
+  private snackbar = inject(MatSnackBar);
 
   // SIGNAl
   adminView = computed(() => this.status.status().adminView);
+  transportAPI = computed(() => this.status.status().transportAPI);
+  categoriesAPI = computed(() => this.status.status().categoriesAPI);
 
-  deletedPackages = signal([]);
-
-  package = {
-    "tracking_number": "",
-    "descripcion": "",
-    "categoria": 0,
-    "unidades": 0,
-    "peso_kg": 0,
-    "volumen_m3": 0,
-    "precio_cont_usd": 0
-  }
+  deletedPackages = signal<any>([]);
+  timeout = signal(false);
 
   goTo(route: string) {
     this.router.navigateByUrl(route);
@@ -58,11 +57,8 @@ export class PackageDeletedComponent {
     return this.local.isAuthenticated();
   }
 
-  // Table Attributes
-  displayedColumns = ['id', 'tracking_number', 'descripcion', 'view'];
-
-  resetAttributes() {
-
+  openSnackbar(message: string) {
+    this.snackbar.open(message, 'OK');
   }
 
   getUserID() {
@@ -73,26 +69,216 @@ export class PackageDeletedComponent {
     return json.user_id != undefined ? json.user_id.valueOf() : 0;
   }
 
-  // View States
-
-  onViewMode = false;
-  packageToView: number | null = null;
-
-  viewModeOn(status_id: number) {
-    this.onViewMode = true;
-    this.packageToView = status_id;
-  }
-
-  viewModeOff() {
-    this.onViewMode = false;
-    this.packageToView = null;
-  }
-
   constructor() {
 
     effect(() => {
 
       this.deletedPackages.set([]);
+
+      this.backend.getTransports().subscribe({
+
+        next: x => {
+          //console.log(`Transports: ${JSON.stringify(x)}`);
+
+          if (x != null) {
+            //console.log(x);
+            this.status.updateTransportAPI(x);
+
+          } else {
+            console.log("ERROR! Mode of transport couldn't be retrieved");
+          }
+
+        },
+
+        error: err => {
+          this.timeout.set(true);
+
+          let body = [
+            {
+              idTransporte: "1",
+              Nombre: "Aereo"
+            },
+            {
+              idTransporte: "2",
+              Nombre: "Terrestre"
+            },
+            {
+              idTransporte: "3",
+              Nombre: "Maritimo"
+            }
+          ];
+
+          this.status.updateTransportAPI(body);
+          console.log(err.message + " while requesting transport API");
+        }
+
+      });
+
+      this.backend.getCategories_FR().subscribe({
+
+        next: x => {
+          //console.log(`Categories: ${JSON.stringify(x)}`);
+
+          if (x != null) {
+            //console.log(x);
+            this.status.updateCategoriesAPI(x)
+
+          } else {
+            console.log("ERROR! Categories couldn't be retrieved");
+          }
+
+        },
+
+        error: err => {
+
+          this.backend.getCategories_BE().subscribe({
+
+            next: x => {
+              //console.log(`Categories: ${JSON.stringify(x)}`);
+
+              if (x != null) {
+                //console.log(x);
+                this.status.updateCategoriesAPI(x);
+
+              } else {
+                console.log("ERROR! Categories couldn't be retrieved");
+              }
+
+            },
+
+            error: err => {
+
+              this.backend.getCategories_IT().subscribe({
+
+                next: x => {
+                  //console.log(`Categories: ${JSON.stringify(x)}`);
+
+                  if (x != null) {
+                    //console.log(x);
+                    this.status.updateCategoriesAPI(x);
+
+                  } else {
+                    console.log("ERROR! Categories couldn't be retrieved");
+                  }
+
+                },
+
+                error: err => {
+                  this.timeout.set(true);
+
+                  let body = [
+                    {
+                      "idCategoria": 1,
+                      "Nombre": "Electrónicos",
+                      "Impuesto": "0.15"
+                    },
+                    {
+                      "idCategoria": 2,
+                      "Nombre": "Veh\u00edculos",
+                      "Impuesto": "0.25"
+                    },
+                    {
+                      "idCategoria": 3,
+                      "Nombre": "Maquinaria y Equipo Industrial", "Impuesto": "0.10"
+                    },
+                    {
+                      "idCategoria": 4,
+                      "Nombre": "Ropa y Textiles",
+                      "Impuesto": "0.08"
+                    },
+                    {
+                      "idCategoria": 5,
+                      "Nombre": "Calzado",
+                      "Impuesto": "0.08"
+                    },
+                    {
+                      "idCategoria": 6,
+                      "Nombre": "Muebles",
+                      "Impuesto": "0.12"
+                    },
+                    {
+                      "idCategoria": 7,
+                      "Nombre": "Juguetes",
+                      "Impuesto": "0.10"
+                    },
+                    {
+                      "idCategoria": 8,
+                      "Nombre": "Medicamentos y Productos Farmac\u00e9uticos",
+                      "Impuesto": "0.00"
+                    },
+                    {
+                      "idCategoria": 9,
+                      "Nombre": "Productos Qu\u00edmicos",
+                      "Impuesto": "0.18"
+                    },
+                    {
+                      "idCategoria": 10,
+                      "Nombre": "Alimentos Procesados",
+                      "Impuesto": "0.05"
+                    },
+                    {
+                      "idCategoria": 11,
+                      "Nombre": "Bebidas",
+                      "Impuesto": "0.12"
+                    },
+                    {
+                      "idCategoria": 12,
+                      "Nombre": "Tabaco",
+                      "Impuesto": "0.40"
+                    },
+                    {
+                      "idCategoria": 13,
+                      "Nombre": "Metales y Minerales",
+                      "Impuesto": "0.10"
+                    },
+                    {
+                      "idCategoria": 14,
+                      "Nombre": "Productos Agr\u00edcolas",
+                      "Impuesto": "0.04"
+                    },
+                    {
+                      "idCategoria": 15,
+                      "Nombre": "Productos Pesqueros",
+                      "Impuesto": "0.04"
+                    },
+                    {
+                      "idCategoria": 16,
+                      "Nombre": "Combustibles y Energ\u00eda",
+                      "Impuesto": "0.20"
+                    },
+                    {
+                      "idCategoria": 17,
+                      "Nombre": "Papel y Productos de Papel",
+                      "Impuesto": "0.08"
+                    },
+                    {
+                      "idCategoria": 18, "Nombre": "Productos de Pl\u00e1stico",
+                      "Impuesto": "0.12"
+                    },
+                    {
+                      "idCategoria": 19, "Nombre": "Caucho y Derivados",
+                      "Impuesto": "0.12"
+                    },
+                    {
+                      "idCategoria": 20,
+                      "Nombre": "Artesan\u00edas y Productos Culturales",
+                      "Impuesto": "0.05"
+                    }
+                  ];
+
+                  this.status.updateCategoriesAPI(body);
+                  console.log(err.message + " while requesting categories API");
+                }
+
+              });
+
+            }
+
+          });
+
+        }
+
+      });
 
       if (this.adminView()) {
 
@@ -126,7 +312,7 @@ export class PackageDeletedComponent {
     });
   }
 
-  refreshTable() {
+  refreshContent() {
 
     this.deletedPackages.set([]);
 
@@ -152,7 +338,7 @@ export class PackageDeletedComponent {
             if (x.data != null) {
               this.deletedPackages.set(x.data);
             }
-            
+
           });
         }
 
@@ -163,64 +349,50 @@ export class PackageDeletedComponent {
 
   }
 
-  updateStatus(new_status_id: number | null, new_description: string, old_status_id: number, old_description: string) {
-    // If the new attribute is empty, then use the old value
-    let status_id = (new_status_id == null) ? old_status_id : new_status_id;
-    let description = (new_description == '') ? old_description : new_description;
+  recoverPackage(index: number) {
 
-    const dialogRef = this.dialog.open(ConfirmationDialog);
+    const currPackage = this.deletedPackages()[index];
 
-    dialogRef.afterClosed().subscribe(dialogResult => {
+    this.backend.recoverDeletedPackage(currPackage).subscribe(x => {
+      console.log(`Recover Package: ${JSON.stringify(x)}`);
 
-      if (dialogResult == true) {
-        // If any new attribute contains a non-empty value, then there has to be an update.
-        if (new_status_id != 0 || new_description != '') {
+      switch (x.status) {
+        case 1:
+          console.log("ERROR! The package couldn't be recovered.");
+          //console.log(x);
+          break;
 
-          this.backend.updateStatus(status_id, description, old_status_id).subscribe(x => {
-            //console.log(`Status: ${JSON.stringify(x)}`);
-
-            switch (x.status) {
-              case 1:
-                console.log("ERROR! The status couldn't be updated.");
-                //console.log(x);
-                break;
-
-              default:
-                //console.log(x); // Success
-                this.refreshTable();
-                break;
-            }
-
-          });
-
-        }
-
+        default:
+          //console.log(x); // Success
+          this.openSnackbar(x.message);
+          this.refreshContent();
+          break;
       }
-    });
 
-    this.viewModeOff();
-    this.resetAttributes();
+    });
 
   }
 
-  deleteStatus(country_id: number) {
+  deletePackageForever(package_id: number, tracking_number: string) {
     const dialogRef = this.dialog.open(ConfirmationDialog);
 
     dialogRef.afterClosed().subscribe(dialogResult => {
 
       if (dialogResult == true) {
-        this.backend.deleteStatus(country_id).subscribe(x => {
-          //console.log(`Tasks: ${JSON.stringify(x)}`);
+
+        this.backend.deleteDeletedPackage(package_id, tracking_number).subscribe(x => {
+          //console.log(`Delete Package: ${JSON.stringify(x)}`);
 
           switch (x.status) {
             case 1:
-              console.log("ERROR! The status couldn't be deleted.");
+              console.log("ERROR! The package couldn't be deleted.");
               //console.log(x);
               break;
 
             default:
               //console.log(x); // Success
-              this.refreshTable();
+              this.openSnackbar(x.message);
+              this.refreshContent();
               break;
           }
 

@@ -676,7 +676,8 @@ module.exports = (app) => {
                     pe.volumen_m3 ,
                     pe.precio_cont_usd ,
                     pe.comentario ,
-                    ei.status_id
+                    ei.status_id ,
+                    ei.documento_id
                 FROM
                     paquetes_eliminados pe,
                     exportaciones_importaciones ei
@@ -731,7 +732,8 @@ module.exports = (app) => {
                     pe.volumen_m3 ,
                     pe.precio_cont_usd ,
                     pe.comentario ,
-                    ei.status_id
+                    ei.status_id ,
+                    ei.documento_id
                 FROM
                     paquetes_eliminados pe,
                     exportaciones_importaciones ei
@@ -858,25 +860,32 @@ module.exports = (app) => {
 
         try {
             connection = await pool.getConnection();
-            const data = await connection.query(
-                "INSERT INTO paquetes (tracking_number, descripcion, fecha_carga_sistema, unidades, peso_kg, volumen_m3, precio_cont_usd, categoria) VALUES (?, ?, ?, ?, ?, ?, ?, ?);",
-                [currPackage.tracking_number, currPackage.descripcion, currPackage.fecha, fecha_carga_sistema, currPackage.unidades, currPackage.peso_kg, currPackage.volumen_m3, currPackage.precio_cont_usd, currPackage.categoria]
+
+            await connection.query("ROLLBACK;");
+            //await connection.query("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ;");
+            await connection.query("START TRANSACTION;");
+
+            await connection.query(
+                "INSERT INTO paquetes (id, tracking_number, descripcion, fecha_carga_sistema, unidades, peso_kg, volumen_m3, precio_cont_usd, categoria) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?);",
+                [currPackage.id, currPackage.tracking_number, currPackage.descripcion, currPackage.fecha_carga_sistema, currPackage.unidades, currPackage.peso_kg, currPackage.volumen_m3, currPackage.precio_cont_usd, currPackage.categoria]
             );
 
-            if (data != "") {
-                res.json({
-                    status: 0,
-                    message: "Package recovered!"
-                });
+            await connection.query(
+                "DELETE FROM paquetes_eliminados WHERE id = ? AND tracking_number = ?;",
+                [currPackage.id, currPackage.tracking_number]
+            );
 
-            } else {
-                res.json({
-                    status: 2,
-                    message: "Request failed"
-                });
-            }
+            await connection.query("COMMIT;");
+
+            res.json({
+                status: 0,
+                message: "Package recovered!"
+            });
 
         } catch (error) {
+            connection = await pool.getConnection();
+            await connection.query("ROLLBACK;");
+
             res.json({
                 status: 1,
                 message: `${error}`
@@ -897,23 +906,15 @@ module.exports = (app) => {
 
         try {
             connection = await pool.getConnection();
-            const data = await connection.query(
+            await connection.query(
                 "DELETE FROM paquetes_eliminados WHERE id = ? AND tracking_number = ?;",
                 [currPackage.paquete_id, currPackage.tracking_number]
             );
 
-            if (data != "") {
-                res.json({
-                    status: 0,
-                    message: "Package deleted!"
-                });
-
-            } else {
-                res.json({
-                    status: 2,
-                    message: "Request failed"
-                });
-            }
+            res.json({
+                status: 0,
+                message: "Package deleted!"
+            });
 
         } catch (error) {
             res.json({
