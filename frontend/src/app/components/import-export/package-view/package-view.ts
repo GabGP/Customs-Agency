@@ -163,7 +163,7 @@ export class PackageViewComponent {
                   "unidades": currPackage.unidades,
                   "peso_kg": currPackage.peso_kg,
                   "volumen_m3": currPackage.volumen_m3,
-                  "precio_cont_$": currPackage.precio_cont_$
+                  "precio_cont_usd": currPackage.precio_cont_usd
                 };
 
                 this.packages.push(newPackage);
@@ -287,7 +287,7 @@ export class PackageViewComponent {
                           "unidades": currPackage.unidades,
                           "peso_kg": currPackage.peso_kg,
                           "volumen_m3": currPackage.volumen_m3,
-                          "precio_cont_$": currPackage.precio_cont_$
+                          "precio_cont_usd": currPackage.precio_cont_usd
                         };
 
                         this.packages.push(newPackage);
@@ -583,7 +583,7 @@ export class PackageViewComponent {
       "unidades": 0,
       "peso_kg": 0,
       "volumen_m3": 0,
-      "precio_cont_$": 0
+      "precio_cont_usd": 0
     }
 
     this.packages.push(newPackage);
@@ -662,7 +662,7 @@ export class PackageViewComponent {
     if (this.packages.length != 0) {
 
       this.packages.forEach(currPackage => {
-        if ((currPackage.descripcion == "") || (currPackage.categoria <= 0) || (currPackage.unidades <= 0) || (currPackage.peso_kg <= 0) || (currPackage.volumen_m3 <= 0) || (currPackage.precio_cont_$ <= 0)) {
+        if ((currPackage.descripcion == "") || (currPackage.categoria <= 0) || (currPackage.unidades <= 0) || (currPackage.peso_kg <= 0) || (currPackage.volumen_m3 <= 0) || (currPackage.precio_cont_usd <= 0)) {
           result = false;
         }
       });
@@ -787,7 +787,7 @@ export class PackageViewComponent {
         "CategoriaMercancia": currPackage.categoria,
         "Unidades": currPackage.unidades,
         "PesoKG": currPackage.peso_kg,
-        "ValorMercancia": currPackage.precio_cont_$,
+        "ValorMercancia": currPackage.precio_cont_usd,
         "Volumen": currPackage.volumen_m3
       }
 
@@ -922,7 +922,7 @@ export class PackageViewComponent {
 
         if (currPackage.categoria == currCategory.idCategoria) {
 
-          result = result + currPackage.precio_cont_$ * currCategory.Impuesto;
+          result = result + currPackage.precio_cont_usd * currCategory.Impuesto;
 
         }
 

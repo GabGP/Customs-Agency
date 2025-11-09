@@ -25,8 +25,8 @@ module.exports = (app) => {
                 const currPackage = packages[index];
 
                 await connection.query(
-                    "INSERT INTO paquetes (tracking_number, descripcion, fecha_carga_sistema, unidades, peso_kg, volumen_m3, precio_cont_$, categoria) VALUES (?, ?, DATE_FORMAT(NOW(),'%Y%m%d'), ?, ?, ?, ?, ?);",
-                    [currPackage.tracking_number, currPackage.descripcion, currPackage.unidades, currPackage.peso_kg, currPackage.volumen_m3, currPackage.precio_cont_$, currPackage.categoria]
+                    "INSERT INTO paquetes (tracking_number, descripcion, fecha_carga_sistema, unidades, peso_kg, volumen_m3, precio_cont_usd, categoria) VALUES (?, ?, DATE_FORMAT(NOW(),'%Y%m%d'), ?, ?, ?, ?, ?);",
+                    [currPackage.tracking_number, currPackage.descripcion, currPackage.unidades, currPackage.peso_kg, currPackage.volumen_m3, currPackage.precio_cont_usd, currPackage.categoria]
                 );
 
             }
@@ -75,15 +75,15 @@ module.exports = (app) => {
                 if (currPackage.paquete_id != undefined) {
 
                     await connection.query(
-                        "UPDATE paquetes SET descripcion = ?, unidades = ?, peso_kg = ?, volumen_m3 = ?, precio_cont_$ = ?, categoria = ? WHERE id = ? AND tracking_number = ?;",
-                        [currPackage.descripcion, currPackage.unidades, currPackage.peso_kg, currPackage.volumen_m3, currPackage.precio_cont_$, currPackage.categoria, currPackage.paquete_id, currPackage.tracking_number]
+                        "UPDATE paquetes SET descripcion = ?, unidades = ?, peso_kg = ?, volumen_m3 = ?, precio_cont_usd = ?, categoria = ? WHERE id = ? AND tracking_number = ?;",
+                        [currPackage.descripcion, currPackage.unidades, currPackage.peso_kg, currPackage.volumen_m3, currPackage.precio_cont_usd, currPackage.categoria, currPackage.paquete_id, currPackage.tracking_number]
                     );
 
                 } else {
 
                     await connection.query(
-                        "INSERT INTO paquetes (tracking_number, descripcion, fecha_carga_sistema, unidades, peso_kg, volumen_m3, precio_cont_$, categoria) VALUES (?, ?, DATE_FORMAT(NOW(),'%Y%m%d'), ?, ?, ?, ?, ?);",
-                        [currPackage.tracking_number, currPackage.descripcion, currPackage.unidades, currPackage.peso_kg, currPackage.volumen_m3, currPackage.precio_cont_$, currPackage.categoria]
+                        "INSERT INTO paquetes (tracking_number, descripcion, fecha_carga_sistema, unidades, peso_kg, volumen_m3, precio_cont_usd, categoria) VALUES (?, ?, DATE_FORMAT(NOW(),'%Y%m%d'), ?, ?, ?, ?, ?);",
+                        [currPackage.tracking_number, currPackage.descripcion, currPackage.unidades, currPackage.peso_kg, currPackage.volumen_m3, currPackage.precio_cont_usd, currPackage.categoria]
                     );
 
                 }
@@ -99,7 +99,7 @@ module.exports = (app) => {
                 );
 
                 await connection.query(
-                    "INSERT INTO paquetes_eliminados (id, tracking_number, descripcion, fecha_carga_sistema, unidades, peso_kg, volumen_m3, precio_cont_$, categoria, comentario) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?);",
+                    "INSERT INTO paquetes_eliminados (id, tracking_number, descripcion, fecha_carga_sistema, unidades, peso_kg, volumen_m3, precio_cont_usd, categoria, comentario) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?);",
                     [
                         currPackage.paquete_id,
                         currPackage.tracking_number,
@@ -108,7 +108,7 @@ module.exports = (app) => {
                         deletedPackage[0].unidades,
                         deletedPackage[0].peso_kg,
                         deletedPackage[0].volumen_m3,
-                        deletedPackage[0].precio_cont_$,
+                        deletedPackage[0].precio_cont_usd,
                         deletedPackage[0].categoria,
                         currPackage.comentario
                     ]
@@ -452,7 +452,7 @@ module.exports = (app) => {
                     p.unidades ,
                     p.peso_kg ,
                     p.volumen_m3 ,
-                    p.precio_cont_$ ,
+                    p.precio_cont_usd ,
                     ei.status_id ,
                     sie.descripcion AS status
                 FROM
@@ -544,7 +544,7 @@ module.exports = (app) => {
                     p.unidades ,
                     p.peso_kg ,
                     p.volumen_m3 ,
-                    p.precio_cont_$ ,
+                    p.precio_cont_usd ,
                     ei.status_id ,
                     sie.descripcion AS status
                 FROM

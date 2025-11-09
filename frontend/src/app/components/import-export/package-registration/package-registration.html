@@ -138,7 +138,7 @@
 
                         <mat-form-field class="input">
                             <mat-label>Content Price ($)</mat-label>
-                            <input type="number" matInput [(ngModel)]="package.precio_cont_$" min="0" name="price" />
+                            <input type="number" matInput [(ngModel)]="package.precio_cont_usd" min="0" name="price" />
                         </mat-form-field>
 
                     </form>
@@ -180,7 +180,7 @@
             @for (currCategory of categoriesAPI(); track $index) {
 
             @if (package.categoria == currCategory.idCategoria) {
-            <p>Package: {{package.descripcion}} - ${{(package.precio_cont_$ * currCategory.Impuesto).toFixed(2)}} USD</p>
+            <p>Package: {{package.descripcion}} - ${{(package.precio_cont_usd * currCategory.Impuesto).toFixed(2)}} USD</p>
             }
 
             }

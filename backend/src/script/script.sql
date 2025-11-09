@@ -79,7 +79,7 @@ CREATE TABLE paquetes
     unidades INT NOT NULL,
     peso_kg INT NOT NULL,
     volumen_m3 INT NOT NULL,
-    precio_cont_$ INT NOT NULL,
+    precio_cont_usd DECIMAL(13,2) NOT NULL,
     PRIMARY KEY(id),
     FOREIGN KEY(tracking_number) REFERENCES exportaciones_importaciones (tracking_number)
 );
@@ -94,7 +94,7 @@ CREATE TABLE paquetes_eliminados
     unidades INT NOT NULL,
     peso_kg INT NOT NULL,
     volumen_m3 INT NOT NULL,
-    precio_cont_$ INT NOT NULL,
+    precio_cont_usd DECIMAL(13,2) NOT NULL,
 	comentario VARCHAR(128),
 	PRIMARY KEY (id),
     FOREIGN KEY(tracking_number) REFERENCES exportaciones_importaciones (tracking_number)
@@ -103,7 +103,7 @@ CREATE TABLE paquetes_eliminados
 CREATE TABLE  precio_servicio
 (
 	precio_id INT NOT NULL,
-	descripcion DECIMAL(10,2),
+	descripcion DECIMAL(13,2),
 	cantidad INT NOT NULL,
 	PRIMARY	KEY (precio_id)
 )

@@ -319,7 +319,7 @@ export class PackageRegistrationComponent {
       "unidades": 0,
       "peso_kg": 0,
       "volumen_m3": 0,
-      "precio_cont_$": 0
+      "precio_cont_usd": 0
     }
 
     this.packages.push(newPackage);
@@ -358,7 +358,7 @@ export class PackageRegistrationComponent {
       if (this.packages.length != 0) {
 
         this.packages.forEach(currPackage => {
-          if ((currPackage.descripcion == "") || (currPackage.categoria <= 0) || (currPackage.unidades <= 0) || (currPackage.peso_kg <= 0) || (currPackage.volumen_m3 <= 0) || (currPackage.precio_cont_$ <= 0)) {
+          if ((currPackage.descripcion == "") || (currPackage.categoria <= 0) || (currPackage.unidades <= 0) || (currPackage.peso_kg <= 0) || (currPackage.volumen_m3 <= 0) || (currPackage.precio_cont_usd <= 0)) {
             result = false;
           }
         });
@@ -443,7 +443,7 @@ export class PackageRegistrationComponent {
 
         if (currPackage.categoria == currCategory.idCategoria) {
 
-          result = result + currPackage.precio_cont_$ * currCategory.Impuesto;
+          result = result + currPackage.precio_cont_usd * currCategory.Impuesto;
 
         }
 
