@@ -306,7 +306,7 @@ export class BackendService {
 
     return this.http.get<any>(`${V_DOMAIN}/SAT/API/ListadoTransportes.php`, { headers }).
       pipe(
-        timeout(3000), // 3 seconds
+        timeout(1000), // 1 seconds
         catchError((error) => {
 
           return throwError(() => error);
@@ -320,7 +320,7 @@ export class BackendService {
 
     return this.http.get<any>(`${E_DOMAIN}/sat/api/listado_categorias.php`, { headers }).
       pipe(
-        timeout(3000), // 3 seconds
+        timeout(1000), // 1 seconds
         catchError((error) => {
 
           return throwError(() => error);
@@ -333,7 +333,7 @@ export class BackendService {
 
     return this.http.get<any>(`${V_DOMAIN}/SAT/API/ListadoCategorias.php`, { headers }).
       pipe(
-        timeout(3000), // 3 seconds
+        timeout(1000), // 1 seconds
         catchError((error) => {
 
           return throwError(() => error);
@@ -346,7 +346,7 @@ export class BackendService {
 
     return this.http.get<any>(`${V_DOMAIN}/SAT/API/ListadoCategorias.php`, { headers }).
       pipe(
-        timeout(3000), // 3 seconds
+        timeout(1000), // 1 seconds
         catchError((error) => {
 
           return throwError(() => error);
