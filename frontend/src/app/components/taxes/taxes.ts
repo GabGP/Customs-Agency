@@ -134,7 +134,7 @@ export class TaxesComponent {
                   },
                   {
                     "idCategoria": 3,
-                    "Nombre": "Maquinariay Equipo Industrial", "Impuesto": "0.10"
+                    "Nombre": "Maquinaria y Equipo Industrial", "Impuesto": "0.10"
                   },
                   {
                     "idCategoria": 4,
