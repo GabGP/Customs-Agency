@@ -48,7 +48,7 @@ private backend = inject(BackendService);
   }
 
   // Table Attributes
-  displayedColumns = ['code', 'status', 'edit', 'delete'];
+  displayedColumns = ['code', 'status', 'extra', 'edit'];
   status_id: number | null = null;
   description: string = "";
 
