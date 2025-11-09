@@ -676,7 +676,7 @@ module.exports = (app) => {
                     pe.volumen_m3 ,
                     pe.precio_cont_usd ,
                     pe.comentario ,
-                    ei.status
+                    ei.status_id
                 FROM
                     paquetes_eliminados pe,
                     exportaciones_importaciones ei
@@ -689,7 +689,7 @@ module.exports = (app) => {
                 res.json({
                     status: 0,
                     message: "Deleted packages obtained!",
-                    data: Number(data[0].deleted_count)
+                    data: data
                 });
 
             } else {
@@ -731,7 +731,7 @@ module.exports = (app) => {
                     pe.volumen_m3 ,
                     pe.precio_cont_usd ,
                     pe.comentario ,
-                    ei.status
+                    ei.status_id
                 FROM
                     paquetes_eliminados pe,
                     exportaciones_importaciones ei
@@ -742,7 +742,7 @@ module.exports = (app) => {
                 res.json({
                     status: 0,
                     message: "Deleted packages obtained!",
-                    data: Number(data[0].deleted_count)
+                    data: data
                 });
 
             } else {

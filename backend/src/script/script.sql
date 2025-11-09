@@ -45,6 +45,15 @@ CREATE TABLE usuarios
     FOREIGN KEY(rol) REFERENCES rol (id)
 );
 
+CREATE TABLE empleados
+(
+	usuario_id INT NOT NULL,
+	empleado_id BIGINT UNSIGNED NOT NULL,
+	activo BOOL NOT NULL,
+	PRIMARY KEY (empleado_id),
+	FOREIGN KEY (usuario_id) REFERENCES usuarios (id)
+);
+
 CREATE TABLE status_imp_exp
 (
 	id INT NOT NULL AUTO_INCREMENT,

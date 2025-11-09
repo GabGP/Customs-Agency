@@ -1,4 +1,4 @@
-import { Component, computed, inject } from '@angular/core';
+import { Component, computed, effect, inject, signal } from '@angular/core';
 import { MatTableModule } from '@angular/material/table';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
@@ -29,15 +29,26 @@ import { LocalService } from '../../../services/local';
   styleUrl: './package-deleted.scss'
 })
 export class PackageDeletedComponent {
-private backend = inject(BackendService);
+  private backend = inject(BackendService);
   private status = inject(StateService);
   private dialog = inject(MatDialog);
   private router = inject(Router);
   private local = inject(LocalService);
 
   // SIGNAl
-  states = computed(() => this.status.status().states);
   adminView = computed(() => this.status.status().adminView);
+
+  deletedPackages = signal([]);
+
+  package = {
+    "tracking_number": "",
+    "descripcion": "",
+    "categoria": 0,
+    "unidades": 0,
+    "peso_kg": 0,
+    "volumen_m3": 0,
+    "precio_cont_usd": 0
+  }
 
   goTo(route: string) {
     this.router.navigateByUrl(route);
@@ -48,93 +59,113 @@ private backend = inject(BackendService);
   }
 
   // Table Attributes
-  displayedColumns = ['code', 'status', 'edit', 'delete'];
-  status_id: number | null = null;
-  description: string = "";
+  displayedColumns = ['id', 'tracking_number', 'descripcion', 'view'];
 
   resetAttributes() {
-    this.status_id = null;
-    this.description = "";
+
   }
 
-  // Edit States
-  
-  onEditMode = false;
-  statusToEdit: number | null = null;
+  getUserID() {
+    const data = this.local.getCurrentUser();
+    const jsonString = data != null ? data : '{}';
+    const json = JSON.parse(jsonString);
 
-  editModeOn(status_id: number) {
-    this.onEditMode = true;
-    this.statusToEdit = status_id;
+    return json.user_id != undefined ? json.user_id.valueOf() : 0;
   }
 
-  editModeOff() {
-    this.onEditMode = false;
-    this.statusToEdit = null;
+  // View States
+
+  onViewMode = false;
+  packageToView: number | null = null;
+
+  viewModeOn(status_id: number) {
+    this.onViewMode = true;
+    this.packageToView = status_id;
   }
 
-  ngOnInit(): void {
+  viewModeOff() {
+    this.onViewMode = false;
+    this.packageToView = null;
+  }
 
-    this.backend.getStates().subscribe(x => {
-      //console.log(`States: ${JSON.stringify(x)}`);
+  constructor() {
 
-      switch (x.status) {
-        case 1:
-          console.log("ERROR! States couldn't be retrieved");
-          //console.log(x);
-          this.status.clearStatesTable(); // Clear
-          break;
+    effect(() => {
 
-        case 2:
-          //console.log(x); // No states
-          this.status.clearStatesTable(); // Clear
-          break;
+      this.deletedPackages.set([]);
 
-        default:
-          //console.log(x); // Success
+      if (this.adminView()) {
+
+        this.backend.getDeletedPackagesAdmin().subscribe(x => {
 
           if (x.data != null) {
-            this.status.updateStatesTable(x.data);
+            this.deletedPackages.set(x.data);
           }
-          break;
+
+        });
+
+      } else {
+
+        this.backend.getUserInformation(this.getUserID()).subscribe(x => {
+
+          if (x.data != null) {
+            let documentID = x.data[0].documento_id;
+
+            this.backend.getDeletedPackages(documentID).subscribe(x => {
+              if (x.data != null) {
+                this.deletedPackages.set(x.data);
+              }
+            });
+          }
+
+
+        });
+
       }
 
     });
-
   }
 
   refreshTable() {
 
-    this.backend.getStates().subscribe(x => {
-      //console.log(`Status: ${JSON.stringify(x)}`);
+    this.deletedPackages.set([]);
 
-      switch (x.status) {
-        case 1:
-          console.log("ERROR! States couldn't be retrieved");
-          //console.log(x);
-          this.status.clearStatesTable(); // Clear
-          break;
+    if (this.adminView()) {
 
-        case 2:
-          //console.log(x); // No tasks
-          this.status.clearStatesTable(); // Clear
-          break;
+      this.backend.getDeletedPackagesAdmin().subscribe(x => {
 
-        default:
-          //console.log(x); // Success
+        if (x.data != null) {
+          this.deletedPackages.set(x.data);
+        }
 
-          if (x.data != null) {
-            this.status.updateStatesTable(x.data);
-          }
-          break;
-      }
+      });
 
-    });
+    } else {
+
+      this.backend.getUserInformation(this.getUserID()).subscribe(x => {
+
+        if (x.data != null) {
+          let documentID = x.data[0].documento_id;
+
+          this.backend.getDeletedPackages(documentID).subscribe(x => {
+
+            if (x.data != null) {
+              this.deletedPackages.set(x.data);
+            }
+            
+          });
+        }
+
+
+      });
+
+    }
 
   }
 
   updateStatus(new_status_id: number | null, new_description: string, old_status_id: number, old_description: string) {
     // If the new attribute is empty, then use the old value
-    let status_id = (new_status_id == null) ?  old_status_id : new_status_id;
+    let status_id = (new_status_id == null) ? old_status_id : new_status_id;
     let description = (new_description == '') ? old_description : new_description;
 
     const dialogRef = this.dialog.open(ConfirmationDialog);
@@ -167,7 +198,7 @@ private backend = inject(BackendService);
       }
     });
 
-    this.editModeOff();
+    this.viewModeOff();
     this.resetAttributes();
 
   }
