@@ -39,75 +39,109 @@
                         <mat-panel-description> {{package.descripcion}} </mat-panel-description>
                     </mat-expansion-panel-header>
 
-                    <b>Tracking Nr.</b>
+                    <div class="information">
 
-                    <p>
+                        <span class="column">
 
-                        {{package.tracking_number}}
+                            <b>Tracking Nr.</b>
 
-                    </p>
+                            <p>
 
-                    <b>Document ID</b>
+                                {{package.tracking_number}}
 
-                    <p>
+                            </p>
 
-                        {{package.documento_id}}
+                            <b>Document ID</b>
 
-                    </p>
+                            <p>
 
-                    <b>Date of Registration</b>
+                                {{package.documento_id}}
 
-                    <p>
+                            </p>
 
-                        {{package.fecha_carga_sistema}}
+                        </span>
 
-                    </p>
+                        <span class="column">
 
-                    <b>Category</b>
+                            <b>Date of Registration</b>
 
-                    <p>
+                            <p>
 
-                        @for (currCategory of categoriesAPI(); track $index) {
+                                {{package.fecha_carga_sistema}}
 
-                        @if (package.categoria == currCategory.idCategoria) {
-                        {{currCategory.Nombre}} {{currCategory.Impuesto * 100}}%
-                        }
+                            </p>
 
-                        }
+                            <b>Reason for deletion</b>
 
-                    </p>
+                            <p>
 
-                    <b>Units</b>
+                                {{package.comentario}}
 
-                    <p>
+                            </p>
 
-                        {{package.unidades}}
+                        </span>
 
-                    </p>
+                    </div>
 
-                    <b>Weight (kg)</b>
+                    <hr>
 
-                    <p>
+                    <div class="information">
 
-                        {{package.peso_kg}}
+                        <span class="column">
 
-                    </p>
+                            <b>Units</b>
 
-                    <b>Volume (m³)</b>
+                            <p>
 
-                    <p>
+                                {{package.unidades}}
 
-                        {{package.volumen_m3}}
+                            </p>
 
-                    </p>
+                            <b>Weight (kg)</b>
 
-                    <b>Content Price ($)</b>
+                            <p>
 
-                    <p>
+                                {{package.peso_kg}}
 
-                        ${{package.precio_cont_usd}} USD
+                            </p>
 
-                    </p>
+                            <b>Volume (m³)</b>
+
+                            <p>
+
+                                {{package.volumen_m3}}
+
+                            </p>
+
+                        </span>
+
+                        <span class="column">
+
+                            <b>Category</b>
+
+                            <p>
+
+                                @for (currCategory of categoriesAPI(); track $index) {
+
+                                @if (package.categoria == currCategory.idCategoria) {
+                                {{currCategory.Nombre}} {{currCategory.Impuesto * 100}}%
+                                }
+
+                                }
+
+                            </p>
+
+                            <b>Content Price ($)</b>
+
+                            <p>
+
+                                ${{package.precio_cont_usd}} USD
+
+                            </p>
+
+                        </span>
+
+                    </div>
 
                     <mat-action-row>
                         @if (package.status_id == -1) {

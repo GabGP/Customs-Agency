@@ -57,10 +57,21 @@
                 width: 550px;
                 height: 100%;
 
+                .information {
+                    display: flex;
+                    flex-direction: row;
+                    justify-content: space-evenly;
+
+                    .column {
+                        margin-top: 12px;
+                        min-width: 250px;
+                    }
+                }
+
                 .delete-button {
-                background-color: salmon;
-                color: black;
-            }
+                    background-color: salmon;
+                    color: black;
+                }
             }
 
         }

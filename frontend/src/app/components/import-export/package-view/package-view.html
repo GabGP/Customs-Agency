@@ -77,7 +77,7 @@
 
         <div class="information">
 
-            <div class="left">
+            <div class="column">
 
                 <b>Document ID</b>
 
@@ -117,7 +117,7 @@
 
             </div>
 
-            <div class="right">
+            <div class="column">
 
                 <b>Mode of Transport</b>
 
@@ -307,7 +307,7 @@
 
         <div class="information">
 
-            <div class="left">
+            <div class="column">
 
                 <b>Document ID</b>
 
@@ -347,7 +347,7 @@
 
             </div>
 
-            <div class="right">
+            <div class="column">
 
                 <b>Mode of Transport</b>
 
@@ -401,59 +401,63 @@
                         <mat-panel-description> {{package.descripcion}} </mat-panel-description>
                     </mat-expansion-panel-header>
 
-                    <b>Description</b>
+                    <div class="information">
 
-                    <p>
+                        <span class="column">
 
-                        {{package.descripcion}}
+                            <b>Units</b>
 
-                    </p>
+                            <p>
 
-                    <b>Category</b>
+                                {{package.unidades}}
 
-                    <p>
+                            </p>
 
-                        @for (currCategory of categoriesAPI(); track $index) {
+                            <b>Weight (kg)</b>
 
-                        @if (package.categoria == currCategory.idCategoria) {
-                        {{currCategory.Nombre}} {{currCategory.Impuesto * 100}}%
-                        }
+                            <p>
 
-                        }
+                                {{package.peso_kg}}
 
-                    </p>
+                            </p>
 
-                    <b>Units</b>
+                            <b>Volume (m³)</b>
 
-                    <p>
+                            <p>
 
-                        {{package.unidades}}
+                                {{package.volumen_m3}}
 
-                    </p>
+                            </p>
 
-                    <b>Weight (kg)</b>
+                        </span>
 
-                    <p>
+                        <span class="column">
 
-                        {{package.peso_kg}}
+                            <b>Category</b>
 
-                    </p>
+                            <p>
 
-                    <b>Volume (m³)</b>
+                                @for (currCategory of categoriesAPI(); track $index) {
 
-                    <p>
+                                @if (package.categoria == currCategory.idCategoria) {
+                                {{currCategory.Nombre}} {{currCategory.Impuesto * 100}}%
+                                }
 
-                        {{package.volumen_m3}}
+                                }
 
-                    </p>
+                            </p>
 
-                    <b>Content Price ($)</b>
+                            <b>Content Price ($)</b>
 
-                    <p>
+                            <p>
 
-                        ${{package.precio_cont_usd}} USD
+                                ${{package.precio_cont_usd}} USD
 
-                    </p>
+                            </p>
+
+                        </span>
+
+                    </div>
 
                 </mat-expansion-panel>
 
