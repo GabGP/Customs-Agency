@@ -59,6 +59,7 @@ export class PackageViewComponent {
   transportAPI = computed(() => this.status.status().transportAPI);
   categoriesAPI = computed(() => this.status.status().categoriesAPI);
 
+  timeout = signal(false);
   isCategoriesLoading = signal(true);
 
   // Edit Mode
@@ -78,9 +79,9 @@ export class PackageViewComponent {
     this.snackbar.open(message, 'OK');
   }
 
-  timeout = signal(false);
-
   ngOnInit(): void {
+
+    this.isCategoriesLoading = signal(true);
 
     this.currRoute.queryParams.subscribe(params => {
       this.currTrackingNumber = params['tn'];
