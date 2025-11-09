@@ -232,6 +232,50 @@ export class BackendService {
     return this.http.get<ImportExportPackagesResponse>(`${DOMAIN}/service-duca-get/${tracking_number}`, { headers });
   }
 
+  // DELETED PACKAGES
+
+  getDeletedPackages(document_id: number) {
+    let headers = this.getHeaders();
+
+    let body = { "documento_id": document_id }
+
+    return this.http.post<any>(`${DOMAIN}/services-packages-deleted`, body, { headers });
+  }
+
+  getDeletedPackagesAdmin() {
+    let headers = this.getHeaders();
+
+    return this.http.post<any>(`${DOMAIN}/services-packages-deleted-admin`, null, { headers });
+  }
+
+  getDeletedPackagesCount(document_id: number) {
+    let headers = this.getHeaders();
+
+    let body = { "documento_id": document_id }
+
+    return this.http.post<any>(`${DOMAIN}/services-packages-deleted-count`, body, { headers });
+  }
+
+  getDeletedPackagesCountAdmin() {
+    let headers = this.getHeaders();
+
+    return this.http.post<any>(`${DOMAIN}/services-packages-deleted-count-admin`, null, { headers });
+  }
+
+  recoverDeletedPackage(body: any) {
+    let headers = this.getHeaders();
+
+    return this.http.post<any>(`${DOMAIN}/services-package-deleted-recover`, body, { headers });
+  }
+
+  deleteDeletedPackage(package_id: number, tracking_number: string) {
+    let headers = this.getHeaders();
+
+    let body = { "paquete_id": package_id, tracking_number: tracking_number }
+
+    return this.http.post<any>(`${DOMAIN}/services-packages-deleted-delete`, body, { headers });
+  }
+
   // PRICING
 
   getPricing() {

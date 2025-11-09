@@ -652,4 +652,281 @@ module.exports = (app) => {
 
     });
 
+    ///////////////////////////
+    //
+    //     DELETED PACKAGES
+    //
+    ///////////////////////////
+
+    //GET DELETED PACKAGES
+    app.post("/services-packages-deleted", async (req, res) => {
+        let connection = null;
+
+        try {
+            connection = await pool.getConnection();
+            const data = await connection.query(
+                `SELECT
+                    pe.id ,
+                    pe.tracking_number ,
+                    pe.descripcion ,
+                    pe.fecha_carga_sistema ,
+                    pe.categoria ,
+                    pe.unidades ,
+                    pe.peso_kg ,
+                    pe.volumen_m3 ,
+                    pe.precio_cont_usd ,
+                    pe.comentario ,
+                    ei.status
+                FROM
+                    paquetes_eliminados pe,
+                    exportaciones_importaciones ei
+                WHERE
+                    pe.tracking_number = ei.tracking_number
+                    AND ei.documento_id = ?;`,
+                [req.body.documento_id]);
+
+            if (data != "") {
+                res.json({
+                    status: 0,
+                    message: "Deleted packages obtained!",
+                    data: Number(data[0].deleted_count)
+                });
+
+            } else {
+                res.json({
+                    status: 2,
+                    message: "Request failed"
+                });
+            }
+
+        } catch (error) {
+            res.json({
+                status: 1,
+                message: `${error}`
+            });
+
+        } finally {
+            if (connection) {
+                connection.release();
+            }
+        }
+
+    });
+
+    //GET DELETED PACKAGES (ADMIN)
+    app.post("/services-packages-deleted-admin", async (req, res) => {
+        let connection = null;
+
+        try {
+            connection = await pool.getConnection();
+            const data = await connection.query(
+                `SELECT
+                    pe.id ,
+                    pe.tracking_number ,
+                    pe.descripcion ,
+                    pe.fecha_carga_sistema ,
+                    pe.categoria ,
+                    pe.unidades ,
+                    pe.peso_kg ,
+                    pe.volumen_m3 ,
+                    pe.precio_cont_usd ,
+                    pe.comentario ,
+                    ei.status
+                FROM
+                    paquetes_eliminados pe,
+                    exportaciones_importaciones ei
+                WHERE
+                    pe.tracking_number = ei.tracking_number;`);
+
+            if (data != "") {
+                res.json({
+                    status: 0,
+                    message: "Deleted packages obtained!",
+                    data: Number(data[0].deleted_count)
+                });
+
+            } else {
+                res.json({
+                    status: 2,
+                    message: "Request failed"
+                });
+            }
+
+        } catch (error) {
+            res.json({
+                status: 1,
+                message: `${error}`
+            });
+
+        } finally {
+            if (connection) {
+                connection.release();
+            }
+        }
+
+    });
+
+    //GET DELETED PACKAGES COUNT
+    app.post("/services-packages-deleted-count", async (req, res) => {
+        let connection = null;
+
+        try {
+            connection = await pool.getConnection();
+            const data = await connection.query(
+                `SELECT
+                    count(pe.id) AS deleted_count
+                FROM
+                    paquetes_eliminados pe,
+                    exportaciones_importaciones ei
+                WHERE
+                    pe.tracking_number = ei.tracking_number
+                    AND ei.documento_id = ?;`,
+                [req.body.documento_id]);
+
+            if (data != "") {
+                res.json({
+                    status: 0,
+                    message: "Deleted packages obtained!",
+                    data: Number(data[0].deleted_count)
+                });
+
+            } else {
+                res.json({
+                    status: 2,
+                    message: "Request failed"
+                });
+            }
+
+        } catch (error) {
+            res.json({
+                status: 1,
+                message: `${error}`
+            });
+
+        } finally {
+            if (connection) {
+                connection.release();
+            }
+        }
+
+    });
+
+    //GET DELETED PACKAGES COUNT (ADMIN)
+    app.post("/services-packages-deleted-count-admin", async (req, res) => {
+        let connection = null;
+
+        try {
+            connection = await pool.getConnection();
+            const data = await connection.query(
+                `SELECT
+                    count(pe.id) AS deleted_count
+                FROM
+                    paquetes_eliminados pe;`);
+
+            if (data != "") {
+                res.json({
+                    status: 0,
+                    message: "Deleted packages obtained!",
+                    data: Number(data[0].deleted_count)
+                });
+
+            } else {
+                res.json({
+                    status: 2,
+                    message: "Request failed"
+                });
+            }
+
+        } catch (error) {
+            res.json({
+                status: 1,
+                message: `${error}`
+            });
+
+        } finally {
+            if (connection) {
+                connection.release();
+            }
+        }
+
+    });
+
+    //RECOVER DELETED PACKAGE
+    app.post("/services-package-deleted-recover", async (req, res) => {
+        let connection = null;
+        let currPackage = req.body;
+
+        try {
+            connection = await pool.getConnection();
+            const data = await connection.query(
+                "INSERT INTO paquetes (tracking_number, descripcion, fecha_carga_sistema, unidades, peso_kg, volumen_m3, precio_cont_usd, categoria) VALUES (?, ?, ?, ?, ?, ?, ?, ?);",
+                [currPackage.tracking_number, currPackage.descripcion, currPackage.fecha, fecha_carga_sistema, currPackage.unidades, currPackage.peso_kg, currPackage.volumen_m3, currPackage.precio_cont_usd, currPackage.categoria]
+            );
+
+            if (data != "") {
+                res.json({
+                    status: 0,
+                    message: "Package recovered!"
+                });
+
+            } else {
+                res.json({
+                    status: 2,
+                    message: "Request failed"
+                });
+            }
+
+        } catch (error) {
+            res.json({
+                status: 1,
+                message: `${error}`
+            });
+
+        } finally {
+            if (connection) {
+                connection.release();
+            }
+        }
+
+    });
+
+    //DELETE DELETED PACKAGE
+    app.post("/services-packages-deleted-delete", async (req, res) => {
+        let connection = null;
+        let currPackage = req.body;
+
+        try {
+            connection = await pool.getConnection();
+            const data = await connection.query(
+                "DELETE FROM paquetes_eliminados WHERE id = ? AND tracking_number = ?;",
+                [currPackage.paquete_id, currPackage.tracking_number]
+            );
+
+            if (data != "") {
+                res.json({
+                    status: 0,
+                    message: "Package deleted!"
+                });
+
+            } else {
+                res.json({
+                    status: 2,
+                    message: "Request failed"
+                });
+            }
+
+        } catch (error) {
+            res.json({
+                status: 1,
+                message: `${error}`
+            });
+
+        } finally {
+            if (connection) {
+                connection.release();
+            }
+        }
+
+    });
+
 }

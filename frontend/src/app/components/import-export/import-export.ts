@@ -1,4 +1,4 @@
-import { Component, computed, effect, inject } from '@angular/core';
+import { Component, computed, effect, inject, signal } from '@angular/core';
 import { MatTableModule } from '@angular/material/table';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
@@ -25,7 +25,7 @@ import { MatTooltipModule } from '@angular/material/tooltip';
     MatDialogModule,
     MatCardModule,
     MatTooltipModule
-],
+  ],
   templateUrl: './import-export.html',
   styleUrl: './import-export.scss'
 })
@@ -39,6 +39,8 @@ export class ImportExportComponent {
   // Signal
   services = computed(() => this.status.status().services);
   adminView = computed(() => this.status.status().adminView);
+
+  deletedPackagesCount = signal(0);
 
   // Table Attributes
   displayedColumns = ['tracking', 'type', 'origin', 'destination', 'packages', 'status'];
@@ -89,6 +91,12 @@ export class ImportExportComponent {
 
         });
 
+        this.backend.getDeletedPackagesCountAdmin().subscribe(x => {
+          if (x.data != null) {
+            this.deletedPackagesCount.set(x.data);
+          }
+        });
+
       } else {
 
         this.backend.getUserInformation(this.getUserID()).subscribe(x => {
@@ -118,6 +126,12 @@ export class ImportExportComponent {
                   break;
               }
 
+            });
+
+            this.backend.getDeletedPackagesCount(documentID).subscribe(x => {
+              if (x.data != null) {
+                this.deletedPackagesCount.set(x.data);
+              }
             });
           }
 
@@ -157,6 +171,12 @@ export class ImportExportComponent {
 
       });
 
+      this.backend.getDeletedPackagesCountAdmin().subscribe(x => {
+        if (x.data != null) {
+          this.deletedPackagesCount.set(x.data);
+        }
+      });
+
     } else {
 
       this.backend.getUserInformation(this.getUserID()).subscribe(x => {
@@ -186,6 +206,12 @@ export class ImportExportComponent {
                 break;
             }
 
+          });
+
+          this.backend.getDeletedPackagesCount(documentID).subscribe(x => {
+            if (x.data != null) {
+              this.deletedPackagesCount.set(x.data);
+            }
           });
         }
 

@@ -23,7 +23,7 @@
 
         <button mat-stroked-button matTooltip="Trash" (click)="goTo('services/packages-deleted')" class="trash-button">
             <mat-icon>delete</mat-icon>
-            0
+            {{deletedPackagesCount()}}
         </button>
 
     </div>
