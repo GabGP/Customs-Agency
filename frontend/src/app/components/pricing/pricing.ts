@@ -1,4 +1,4 @@
-import { Component, computed, inject } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { MatTableModule } from '@angular/material/table';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
@@ -29,15 +29,15 @@ import { LocalService } from '../../services/local';
   styleUrl: './pricing.scss'
 })
 export class PricingComponent {
-private backend = inject(BackendService);
+  private backend = inject(BackendService);
   private status = inject(StateService);
   private dialog = inject(MatDialog);
   private router = inject(Router);
   private local = inject(LocalService);
 
   // SIGNAl
-  states = computed(() => this.status.status().states);
   adminView = computed(() => this.status.status().adminView);
+  pricing = signal([]);
 
   goTo(route: string) {
     this.router.navigateByUrl(route);
@@ -48,54 +48,39 @@ private backend = inject(BackendService);
   }
 
   // Table Attributes
-  displayedColumns = ['code', 'status', 'extra', 'edit'];
-  status_id: number | null = null;
+  displayedColumns = ['precio_id', 'descripcion', 'cantidad', 'extra', 'edit'];
   description: string = "";
+  amount: number | null = null;
 
   resetAttributes() {
-    this.status_id = null;
+    this.amount = null;
     this.description = "";
   }
 
   // Edit States
-  
+
   onEditMode = false;
-  statusToEdit: number | null = null;
+  elementToEdit: number | null = null;
 
   editModeOn(status_id: number) {
     this.onEditMode = true;
-    this.statusToEdit = status_id;
+    this.elementToEdit = status_id;
   }
 
   editModeOff() {
     this.onEditMode = false;
-    this.statusToEdit = null;
+    this.elementToEdit = null;
   }
 
   ngOnInit(): void {
 
-    this.backend.getStates().subscribe(x => {
-      //console.log(`States: ${JSON.stringify(x)}`);
+    this.backend.getPricing().subscribe(x => {
+      //console.log(`Pricing: ${JSON.stringify(x)}`);
 
-      switch (x.status) {
-        case 1:
-          console.log("ERROR! States couldn't be retrieved");
-          //console.log(x);
-          this.status.clearStatesTable(); // Clear
-          break;
+      this.pricing.set([]); // Clear
 
-        case 2:
-          //console.log(x); // No states
-          this.status.clearStatesTable(); // Clear
-          break;
-
-        default:
-          //console.log(x); // Success
-
-          if (x.data != null) {
-            this.status.updateStatesTable(x.data);
-          }
-          break;
+      if (x.data != null) {
+        this.pricing.set(x.data);
       }
 
     });
@@ -104,53 +89,38 @@ private backend = inject(BackendService);
 
   refreshTable() {
 
-    this.backend.getStates().subscribe(x => {
-      //console.log(`Status: ${JSON.stringify(x)}`);
+    this.backend.getPricing().subscribe(x => {
+      //console.log(`Pricing: ${JSON.stringify(x)}`);
 
-      switch (x.status) {
-        case 1:
-          console.log("ERROR! States couldn't be retrieved");
-          //console.log(x);
-          this.status.clearStatesTable(); // Clear
-          break;
+      this.pricing.set([]); // clear
 
-        case 2:
-          //console.log(x); // No tasks
-          this.status.clearStatesTable(); // Clear
-          break;
-
-        default:
-          //console.log(x); // Success
-
-          if (x.data != null) {
-            this.status.updateStatesTable(x.data);
-          }
-          break;
+      if (x.data != null) {
+        this.pricing.set(x.data);
       }
 
     });
 
   }
 
-  updateStatus(new_status_id: number | null, new_description: string, old_status_id: number, old_description: string) {
+  updatePricing(new_description: string, new_amount: number | null, old_description: string, old_amount: number, pricing_id: number) {
     // If the new attribute is empty, then use the old value
-    let status_id = (new_status_id == null) ?  old_status_id : new_status_id;
     let description = (new_description == '') ? old_description : new_description;
-
+    let amount = (new_amount == null) ? old_amount : new_amount;
+    
     const dialogRef = this.dialog.open(ConfirmationDialog);
 
     dialogRef.afterClosed().subscribe(dialogResult => {
 
       if (dialogResult == true) {
         // If any new attribute contains a non-empty value, then there has to be an update.
-        if (new_status_id != 0 || new_description != '') {
+        if (new_amount != 0 || new_description != '') {
 
-          this.backend.updateStatus(status_id, description, old_status_id).subscribe(x => {
-            //console.log(`Status: ${JSON.stringify(x)}`);
+          this.backend.updatePricing(pricing_id, description, amount).subscribe(x => {
+            //console.log(`Pricing: ${JSON.stringify(x)}`);
 
             switch (x.status) {
               case 1:
-                console.log("ERROR! The status couldn't be updated.");
+                console.log("ERROR! The pricing couldn't be updated.");
                 //console.log(x);
                 break;
 
@@ -169,34 +139,6 @@ private backend = inject(BackendService);
 
     this.editModeOff();
     this.resetAttributes();
-
-  }
-
-  deleteStatus(country_id: number) {
-    const dialogRef = this.dialog.open(ConfirmationDialog);
-
-    dialogRef.afterClosed().subscribe(dialogResult => {
-
-      if (dialogResult == true) {
-        this.backend.deleteStatus(country_id).subscribe(x => {
-          //console.log(`Tasks: ${JSON.stringify(x)}`);
-
-          switch (x.status) {
-            case 1:
-              console.log("ERROR! The status couldn't be deleted.");
-              //console.log(x);
-              break;
-
-            default:
-              //console.log(x); // Success
-              this.refreshTable();
-              break;
-          }
-
-        });
-      }
-
-    });
 
   }
 

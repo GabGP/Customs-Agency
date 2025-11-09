@@ -232,6 +232,22 @@ export class BackendService {
     return this.http.get<ImportExportPackagesResponse>(`${DOMAIN}/service-duca-get/${tracking_number}`, { headers });
   }
 
+  // PRICING
+
+  getPricing() {
+    let headers = this.getHeaders();
+
+    return this.http.get<any>(`${DOMAIN}/pricing`, { headers });
+  }
+
+  updatePricing(pricing_id: number, description: string, amount: number) {
+    let headers = this.getHeaders();
+
+    let body = { "precio_id": pricing_id, "descripcion": description, "cantidad": amount };
+
+    return this.http.post<any>(`${DOMAIN}/pricing-update`, body, { headers });
+  }
+
   ////////////////////////////////
   //
   //              API

@@ -13,36 +13,43 @@
 
         <div class="table">
 
-            <table mat-table [dataSource]="states()">
+            <table mat-table [dataSource]="pricing()">
 
-                <!-- Code Column -->
-                <ng-container matColumnDef="code">
+                <!-- Service Column -->
+                <ng-container matColumnDef="precio_id">
+                    <th mat-header-cell *matHeaderCellDef> </th>
+                    <td mat-cell *matCellDef="let element"> </td>
+                </ng-container>
+
+                <!-- Service Column -->
+                <ng-container matColumnDef="descripcion">
                     <th mat-header-cell *matHeaderCellDef> Service </th>
                     <td mat-cell *matCellDef="let element">
 
-                        @if (onEditMode && statusToEdit == element.id) {
-                        <mat-form-field appearance="outline" class="code-field">
-                            <input type="number" matInput [(ngModel)]="status_id" placeholder="{{element.id}}">
-                        </mat-form-field>
-                        }
-
-                        @else { {{element.id}} }
-
-                    </td>
-                </ng-container>
-
-                <!-- Status Column -->
-                <ng-container matColumnDef="status">
-                    <th mat-header-cell *matHeaderCellDef> Pricing </th>
-                    <td mat-cell *matCellDef="let element">
-
-                        @if (onEditMode && statusToEdit == element.id) {
-                        <mat-form-field appearance="outline" class="status-field">
-                            <input matInput [(ngModel)]="description" placeholder="{{element.descripcion}}">
+                        @if (onEditMode && elementToEdit == element.precio_id) {
+                        <mat-form-field appearance="outline" class="description-field">
+                            <input type="text" matInput [(ngModel)]="description" placeholder="{{element.descripcion}}">
                         </mat-form-field>
                         }
 
                         @else { {{element.descripcion}} }
+
+                    </td>
+                </ng-container>
+
+                <!-- Pricing Column -->
+                <ng-container matColumnDef="cantidad">
+                    <th mat-header-cell *matHeaderCellDef> Pricing </th>
+                    <td mat-cell *matCellDef="let element">
+
+                        @if (onEditMode && elementToEdit == element.precio_id) {
+                        <mat-form-field appearance="outline" class="pricing-field">
+                            <input matInput type="number" min="0" [(ngModel)]="amount"
+                                placeholder="{{element.cantidad}}">
+                        </mat-form-field>
+                        }
+
+                        @else { ${{element.cantidad.toFixed(2)}} USD }
 
                     </td>
                 </ng-container>
@@ -52,11 +59,11 @@
                     <th mat-header-cell *matHeaderCellDef> </th>
                     <td mat-cell *matCellDef="let element">
 
-                        @if (!adminView()) {
+                        @if (adminView()) {
 
-                        @if (onEditMode && statusToEdit == element.id) {
+                        @if (onEditMode && elementToEdit == element.precio_id) {
                         <button matIconButton
-                            (click)="updateStatus(status_id, description, element.id, element.descripcion)"
+                            (click)="updatePricing(description, amount, element.descripcion, element.cantidad, element.precio_id)"
                             aria-label="confirm">
                             <mat-icon>check_circle</mat-icon>
                         </button>
@@ -80,7 +87,7 @@
 
                         @if (adminView()) {
 
-                        @if (onEditMode && statusToEdit == element.id) {
+                        @if (onEditMode && elementToEdit == element.precio_id) {
                         <button matIconButton (click)="editModeOff()" aria-label="cancel">
                             <mat-icon>cancel</mat-icon>
                         </button>
@@ -88,7 +95,7 @@
                         }
 
                         @else {
-                        <button matIconButton (click)="editModeOn(element.id)" aria-label="edit">
+                        <button matIconButton (click)="editModeOn(element.precio_id)" aria-label="edit">
                             <mat-icon>edit</mat-icon>
                         </button>
                         }
