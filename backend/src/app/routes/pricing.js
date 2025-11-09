@@ -41,7 +41,6 @@ module.exports = (app) => {
     // UPDATE PRICING
     app.post("/pricing-update", async (req, res) => {
         let connection = null;
-        console.log(req.body)
 
         try {
             connection = await pool.getConnection();

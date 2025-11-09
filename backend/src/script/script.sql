@@ -103,7 +103,7 @@ CREATE TABLE paquetes_eliminados
 CREATE TABLE  precio_servicio
 (
 	precio_id INT NOT NULL,
-	descripcion VARCHAR(16),
+	descripcion DECIMAL(10,2),
 	cantidad INT NOT NULL,
 	PRIMARY	KEY (precio_id)
 )

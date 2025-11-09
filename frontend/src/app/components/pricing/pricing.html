@@ -28,7 +28,8 @@
 
                         @if (onEditMode && elementToEdit == element.precio_id) {
                         <mat-form-field appearance="outline" class="description-field">
-                            <input type="text" matInput [(ngModel)]="description" placeholder="{{element.descripcion}}">
+                            <input type="text" matInput [(ngModel)]="description" maxlength="24"  placeholder="{{element.descripcion}}">
+                            <mat-hint>{{description.length}}/24</mat-hint>
                         </mat-form-field>
                         }
 
@@ -49,7 +50,7 @@
                         </mat-form-field>
                         }
 
-                        @else { ${{element.cantidad.toFixed(2)}} USD }
+                        @else { ${{element.cantidad}} USD }
 
                     </td>
                 </ng-container>
