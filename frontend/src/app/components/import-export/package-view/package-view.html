@@ -245,6 +245,14 @@
 
         <h2>Estimated Price</h2>
 
+        @if (isCategoriesLoading()) {
+
+        <mat-spinner diameter="50"></mat-spinner>
+
+        }
+
+        @else {
+
         <div class="information">
 
             @for (package of currPackages(); track $index) {
@@ -267,6 +275,8 @@
             </p>
 
         </div>
+
+        }
 
     </mat-card>
 
@@ -468,6 +478,14 @@
         }
         }
 
+        @if (isCategoriesLoading()) {
+
+        <mat-spinner diameter="50"></mat-spinner>
+
+        }
+
+        @else {
+
         <div class="information">
 
             @if ((currService().status_id > 1)) {
@@ -514,6 +532,8 @@
             }
 
         </div>
+
+        }
 
         </mat-card>
 
@@ -591,7 +611,7 @@
 <ng-template #packageRemoval>
     <h2 mat-dialog-title>Package Removal</h2>
     <mat-dialog-content>
-        
+
         <mat-form-field hintLabel="Max 128 characters" class="input">
             <mat-label>Reason for removal:</mat-label>
             <input type="text" matInput [(ngModel)]="comment" maxlength="128" name="comment" />

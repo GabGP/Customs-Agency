@@ -17,6 +17,7 @@ import { MatExpansionModule } from '@angular/material/expansion';
 import { DatePipe } from '@angular/common';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 
 @Component({
   selector: 'app-package-registration',
@@ -32,7 +33,8 @@ import { MatDialog, MatDialogModule } from '@angular/material/dialog';
     MatCardModule,
     MatExpansionModule,
     MatProgressBarModule,
-    MatDialogModule
+    MatDialogModule,
+    MatProgressSpinnerModule
   ],
   templateUrl: './package-view.html',
   styleUrl: './package-view.scss'
@@ -56,6 +58,8 @@ export class PackageViewComponent {
 
   transportAPI = computed(() => this.status.status().transportAPI);
   categoriesAPI = computed(() => this.status.status().categoriesAPI);
+
+  isCategoriesLoading = signal(true);
 
   // Edit Mode
 
@@ -396,6 +400,7 @@ export class PackageViewComponent {
         if (x != null) {
           //console.log(x);
           this.status.updateCategoriesAPI(x);
+          this.isCategoriesLoading.set(false);
 
         } else {
           console.log("ERROR! Categories couldn't be retrieved");
@@ -412,6 +417,7 @@ export class PackageViewComponent {
 
             if (x != null) {
               //console.log(x);
+              this.isCategoriesLoading.set(false);
               this.status.updateCategoriesAPI(x);
 
             } else {
@@ -429,6 +435,7 @@ export class PackageViewComponent {
 
                 if (x != null) {
                   //console.log(x);
+                  this.isCategoriesLoading.set(false);
                   this.status.updateCategoriesAPI(x);
 
                 } else {
@@ -541,6 +548,7 @@ export class PackageViewComponent {
                 ];
 
                 this.status.updateCategoriesAPI(body);
+                this.isCategoriesLoading.set(false);
                 console.log(err.message + " while requesting categories API");
               }
 
