@@ -11,6 +11,7 @@ import { BackendService } from '../../services/backend';
 import { StateService } from '../../services/state';
 import { Router } from '@angular/router';
 import { LocalService } from '../../services/local';
+import { MatTooltipModule } from '@angular/material/tooltip';
 
 @Component({
   selector: 'app-import-export',
@@ -23,6 +24,7 @@ import { LocalService } from '../../services/local';
     FormsModule,
     MatDialogModule,
     MatCardModule,
+    MatTooltipModule
 ],
   templateUrl: './import-export.html',
   styleUrl: './import-export.scss'

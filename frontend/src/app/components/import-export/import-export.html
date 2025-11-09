@@ -21,9 +21,9 @@
             Refresh
         </button>
 
-        <button mat-stroked-button (click)="goTo('services/packages-deleted')" class="trash-button">
+        <button mat-stroked-button matTooltip="Trash" (click)="goTo('services/packages-deleted')" class="trash-button">
             <mat-icon>delete</mat-icon>
-            Trash
+            0
         </button>
 
     </div>
@@ -47,7 +47,7 @@
                 <!-- Packages Column -->
                 <ng-container matColumnDef="packages">
                     <th mat-header-cell *matHeaderCellDef>
-                        <mat-icon>
+                        <mat-icon matTooltip="Packages">
                             inventory_2
                         </mat-icon>
                     </th>
@@ -76,7 +76,7 @@
 
                 <!-- Origin Column -->
                 <ng-container matColumnDef="origin">
-                    <th mat-header-cell *matHeaderCellDef><mat-icon>flight_takeoff</mat-icon></th>
+                    <th mat-header-cell *matHeaderCellDef><mat-icon matTooltip="Origin">flight_takeoff</mat-icon></th>
                     <td mat-cell *matCellDef="let element">
 
                         {{element.pais_origen}}
@@ -86,7 +86,7 @@
 
                 <!-- Destination Column -->
                 <ng-container matColumnDef="destination">
-                    <th mat-header-cell *matHeaderCellDef><mat-icon>flight_land</mat-icon></th>
+                    <th mat-header-cell *matHeaderCellDef><mat-icon matTooltip="Destination">flight_land</mat-icon></th>
                     <td mat-cell *matCellDef="let element">
                         {{element.pais_destino}}
                     </td>
