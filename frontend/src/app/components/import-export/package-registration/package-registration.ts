@@ -394,34 +394,37 @@ export class PackageRegistrationComponent {
           default:
 
             if (x.data != null) {
+
               this.documentID = x.data[0].documento_id;
-            }
 
-            var status_id = -1; // Registration Received
+              var status_id = -1; // Registration Received
 
-            var service =
-            {
-              "tracking_number": this.currTrackingNumber,
-              "blanding": this.blanding,
-              "documento_id": this.documentID,
-              "exp_imp": this.service_type,
-              "transporte": this.transport,
-              "pais_origen": this.country_origin,
-              "pais_destino": this.country_destination,
-              "status_id": status_id
-            }
-
-            const COUNTRY = (this.service_type == 0) ? this.country_origin : this.country_destination;
-
-            this.backend.addService(service, this.packages, COUNTRY).subscribe(x => {
-
-              this.openSnackbar(x.message);
-
-              if (x.status == 0) {
-                this.goTo("services");
+              var service =
+              {
+                "tracking_number": this.currTrackingNumber,
+                "blanding": this.blanding,
+                "documento_id": this.documentID,
+                "exp_imp": this.service_type,
+                "transporte": this.transport,
+                "pais_origen": this.country_origin,
+                "pais_destino": this.country_destination,
+                "status_id": status_id
               }
 
-            });
+              const COUNTRY = (this.service_type == 0) ? this.country_origin : this.country_destination;
+
+              this.backend.addService(service, this.packages, COUNTRY).subscribe(x => {
+
+                this.openSnackbar(x.message);
+
+                if (x.status == 0) {
+                  this.goTo("services");
+                }
+
+              });
+
+            }
+
         }
 
       });
