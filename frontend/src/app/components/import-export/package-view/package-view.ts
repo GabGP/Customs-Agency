@@ -805,52 +805,55 @@ export class PackageViewComponent {
     });
 
     // console.log(message);
-    console.log(this.service_type)
 
-    this.backend.submitDUCA(message, COUNTRY).subscribe(x => {
-      //console.log(`PackagesToService: ${JSON.stringify(x)}`);
+    this.backend.submitDUCA(message, COUNTRY).subscribe({
+      next: x => {
+        //console.log(`PackagesToService: ${JSON.stringify(x)}`);
 
-      if (x.ID != undefined) {
-        this.openSnackbar("Submission successful!"); // Success!
+        if (x.ID != undefined) {
+          this.openSnackbar("Submission successful!"); // Success!
 
-        this.duca_id.set(x.ID);
+          this.duca_id.set(x.ID);
 
-        this.backend.updateServiceDUCA(this.duca_id(), this.currTrackingNumber).subscribe(x => {
+          this.backend.updateServiceDUCA(this.duca_id(), this.currTrackingNumber).subscribe(x => {
 
-          if (x.status != 0) {
-            this.openSnackbar("ERROR! DUCA ID couldn't be stored.");
-          } else {
-            // Success! Change status to DUCA submitted
+            if (x.status != 0) {
+              this.openSnackbar("ERROR! DUCA ID couldn't be stored.");
+            } else {
+              // Success! Change status to DUCA submitted
 
-            this.backend.updateServiceStatus(2, this.currTrackingNumber).subscribe(x => {
-              //console.log(`PackagesToService: ${JSON.stringify(x)}`);
+              this.backend.updateServiceStatus(2, this.currTrackingNumber).subscribe(x => {
+                //console.log(`PackagesToService: ${JSON.stringify(x)}`);
 
-              switch (x.status) {
-                case 1:
-                  this.openSnackbar("ERROR! Status change not possible.");
-                  break;
+                switch (x.status) {
+                  case 1:
+                    this.openSnackbar("ERROR! Status change not possible.");
+                    break;
 
-                case 2:
-                  this.openSnackbar("Status change failed!"); // Status change failed
-                  break;
+                  case 2:
+                    this.openSnackbar("Status change failed!"); // Status change failed
+                    break;
 
-                default:
-                  // Success!
+                  default:
+                    // Success!
 
-                  this.ngOnInit();
-                  break;
-              }
+                    this.ngOnInit();
+                    break;
+                }
 
-            });
+              });
 
-          }
+            }
 
-        });
+          });
 
-      } else {
-        this.openSnackbar(x);
-      }
+        } else {
+          this.openSnackbar(x);
+        }
 
+      },
+      error: err => this.openSnackbar(err)
+      
     });
 
   }
@@ -869,46 +872,58 @@ export class PackageViewComponent {
 
       if (this.amount > 0) {
 
-        this.backend.payDUCA(this.duca_id(), this.amount, this.receiptNumber, COUNTRY).subscribe(x => {
+        this.backend.payDUCA(this.duca_id(), this.amount, this.receiptNumber, COUNTRY).subscribe({
+          next: x => {
 
-          this.openSnackbar(x.mensaje);
+            this.openSnackbar(x.mensaje);
 
-          if (x.codigo == 0) {
+            if (x.codigo == 0) {
 
-            this.backend.consultDUCA(this.duca_id(), COUNTRY).subscribe(x => {
-              //console.log(`DUCA: ${JSON.stringify(x)}`);
+              this.backend.consultDUCA(this.duca_id(), COUNTRY).subscribe({
+                next: x => {
+                  //console.log(`DUCA: ${JSON.stringify(x)}`);
 
-              if (x.Saldo != undefined) {
-                this.toPay.set(x.Saldo);
+                  if (x.Saldo != undefined) {
+                    this.toPay.set(x.Saldo);
 
-                if (this.toPay() <= 0) {
+                    if (this.toPay() <= 0) {
 
-                  this.backend.updateServiceStatus(3, this.currTrackingNumber).subscribe(x => {
-                    //console.log(`Service: ${JSON.stringify(x)}`);
+                      this.backend.updateServiceStatus(3, this.currTrackingNumber).subscribe({
+                        next: x => {
+                          //console.log(`Service: ${JSON.stringify(x)}`);
 
-                    switch (x.status) {
-                      case 1:
-                        this.openSnackbar("ERROR! Status change not possible.");
-                        break;
+                          switch (x.status) {
+                            case 1:
+                              this.openSnackbar("ERROR! Status change not possible.");
+                              break;
 
-                      case 2:
-                        this.openSnackbar("Status change failed!"); // Status change failed
-                        break;
+                            case 2:
+                              this.openSnackbar("Status change failed!"); // Status change failed
+                              break;
 
-                      default:
-                        // Success!
+                            default:
+                              // Success!
 
-                        this.ngOnInit();
-                        break;
+                              this.ngOnInit();
+                              break;
+                          }
+
+                        },
+                        error: err => this.openSnackbar(err)
+
+                      });
+
                     }
+                  }
 
-                  });
+                },
+                error: err => this.openSnackbar(err)
 
-                }
-              }
+              });
+            }
 
-            });
-          }
+          },
+          error: err => this.openSnackbar(err)
 
         });
 
