@@ -576,6 +576,7 @@
 
             @if (currService().status_id == 2) {
 
+            @if (toPay() > 0) {
             <p>
                 Please enter the receipt of your payment.
             </p>
@@ -598,6 +599,21 @@
                 <mat-icon>check</mat-icon>
                 Send Payment Confirmation
             </button>
+
+            }
+
+            @else {
+
+            <p>
+                Payment has been completed!
+            </p>
+
+            <button mat-flat-button (click)="completeTheProcess()" class="submit-button">
+                <mat-icon>check</mat-icon>
+                Continue
+            </button>
+
+            }
 
             }
 

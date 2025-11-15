@@ -924,6 +924,34 @@ export class PackageViewComponent {
 
   }
 
+  completeTheProcess() {
+
+    this.backend.updateServiceStatus(3, this.currTrackingNumber).subscribe(x => {
+      //console.log(`Service: ${JSON.stringify(x)}`);
+
+      switch (x.status) {
+        case 1:
+          this.openSnackbar("ERROR! Status change not possible.");
+          break;
+
+        case 2:
+          this.openSnackbar("Status change failed!"); // Status change failed
+          break;
+
+        default:
+          // Success!
+
+          this.ngOnInit();
+          break;
+      }
+
+    });
+
+  }
+
+
+
+
   getEstimatedTotal() {
     var result = 0;
 
