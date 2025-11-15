@@ -297,6 +297,68 @@ export class BackendService {
 
   ////////////////////////////////
   //
+  //         FALLBACK DATA
+  //
+  ////////////////////////////////
+
+  getCategoriesFallback() {
+    let headers = this.getHeaders();
+
+    return this.http.get<any>(`${DOMAIN}/taxes-get`, { headers }).
+      pipe(
+        timeout(TIMEOUT), // 1 seconds
+        catchError((error) => {
+
+          return throwError(() => error);
+        })
+      );
+
+  }
+
+  updateCategoriesFallback(body: any) {
+    let headers = this.getHeaders();
+
+    return this.http.post<any>(`${DOMAIN}/taxes-update`, body, { headers }).
+      pipe(
+        timeout(TIMEOUT), // 1 seconds
+        catchError((error) => {
+
+          return throwError(() => error);
+        })
+      );
+
+  }
+
+  getTransportsFallback() {
+    let headers = this.getHeaders();
+
+    return this.http.get<any>(`${DOMAIN}/transport-get`, { headers }).
+      pipe(
+        timeout(TIMEOUT), // 1 seconds
+        catchError((error) => {
+
+          return throwError(() => error);
+        })
+      );
+
+  }
+
+  updateTransportsFallback(body: any) {
+    let headers = this.getHeaders();
+
+    return this.http.post<any>(`${DOMAIN}/transport-update`, body, { headers }).
+      pipe(
+        timeout(TIMEOUT), // 1 seconds
+        catchError((error) => {
+
+          return throwError(() => error);
+        })
+      );
+
+  }
+
+  ////////////////////////////////
+  //
   //              API
   //
   ////////////////////////////////

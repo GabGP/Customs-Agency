@@ -161,3 +161,19 @@ INSERT INTO eu_customs_agency.codigo_pais (nombre_pais,codigo_iso) VALUES
 INSERT INTO eu_customs_agency.codigo_pais (nombre_pais,codigo_iso) VALUES
 	 ('Bélgica','BE');
 
+-------------------------------------------------------------------------------------------
+
+CREATE TABLE impuestos
+(
+	idCategoria int NOT NULL,
+	Nombre varchar(64),
+	Impuesto decimal(2, 2),
+	PRIMARY KEY (idCategoria)
+);
+
+CREATE TABLE transportes
+(
+	idTransporte int NOT NULL,
+	Nombre varchar(10),
+	PRIMARY KEY (idTransporte)
+);
