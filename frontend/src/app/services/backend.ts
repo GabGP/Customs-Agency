@@ -15,6 +15,8 @@ const D_DOMAIN = "http://26.219.226.168"
 const EC_DOMAIN = ""
 const F_DOMAIN = ""
 
+const TIMEOUT = 1000 // ms
+
 @Injectable({
   providedIn: 'root'
 })
@@ -315,19 +317,47 @@ export class BackendService {
 
     switch (country) {
       case 'BE':
-        return this.http.post<ImportExportResponse>(`${J_DOMAIN}/service-register`, body, { headers });
+        return this.http.post<any>(`${J_DOMAIN}/service-register`, body, { headers }).
+          pipe(
+            timeout(TIMEOUT), // 1 seconds
+            catchError((error) => {
+
+              return throwError(() => error);
+            })
+          );
 
 
       case 'FR':
-        return this.http.post<ImportExportResponse>(`${DOMAIN}/service-register`, body, { headers });
+        return this.http.post<any>(`${DOMAIN}/service-register`, body, { headers }).
+          pipe(
+            timeout(TIMEOUT), // 1 seconds
+            catchError((error) => {
+
+              return throwError(() => error);
+            })
+          );
 
 
       case 'IT':
-        return this.http.post<any>(`${C_DOMAIN}/api/registrarPaquetes`, body, { headers });
+        return this.http.post<any>(`${C_DOMAIN}/api/registrarPaquetes`, body, { headers }).
+          pipe(
+            timeout(TIMEOUT), // 1 seconds
+            catchError((error) => {
+
+              return throwError(() => error);
+            })
+          );
 
 
       default:
-        return this.http.post<ImportExportResponse>(`${DOMAIN}/service-register`, body, { headers });
+        return this.http.post<any>(`${DOMAIN}/service-register`, body, { headers }).
+          pipe(
+            timeout(TIMEOUT), // 1 seconds
+            catchError((error) => {
+
+              return throwError(() => error);
+            })
+          );
     }
 
   }
@@ -337,7 +367,14 @@ export class BackendService {
 
     let body = { "paquetes": packages, "paquetes_eliminados": deletedPackages };
 
-    return this.http.post<PackagesResponse>(`${DOMAIN}/service-update`, body, { headers });
+    return this.http.post<PackagesResponse>(`${DOMAIN}/service-update`, body, { headers }).
+      pipe(
+        timeout(TIMEOUT), // 1 seconds
+        catchError((error) => {
+
+          return throwError(() => error);
+        })
+      );
   }
 
   ///////////////////////
@@ -351,7 +388,7 @@ export class BackendService {
 
     return this.http.get<any>(`${V_DOMAIN}/SAT/API/ListadoTransportes.php`, { headers }).
       pipe(
-        timeout(1000), // 1 seconds
+        timeout(TIMEOUT), // 1 seconds
         catchError((error) => {
 
           return throwError(() => error);
@@ -365,7 +402,7 @@ export class BackendService {
 
     return this.http.get<any>(`${E_DOMAIN}/sat/api/listado_categorias.php`, { headers }).
       pipe(
-        timeout(1000), // 1 seconds
+        timeout(TIMEOUT), // 1 seconds
         catchError((error) => {
 
           return throwError(() => error);
@@ -378,7 +415,7 @@ export class BackendService {
 
     return this.http.get<any>(`${V_DOMAIN}/SAT/API/ListadoCategorias.php`, { headers }).
       pipe(
-        timeout(1000), // 1 seconds
+        timeout(TIMEOUT), // 1 seconds
         catchError((error) => {
 
           return throwError(() => error);
@@ -391,7 +428,7 @@ export class BackendService {
 
     return this.http.get<any>(`${V_DOMAIN}/SAT/API/ListadoCategorias.php`, { headers }).
       pipe(
-        timeout(1000), // 1 seconds
+        timeout(TIMEOUT), // 1 seconds
         catchError((error) => {
 
           return throwError(() => error);
@@ -404,16 +441,44 @@ export class BackendService {
 
     switch (country) {
       case 'BE':
-        return this.http.post<any>(`${E_DOMAIN}/sat/api/recibir_duca.php`, body, { headers });
+        return this.http.post<any>(`${E_DOMAIN}/sat/api/recibir_duca.php`, body, { headers }).
+          pipe(
+            timeout(TIMEOUT), // 1 seconds
+            catchError((error) => {
+
+              return throwError(() => error);
+            })
+          );
 
       case 'FR':
-        return this.http.post<any>(`${V_DOMAIN}:80/SAT/API/RecepcionDuca.php`, body, { headers });
+        return this.http.post<any>(`${V_DOMAIN}:80/SAT/API/RecepcionDuca.php`, body, { headers }).
+          pipe(
+            timeout(TIMEOUT), // 1 seconds
+            catchError((error) => {
+
+              return throwError(() => error);
+            })
+          );
 
       case 'IT':
-        return this.http.post<any>(`${V_DOMAIN}:80/SAT/API/RecepcionDuca.php`, body, { headers });
+        return this.http.post<any>(`${V_DOMAIN}:80/SAT/API/RecepcionDuca.php`, body, { headers }).
+          pipe(
+            timeout(TIMEOUT), // 1 seconds
+            catchError((error) => {
+
+              return throwError(() => error);
+            })
+          );
 
       default:
-        return this.http.post<any>(`${V_DOMAIN}:80/SAT/API/RecepcionDuca.php`, body, { headers });
+        return this.http.post<any>(`${V_DOMAIN}:80/SAT/API/RecepcionDuca.php`, body, { headers }).
+          pipe(
+            timeout(TIMEOUT), // 1 seconds
+            catchError((error) => {
+
+              return throwError(() => error);
+            })
+          );
     }
 
   }
@@ -425,16 +490,44 @@ export class BackendService {
 
     switch (country) {
       case 'BE':
-        return this.http.get<any>(`${E_DOMAIN}/sat/api/consultar_duca.php?id=${duca_id}`, { headers });
+        return this.http.get<any>(`${E_DOMAIN}/sat/api/consultar_duca.php?id=${duca_id}`, { headers }).
+          pipe(
+            timeout(TIMEOUT), // 1 seconds
+            catchError((error) => {
+
+              return throwError(() => error);
+            })
+          );
 
       case 'FR':
-        return this.http.post<any>(`${V_DOMAIN}/SAT/API/ConsultaDuca.php`, body, { headers });
+        return this.http.post<any>(`${V_DOMAIN}/SAT/API/ConsultaDuca.php`, body, { headers }).
+          pipe(
+            timeout(TIMEOUT), // 1 seconds
+            catchError((error) => {
+
+              return throwError(() => error);
+            })
+          );
 
       case 'IT':
-        return this.http.post<any>(`${V_DOMAIN}/SAT/API/ConsultaDuca.php`, body, { headers });
+        return this.http.post<any>(`${V_DOMAIN}/SAT/API/ConsultaDuca.php`, body, { headers }).
+          pipe(
+            timeout(TIMEOUT), // 1 seconds
+            catchError((error) => {
+
+              return throwError(() => error);
+            })
+          );
 
       default:
-        return this.http.post<any>(`${V_DOMAIN}/SAT/API/ConsultaDuca.php`, body, { headers });
+        return this.http.post<any>(`${V_DOMAIN}/SAT/API/ConsultaDuca.php`, body, { headers }).
+          pipe(
+            timeout(TIMEOUT), // 1 seconds
+            catchError((error) => {
+
+              return throwError(() => error);
+            })
+          );
     }
 
   }
@@ -450,16 +543,44 @@ export class BackendService {
 
     switch (country) {
       case 'BE':
-        return this.http.post<any>(`${E_DOMAIN}/sat/api/registrar_pago.php`, body, { headers });
+        return this.http.post<any>(`${E_DOMAIN}/sat/api/registrar_pago.php`, body, { headers }).
+          pipe(
+            timeout(TIMEOUT), // 1 seconds
+            catchError((error) => {
+
+              return throwError(() => error);
+            })
+          );
 
       case 'FR':
-        return this.http.post<any>(`${V_DOMAIN}:80/SAT/API/PagoDuca.php`, body, { headers });
+        return this.http.post<any>(`${V_DOMAIN}:80/SAT/API/PagoDuca.php`, body, { headers }).
+          pipe(
+            timeout(TIMEOUT), // 1 seconds
+            catchError((error) => {
+
+              return throwError(() => error);
+            })
+          );
 
       case 'IT':
-        return this.http.post<any>(`${V_DOMAIN}:80/SAT/API/PagoDuca.php`, body, { headers });
+        return this.http.post<any>(`${V_DOMAIN}:80/SAT/API/PagoDuca.php`, body, { headers }).
+          pipe(
+            timeout(TIMEOUT), // 1 seconds
+            catchError((error) => {
+
+              return throwError(() => error);
+            })
+          );
 
       default:
-        return this.http.post<any>(`${V_DOMAIN}:80/SAT/API/PagoDuca.php`, body, { headers });
+        return this.http.post<any>(`${V_DOMAIN}:80/SAT/API/PagoDuca.php`, body, { headers }).
+          pipe(
+            timeout(TIMEOUT), // 1 seconds
+            catchError((error) => {
+
+              return throwError(() => error);
+            })
+          );
     }
 
   }
