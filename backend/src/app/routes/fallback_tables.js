@@ -144,21 +144,21 @@ module.exports = (app) => {
             //await connection.query("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ;");
             await connection.query("START TRANSACTION;");
 
-            for (let index = 0; index < TAXES.length; index++) {
-                const currTax = TRANSPORT[index];
+            for (let index = 0; index < TRANSPORT.length; index++) {
+                const currTransport = TRANSPORT[index];
 
                 data = await connection.query("SELECT * FROM transportes WHERE idTransporte = ?",
-                    [currTax.idTransporte]);
+                    [currTransport.idTransporte]);
 
                 if (data != "") {
 
                     await connection.query("UPDATE transportes SET Nombre = ? WHERE idTransporte = ?",
-                        [currTax.Nombre, currTax.idTransporte]);
+                        [currTransport.Nombre, currTransport.idTransporte]);
 
                 } else {
 
                     await connection.query("INSERT INTO transportes (Nombre, idTransporte) VALUES (?, ?)",
-                       [currTax.Nombre, currTax.idTransporte]);
+                       [currTransport.Nombre, currTransport.idTransporte]);
 
                 }
 

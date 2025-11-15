@@ -363,6 +363,7 @@ export class PackageViewComponent {
         if (x != null) {
           //console.log(x);
           this.status.updateTransportAPI(x);
+          this.backend.updateTransportsFallback(x).subscribe();
 
         } else {
           console.log("ERROR! Mode of transport couldn't be retrieved");
@@ -373,23 +374,21 @@ export class PackageViewComponent {
       error: err => {
         this.timeout.set(true);
 
-        let body = [
-          {
-            idTransporte: "1",
-            Nombre: "Aereo"
-          },
-          {
-            idTransporte: "2",
-            Nombre: "Terrestre"
-          },
-          {
-            idTransporte: "3",
-            Nombre: "Maritimo"
-          }
-        ];
+        this.backend.getTransportsFallback().subscribe({
+          next: x => {
 
-        this.status.updateTransportAPI(body);
-        console.log(err.message + " while requesting transport API");
+            if (x.data != null) {
+              let body = x.data;
+              this.status.updateTransportAPI(body);
+
+            }
+
+            console.log(err.message + " while requesting transport API");
+
+          },
+          error: err => err
+        });
+
       }
 
     });
