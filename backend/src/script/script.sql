@@ -56,7 +56,7 @@ CREATE TABLE empleados
 
 CREATE TABLE status_imp_exp
 (
-	id INT NOT NULL AUTO_INCREMENT,
+	id INT NOT NULL,
     descripcion VARCHAR(24) NOT NULL,
     PRIMARY KEY (id)
 );
@@ -112,7 +112,52 @@ CREATE TABLE paquetes_eliminados
 CREATE TABLE  precio_servicio
 (
 	precio_id INT NOT NULL,
-	descripcion DECIMAL(13,2),
-	cantidad INT NOT NULL,
+	descripcion varchar(25),
+	cantidad DECIMAL(13,2) NOT NULL,
 	PRIMARY	KEY (precio_id)
-)
+);
+
+-------------------------------------------------------------------------------------------
+
+INSERT INTO eu_customs_agency.rol (nombre_rol) VALUES
+	 ('ADMIN'),
+	 ('CLIENT');
+
+INSERT INTO eu_customs_agency.status_imp_exp (id, descripcion) VALUES
+	 (-1, 'Registration Received'),
+	 (0, 'Pending Verification'),
+	 (1, 'Pending DUCA Submission'),
+	 (2, 'Pending Payment'),
+	 (3, 'Completed!');
+
+INSERT INTO eu_customs_agency.precio_servicio (precio_id,descripcion,cantidad) VALUES
+	 (1,'Price per kg',0.50),
+	 (2,'Price per m³',0.50),
+	 (3,'Price per Package',5.00),
+	 (4,'Price per Procedure',20.00);
+
+INSERT INTO eu_customs_agency.codigo_pais (nombre_pais,codigo_iso) VALUES
+	 ('Guatemala','GT'),
+	 ('México','MX'),
+	 ('Estados Unidos','US'),
+	 ('Canadá','CA'),
+	 ('Brasil','BR'),
+	 ('Argentina','AR'),
+	 ('Chile','CL'),
+	 ('Colombia','CO'),
+	 ('Perú','PE'),
+	 ('Venezuela','VE');
+INSERT INTO eu_customs_agency.codigo_pais (nombre_pais,codigo_iso) VALUES
+	 ('España','ES'),
+	 ('Francia','FR'),
+	 ('Alemania','DE'),
+	 ('Italia','IT'),
+	 ('Japón','JP'),
+	 ('China','CN'),
+	 ('India','IN'),
+	 ('Rusia','RU'),
+	 ('Sudáfrica','ZA'),
+	 ('Australia','AU');
+INSERT INTO eu_customs_agency.codigo_pais (nombre_pais,codigo_iso) VALUES
+	 ('Bélgica','BE');
+
