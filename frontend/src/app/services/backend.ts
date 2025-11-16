@@ -3,8 +3,8 @@ import { inject, Injectable } from '@angular/core';
 import { CountriesResponse, ImportExportPackagesResponse, ImportExportResponse, ImportExportStatusResponse, PackagesResponse, UsersResponse } from '../models/response.model';
 import { catchError, throwError, timeout } from 'rxjs';
 
-const DOMAIN = "http://26.94.87.242:3333" // PC
-// const DOMAIN = "http://26.65.135.152:3333" // Laptop
+// const DOMAIN = "http://26.94.87.242:3333" // PC
+const DOMAIN = "http://26.65.135.152:3333" // Laptop
 const C_DOMAIN = "http://26.52.44.2:3030"
 const J_DOMAIN = DOMAIN
 
@@ -459,6 +459,20 @@ export class BackendService {
 
   }
 
+    getTransportsBE() {
+    let headers = this.getHeaders();
+
+    return this.http.get<any>(`${E_DOMAIN}/sat/api/listado_transportes.php`, { headers }).
+      pipe(
+        timeout(TIMEOUT), // 1 seconds
+        catchError((error) => {
+
+          return throwError(() => error);
+        })
+      );
+
+  }
+
   getCategories_BE() {
     let headers = this.getHeaders();
 
@@ -505,7 +519,7 @@ export class BackendService {
       case 'BE':
         return this.http.post<any>(`${E_DOMAIN}/sat/api/recibir_duca.php`, body, { headers }).
           pipe(
-            timeout(TIMEOUT), // 1 seconds
+            timeout(5000 + TIMEOUT), // 1 seconds
             catchError((error) => {
 
               return throwError(() => error);
@@ -515,7 +529,7 @@ export class BackendService {
       case 'FR':
         return this.http.post<any>(`${V_DOMAIN}:80/SAT/API/RecepcionDuca.php`, body, { headers }).
           pipe(
-            timeout(TIMEOUT), // 1 seconds
+            timeout(3000 + TIMEOUT), // 1 seconds
             catchError((error) => {
 
               return throwError(() => error);
@@ -525,7 +539,7 @@ export class BackendService {
       case 'IT':
         return this.http.post<any>(`${V_DOMAIN}:80/SAT/API/RecepcionDuca.php`, body, { headers }).
           pipe(
-            timeout(TIMEOUT), // 1 seconds
+            timeout(5000 + TIMEOUT), // 1 seconds
             catchError((error) => {
 
               return throwError(() => error);
@@ -535,7 +549,7 @@ export class BackendService {
       default:
         return this.http.post<any>(`${V_DOMAIN}:80/SAT/API/RecepcionDuca.php`, body, { headers }).
           pipe(
-            timeout(TIMEOUT), // 1 seconds
+            timeout(5000 + TIMEOUT), // 1 seconds
             catchError((error) => {
 
               return throwError(() => error);
