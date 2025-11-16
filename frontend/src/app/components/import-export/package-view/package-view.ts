@@ -627,30 +627,72 @@ export class PackageViewComponent {
 
   }
 
-  // Submit Packages for Verification - Simulation
+  // Submit Packages for Verification
 
   submitPackagesForVerification() {
+    const CUSTOMS_ID = "522165433216";
+    const COUNTRY = (this.service_type == 0) ? this.country_origin : this.country_destination;
 
-    this.backend.updateServiceStatus(0, this.currTrackingNumber).subscribe(x => {
-      //console.log(`PackagesToService: ${JSON.stringify(x)}`);
+    var message = {
+      "Encabezado": {
+        "idAgenteAduanero": CUSTOMS_ID,
+        "Blanding": this.currService().blanding
+      },
+      "paquetes": new Array<{}>
+    }
 
-      switch (x.status) {
-        case 1:
-          this.openSnackbar("ERROR! Status change not possible.");
-          break;
-
-        case 2:
-          this.openSnackbar("Status change failed!"); // Status change failed
-          break;
-
-        default:
-          // Success!
-
-          this.ngOnInit();
-          break;
+    this.currPackages().forEach(currPackage => {
+      var currContent = {
+        "descripcion": currPackage.descripcion,
+        "unidades": currPackage.unidades,
+        "peso_kg": currPackage.peso_kg,
+        "volumen_m3": currPackage.volumen_m3,
+        "precio_cont_$": currPackage.precio_cont_usd,
+        "categoria": currPackage.categoria,
+        "tracking_number": this.currTrackingNumber,
+        "id": currPackage.paquete_id
       }
 
+      message.paquetes.push(currContent);
     });
+
+    this.backend.submitPackagesForVerification(message, COUNTRY).subscribe({
+      next: x => {
+
+        if (x.success) {
+          this.openSnackbar(x.message);
+
+          this.backend.updateServiceStatus(0, this.currTrackingNumber).subscribe(x => {
+            //console.log(`PackagesToService: ${JSON.stringify(x)}`);
+
+            switch (x.status) {
+              case 1:
+                this.openSnackbar("ERROR! Status change not possible.");
+                break;
+
+              case 2:
+                this.openSnackbar("Status change failed!"); // Status change failed
+                break;
+
+              default:
+                // Success!
+
+                this.ngOnInit();
+                break;
+            }
+
+          });
+
+        } else {
+          this.openSnackbar(JSON.stringify(x));
+        }
+
+      },
+      error: err => this.openSnackbar(JSON.stringify(err))
+
+    }
+
+    );
 
   }
 
@@ -775,7 +817,7 @@ export class PackageViewComponent {
 
   }
 
-  // Send Payment Confirmation - Simulation
+  // Send Payment Confirmation
 
   receiptNumber: number = 0;
   amount: number = 0;
