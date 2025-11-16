@@ -327,14 +327,20 @@ export class PackageRegistrationComponent {
 
               const COUNTRY = (this.service_type == 0) ? this.country_origin : this.country_destination;
 
-              this.backend.addService(service, this.packages, COUNTRY).subscribe(x => {
+              this.backend.addService(service, this.packages, COUNTRY).subscribe({
+                next: x => {
+                  if (x.message != "") {
+                    this.openSnackbar(x.message);
+                  } else {
+                    this.openSnackbar(x);
+                  }
 
-                this.openSnackbar(x.message);
+                  if ((x.status == 0) || (x.status == 200)) {
+                    this.goTo("services");
+                  }
 
-                if (x.status == 0) {
-                  this.goTo("services");
-                }
-
+                },
+                error: err => this.openSnackbar(err)
               });
 
             }

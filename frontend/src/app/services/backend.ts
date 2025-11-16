@@ -12,8 +12,8 @@ const V_DOMAIN = "http://26.219.226.168"
 const E_DOMAIN = "http://26.197.237.32"
 const D_DOMAIN = "http://26.219.226.168"
 
-const EC_DOMAIN = ""
-const F_DOMAIN = ""
+const EC_DOMAIN = "http://26.64.77.17:80"
+const F_DOMAIN = "http://26.64.77.17:80"
 
 const TIMEOUT = 1000 // ms
 
@@ -164,17 +164,6 @@ export class BackendService {
   }
 
   // SERVICE
-
-  updateServiceStatus(status_id: number, tracking_number: string) {
-    let headers = this.getHeaders();
-
-    let body = {
-      "status_id": status_id,
-      "tracking_number": tracking_number
-    };
-
-    return this.http.post<ImportExportResponse>(`${DOMAIN}/service-status-update`, body, { headers });
-  }
 
   updateServiceDUCA(duca_id: number, tracking_number: string) {
     let headers = this.getHeaders();
@@ -439,6 +428,17 @@ export class BackendService {
       );
   }
 
+  updateServiceStatus(status_id: number, tracking_number: string) {
+    let headers = this.getHeaders();
+
+    let body = {
+      "status_id": status_id,
+      "tracking_number": tracking_number
+    };
+
+    return this.http.post<ImportExportResponse>(`${DOMAIN}/service-status-update`, body, { headers });
+  }
+
   ///////////////////////
   //
   //         SAT
@@ -459,7 +459,7 @@ export class BackendService {
 
   }
 
-    getTransportsBE() {
+  getTransportsBE() {
     let headers = this.getHeaders();
 
     return this.http.get<any>(`${E_DOMAIN}/sat/api/listado_transportes.php`, { headers }).
@@ -667,5 +667,50 @@ export class BackendService {
   //
   ///////////////////////
 
+  submitPackagesForVerification(body: any, country: string) {
+    let headers = this.getHeaders();
 
+    switch (country) {
+      case 'BE':
+        return this.http.post<any>(`${EC_DOMAIN}/PROYECTO/api/agencia_paquete.php`, body, { headers }).
+          pipe(
+            timeout(TIMEOUT), // 1 seconds
+            catchError((error) => {
+
+              return throwError(() => error);
+            })
+          );
+
+      case 'FR':
+        return this.http.post<any>(`${EC_DOMAIN}/PROYECTO/api/agencia_paquete.php`, body, { headers }).
+          pipe(
+            timeout(TIMEOUT), // 1 seconds
+            catchError((error) => {
+
+              return throwError(() => error);
+            })
+          );
+
+      case 'IT':
+        return this.http.post<any>(`${EC_DOMAIN}/PROYECTO/api/agencia_paquete.php`, body, { headers }).
+          pipe(
+            timeout(TIMEOUT), // 1 seconds
+            catchError((error) => {
+
+              return throwError(() => error);
+            })
+          );
+
+      default:
+        return this.http.post<any>(`${EC_DOMAIN}/PROYECTO/api/agencia_paquete.php`, body, { headers }).
+          pipe(
+            timeout(TIMEOUT), // 1 seconds
+            catchError((error) => {
+
+              return throwError(() => error);
+            })
+          );
+    }
+
+  }
 }
