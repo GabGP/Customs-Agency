@@ -112,7 +112,7 @@ export class PackageRegistrationComponent {
             if (x.data != null) {
               let body = x.data;
               this.status.updateTransportAPI(body);
-
+              this.timeout.set(true);
             }
 
             console.log(err.message + " while requesting transport API");

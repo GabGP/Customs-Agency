@@ -402,6 +402,7 @@ export class PackageViewComponent {
           //console.log(x);
           this.status.updateCategoriesAPI(x);
           this.backend.updateCategoriesFallback(x).subscribe();
+          this.isCategoriesLoading.set(false);
 
         } else {
           console.log("ERROR! Categories couldn't be retrieved");
@@ -421,6 +422,7 @@ export class PackageViewComponent {
               this.isCategoriesLoading.set(false);
               this.status.updateCategoriesAPI(x);
               this.backend.updateCategoriesFallback(x).subscribe();
+              this.isCategoriesLoading.set(false);
 
             } else {
               console.log("ERROR! Categories couldn't be retrieved");
@@ -440,6 +442,7 @@ export class PackageViewComponent {
                   this.isCategoriesLoading.set(false);
                   this.status.updateCategoriesAPI(x);
                   this.backend.updateCategoriesFallback(x).subscribe();
+                  this.isCategoriesLoading.set(false);
 
                 } else {
                   console.log("ERROR! Categories couldn't be retrieved");
@@ -456,6 +459,7 @@ export class PackageViewComponent {
                       let body = x.data;
                       this.isCategoriesLoading.set(false);
                       this.status.updateCategoriesAPI(body);
+                      this.isCategoriesLoading.set(false);
                     }
                     this.timeout.set(true);
 
