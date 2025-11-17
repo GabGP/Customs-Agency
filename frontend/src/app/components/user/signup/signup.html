@@ -14,12 +14,12 @@
 
                 <mat-form-field class="input">
                     <mat-label>First Name</mat-label>
-                    <input type="text" matInput [(ngModel)]="name_" maxlength="32" name="name_" />
+                    <input type="text" matInput [(ngModel)]="name_" minlength="1" maxlength="16" name="name_" />
                 </mat-form-field>
 
                 <mat-form-field class="input">
                     <mat-label>Last Name</mat-label>
-                    <input type="text" matInput [(ngModel)]="last_name" maxlength="32" name="last_name" />
+                    <input type="text" matInput [(ngModel)]="last_name" minlength="1" maxlength="16" name="last_name" />
                 </mat-form-field>
 
                 <mat-form-field class="input">
@@ -33,24 +33,24 @@
 
                 <mat-form-field class="input">
                     <mat-label>Official ID</mat-label>
-                    <input type="number" matInput [(ngModel)]="personal_id" min="0" name="personal_id" />
+                    <input type="number" matInput [(ngModel)]="personal_id" min="8" name="personal_id" />
                 </mat-form-field>
 
                 <mat-form-field class="input">
                     <mat-label>Phone Number</mat-label>
-                    <input type="number" matInput [(ngModel)]="phone" min="0" name="phone" />
+                    <input type="number" matInput [(ngModel)]="phone" min="7" name="phone" />
                 </mat-form-field>
 
                 <h2>Login Information</h2>
 
                 <mat-form-field class="input">
                     <mat-label>Email</mat-label>
-                    <input type="email" autocomplete="email" matInput [(ngModel)]="email" maxlength="32" name="email" />
+                    <input type="email" autocomplete="email" matInput [(ngModel)]="email" minlength="5"  maxlength="32" name="email" />
                 </mat-form-field>
 
                 <mat-form-field class="input">
                     <mat-label>Password</mat-label>
-                    <input type="password" autocomplete="new-password" matInput [(ngModel)]="password_" maxlength="32"
+                    <input type="password" autocomplete="new-password" matInput [(ngModel)]="password_" minlength="8" maxlength="32"
                         name="password_" />
                 </mat-form-field>
             </form>
