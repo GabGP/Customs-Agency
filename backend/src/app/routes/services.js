@@ -361,14 +361,21 @@ module.exports = (app) => {
             connection = await pool.getConnection();
             const data = await connection.query(
                 `SELECT
-                    count(ei.tracking_number) AS services_count
+                    count(ei2.packages_service) AS services_count
                 FROM
-                    exportaciones_importaciones ei,
-                    paquetes p
-                WHERE
-                    ei.tracking_number = p.tracking_number,
-                    AND ei.status_id < 3
-                    AND ei.documento_id = ?;`,
+                    (
+                    SELECT
+                        count(ei.tracking_number) AS packages_service
+                    FROM
+                        exportaciones_importaciones ei,
+                        paquetes p
+                    WHERE
+                        ei.tracking_number = p.tracking_number
+                        AND ei.status_id < 3
+                        AND ei.documento_id = ?
+                    GROUP BY
+                        ei.tracking_number
+                ) ei2;`,
                 [req.body.documento_id]);
 
             if (data != "") {
@@ -407,13 +414,20 @@ module.exports = (app) => {
             connection = await pool.getConnection();
             const data = await connection.query(
                 `SELECT
-                    count(ei.tracking_number) AS services_count
+                    count(ei2.packages_service) AS services_count
                 FROM
-                    exportaciones_importaciones ei,
-                    paquetes p
-                WHERE
-                    ei.tracking_number = p.tracking_number
-                    AND ei.status_id < 3;`);
+                    (
+                    SELECT
+                        count(ei.tracking_number) AS packages_service
+                    FROM
+                        exportaciones_importaciones ei,
+                        paquetes p
+                    WHERE
+                        ei.tracking_number = p.tracking_number
+                        AND ei.status_id < 3
+                    GROUP BY
+                        ei.tracking_number
+                ) ei2;`);
 
             if (data != "") {
                 res.json({
