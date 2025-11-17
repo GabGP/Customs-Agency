@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, computed, inject, signal } from '@angular/core';
+import { ChangeDetectorRef, Component, computed, effect, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
 import { MatOptionModule } from '@angular/material/core';
@@ -577,7 +577,15 @@ export class PackageViewComponent {
 
   }
 
-  constructor(private cdRef: ChangeDetectorRef) { }
+  constructor(private cdRef: ChangeDetectorRef) {
+
+    effect(() => {
+
+      this.getEstimatedTotal();
+
+    });
+
+  }
 
   clearThesePackages() {
     this.packages = [];
@@ -717,7 +725,7 @@ export class PackageViewComponent {
         } else {
           this.openSnackbar(JSON.stringify(err))
         }
-        
+
       }
 
     }

@@ -274,7 +274,7 @@
             @for (currCategory of categoriesAPI(); track $index) {
 
             @if (package.categoria == currCategory.idCategoria) {
-            <p>Package: {{package.descripcion}} - ${{(package.precio_cont_usd * currCategory.Impuesto)}} USD
+            <p>Package: {{package.descripcion}} - ${{(package.precio_cont_usd * currCategory.Impuesto).toFixed(2)}} USD
             </p>
             }
 
@@ -547,7 +547,7 @@
             @if (package.categoria == currCategory.idCategoria) {
 
             <p>
-                Package: {{package.descripcion}} - ${{(package.precio_cont_usd * currCategory.Impuesto)}} USD
+                Package: {{package.descripcion}} - ${{(package.precio_cont_usd * currCategory.Impuesto).toFixed(2)}} USD
             </p>
 
             }
