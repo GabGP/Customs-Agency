@@ -64,6 +64,14 @@ export class ToolbarComponent {
   logout() {
     this.local.removeCurrentUser();
     this.local.removeLocalData("settings");
+    this.status.clearCategoriesAPI();
+    this.status.clearTransportAPI();
+    this.status.clearCountriesTable();
+    this.status.clearCurrPackagesTable();
+    this.status.clearCurrServiceTable();
+    this.status.clearStatesTable();
+    this.status.resetAdminView();
+    this.status.resetUserRole();
     this.goTo("usr/login")
   }
 
