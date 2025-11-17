@@ -151,13 +151,26 @@ module.exports = (app) => {
 
         try {
             connection = await pool.getConnection();
-            await connection.query("UPDATE exportaciones_importaciones SET status_id = ? WHERE tracking_number = ?",
-                [req.body.status_id, req.body.tracking_number]);
 
-            res.json({
-                status: 0,
-                message: "Status succesfully updated!"
-            });
+            if ((req.body.status_id >= -1) && (req.body.status_id <= 3)) {
+
+                await connection.query("UPDATE exportaciones_importaciones SET status_id = ? WHERE tracking_number = ?",
+                    [req.body.status_id, req.body.tracking_number]);
+
+                res.json({
+                    status: 0,
+                    message: "Status succesfully updated!"
+                });
+
+            } else {
+
+                res.json({
+                    status: 1,
+                    message: "Error: The status_id can only be changed within -1 and 3"
+                });
+
+            }
+
 
         } catch (error) {
             res.json({
