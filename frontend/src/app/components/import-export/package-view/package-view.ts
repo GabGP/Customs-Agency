@@ -710,7 +710,15 @@ export class PackageViewComponent {
         }
 
       },
-      error: err => this.openSnackbar(JSON.stringify(err))
+      error: err => {
+
+        if (err.message != undefined) {
+          this.openSnackbar(err.message)
+        } else {
+          this.openSnackbar(JSON.stringify(err))
+        }
+        
+      }
 
     }
 
