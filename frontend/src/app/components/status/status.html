@@ -1,9 +1,9 @@
 @if (!isAuthenticated()) {
-    {{this.goTo('usr/login')}}
+{{this.goTo('usr/login')}}
 }
 
 @if (!adminView()) {
-    {{this.goTo('menu')}}
+{{this.goTo('menu')}}
 }
 
 <div id="status">
@@ -26,13 +26,15 @@
                     <th mat-header-cell *matHeaderCellDef> Code </th>
                     <td mat-cell *matCellDef="let element">
 
-                        @if (onEditMode && statusToEdit == element.id) {
-                        <mat-form-field appearance="outline" class="code-field">
+                        @if ((element.id >= -1) && (element.id <= 3)) { {{element.id}} } @else { @if (onEditMode &&
+                            statusToEdit==element.id) { <mat-form-field appearance="outline" class="code-field">
                             <input type="number" matInput [(ngModel)]="status_id" placeholder="{{element.id}}">
-                        </mat-form-field>
-                        }
+                            </mat-form-field>
+                            }
 
-                        @else { {{element.id}} }
+                            @else { {{element.id}} }
+
+                            }
 
                     </td>
                 </ng-container>
@@ -87,10 +89,24 @@
                         }
 
                         @else {
-                        <button matIconButton (click)="deleteStatus(element.id)" aria-label="delete">
+
+                        @if ((element.id >= -1) && (element.id <= 3)) { 
+                            
+                            <button matIconButton
+                            (click)="deleteStatus(element.id)" aria-label="delete" disabled>
                             <mat-icon>delete</mat-icon>
-                        </button>
+                            </button>
+
+                            }
+
+                        @else {
+                            <button matIconButton
+                            (click)="deleteStatus(element.id)" aria-label="delete">
+                            <mat-icon>delete</mat-icon>
+                            </button>
                         }
+
+                            }
 
                     </td>
                 </ng-container>
