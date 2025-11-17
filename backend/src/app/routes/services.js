@@ -363,9 +363,11 @@ module.exports = (app) => {
                 `SELECT
                     count(ei.tracking_number) AS services_count
                 FROM
-                    exportaciones_importaciones ei
+                    exportaciones_importaciones ei,
+                    paquetes p
                 WHERE
-                    ei.status_id < 3
+                    ei.tracking_number = p.tracking_number,
+                    AND ei.status_id < 3
                     AND ei.documento_id = ?;`,
                 [req.body.documento_id]);
 
@@ -407,9 +409,11 @@ module.exports = (app) => {
                 `SELECT
                     count(ei.tracking_number) AS services_count
                 FROM
-                    exportaciones_importaciones ei
+                    exportaciones_importaciones ei,
+                    paquetes p
                 WHERE
-                    ei.status_id < 3;`);
+                    ei.tracking_number = p.tracking_number
+                    AND ei.status_id < 3;`);
 
             if (data != "") {
                 res.json({
