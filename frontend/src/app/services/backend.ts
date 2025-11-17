@@ -368,7 +368,7 @@ export class BackendService {
 
     switch (country) {
       case 'BE':
-        return this.http.post<any>(`${J_DOMAIN}/service-register`, body, { headers }).
+        return this.http.post<any>(`${C_DOMAIN}/api/registrarPaquetes`, body, { headers }).
           pipe(
             timeout(TIMEOUT), // 1 seconds
             catchError((error) => {
@@ -445,10 +445,10 @@ export class BackendService {
   //
   ///////////////////////
 
-  getTransports() {
+  getTransports_BE() {
     let headers = this.getHeaders();
 
-    return this.http.get<any>(`${V_DOMAIN}/SAT/API/ListadoTransportes.php`, { headers }).
+    return this.http.get<any>(`${E_DOMAIN}/sat/api/listado_transportes.php`, { headers }).
       pipe(
         timeout(TIMEOUT), // 1 seconds
         catchError((error) => {
@@ -459,10 +459,10 @@ export class BackendService {
 
   }
 
-  getTransportsBE() {
+  getTransports_FR() {
     let headers = this.getHeaders();
 
-    return this.http.get<any>(`${E_DOMAIN}/sat/api/listado_transportes.php`, { headers }).
+    return this.http.get<any>(`${V_DOMAIN}/SAT/API/ListadoTransportes.php`, { headers }).
       pipe(
         timeout(TIMEOUT), // 1 seconds
         catchError((error) => {

@@ -355,7 +355,7 @@ export class PackageViewComponent {
 
     }
 
-    this.backend.getTransports().subscribe({
+    this.backend.getTransports_FR().subscribe({
 
       next: x => {
         //console.log(`Transports: ${JSON.stringify(x)}`);
@@ -372,21 +372,43 @@ export class PackageViewComponent {
       },
 
       error: err => {
-        this.timeout.set(true);
 
-        this.backend.getTransportsFallback().subscribe({
+        this.backend.getTransports_BE().subscribe({
+
           next: x => {
+            //console.log(`Transports: ${JSON.stringify(x)}`);
 
-            if (x.data != null) {
-              let body = x.data;
-              this.status.updateTransportAPI(body);
+            if (x != null) {
+              //console.log(x);
+              this.status.updateTransportAPI(x);
+              this.backend.updateTransportsFallback(x).subscribe();
 
+            } else {
+              console.log("ERROR! Mode of transport couldn't be retrieved");
             }
 
-            console.log(err.message + " while requesting transport API");
-
           },
-          error: err => err
+
+          error: err => {
+            this.timeout.set(true);
+
+            this.backend.getTransportsFallback().subscribe({
+              next: x => {
+
+                if (x.data != null) {
+                  let body = x.data;
+                  this.status.updateTransportAPI(body);
+
+                }
+
+                console.log(err.message + " while requesting transport API");
+
+              },
+              error: err => err
+            });
+
+          }
+
         });
 
       }
