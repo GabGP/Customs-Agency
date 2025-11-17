@@ -652,7 +652,7 @@ export class PackageViewComponent {
   // Submit Packages for Verification
 
   submitPackagesForVerification() {
-    const CUSTOMS_ID = "522165433216";
+    const CUSTOMS_ID = "2147483647";
     const COUNTRY = (this.service_type == 0) ? this.country_origin : this.country_destination;
 
     var message = {
