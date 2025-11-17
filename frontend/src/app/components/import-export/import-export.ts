@@ -73,11 +73,13 @@ export class ImportExportComponent {
           switch (x.status) {
             case 1:
               console.log("ERROR! Services couldn't be retrieved");
+              this.status.clearServicesTable();
               //console.log(x);
               break;
 
             case 2:
               //console.log(x); // No services
+              this.status.clearServicesTable();
               break;
 
             default:
@@ -105,16 +107,18 @@ export class ImportExportComponent {
             let documentID = x.data[0].documento_id;
 
             this.backend.getServicesSummary(documentID).subscribe(x => {
-              //console.log(`States: ${JSON.stringify(x)}`);
+              // console.log(`States: ${JSON.stringify(x)}`);
 
               switch (x.status) {
                 case 1:
                   console.log("ERROR! Services couldn't be retrieved");
+                  this.status.clearServicesTable();
                   //console.log(x);
                   break;
 
                 case 2:
                   //console.log(x); // No services
+                  this.status.clearServicesTable();
                   break;
 
                 default:

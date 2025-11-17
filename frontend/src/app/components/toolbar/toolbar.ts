@@ -69,6 +69,7 @@ export class ToolbarComponent {
     this.status.clearCountriesTable();
     this.status.clearCurrPackagesTable();
     this.status.clearCurrServiceTable();
+    this.status.clearServicesTable();
     this.status.clearStatesTable();
     this.status.resetAdminView();
     this.status.resetUserRole();
