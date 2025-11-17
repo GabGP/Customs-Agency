@@ -13,7 +13,7 @@ const E_DOMAIN = "http://26.197.237.32"
 const D_DOMAIN = "http://26.219.226.168"
 
 const EC_DOMAIN = "http://26.64.77.17:80"
-const F_DOMAIN = "http://26.64.77.17:80"
+const F_DOMAIN = "http://26.17.225.161"
 
 const TIMEOUT = 1000 // ms
 
@@ -672,7 +672,7 @@ export class BackendService {
 
     switch (country) {
       case 'BE':
-        return this.http.post<any>(`${EC_DOMAIN}/PROYECTO/api/agencia_paquete.php`, body, { headers }).
+        return this.http.post<any>(`${F_DOMAIN}/ProyectoCC6/Api/recibir_paquete.php`, body, { headers }).
           pipe(
             timeout(TIMEOUT), // 1 seconds
             catchError((error) => {
