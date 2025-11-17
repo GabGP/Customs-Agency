@@ -1,9 +1,9 @@
 @if (!isAuthenticated()) {
-    {{this.goTo('usr/login')}}
+{{this.goTo('usr/login')}}
 }
 
 @if (!adminView()) {
-    {{this.goTo('menu')}}
+{{this.goTo('menu')}}
 }
 
 <div id="countries">
@@ -26,13 +26,21 @@
                     <th mat-header-cell *matHeaderCellDef> Code (ISO) </th>
                     <td mat-cell *matCellDef="let element">
 
-                        @if (onEditMode && countryToEdit == element.id) {
-                        <mat-form-field appearance="outline" class="code-iso-field">
+                        @if ((element.id >= 1) && (element.id <= 21)) { 
+                            {{element.codigo_iso}} 
+                        } 
+                        @else { 
+                            @if (onEditMode
+                            && countryToEdit==element.id) { 
+                                <mat-form-field appearance="outline" class="code-iso-field">
                             <input matInput [(ngModel)]="iso_code" placeholder="{{element.codigo_iso}}">
-                        </mat-form-field>
-                        }
+                            </mat-form-field>
+                            }
 
-                        @else { {{element.codigo_iso}} }
+                            @else { {{element.codigo_iso}} }
+
+                            }
+
 
                     </td>
                 </ng-container>
@@ -87,10 +95,21 @@
                         }
 
                         @else {
-                        <button matIconButton (click)="deleteCountry(element.id)" aria-label="delete">
+                        @if ((element.id >= 1) && (element.id <= 21)) { <button matIconButton
+                            (click)="deleteCountry(element.id)" aria-label="delete" disabled>
                             <mat-icon>delete</mat-icon>
-                        </button>
-                        }
+                            </button>
+
+                            }
+                            @else {
+
+                            <button matIconButton (click)="deleteCountry(element.id)" aria-label="delete">
+                                <mat-icon>delete</mat-icon>
+                            </button>
+
+                            }
+
+                            }
 
                     </td>
                 </ng-container>
