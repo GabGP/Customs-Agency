@@ -505,11 +505,13 @@ module.exports = (app) => {
             data.forEach(element => {
                 var newJSON = {
                     tracking_number: element.tracking_number,
+                    blanding: element.blanding,
                     packages_count: Number(element.packages_count),
                     service_type: element.exp_imp,
                     pais_origen: element.pais_origen,
                     pais_destino: element.pais_destino,
-                    status: element.status
+                    status: element.status,
+                    time: element.time
                 }
                 newData.push(newJSON);
             });
@@ -576,11 +578,13 @@ module.exports = (app) => {
             data.forEach(element => {
                 var newJSON = {
                     tracking_number: element.tracking_number,
+                    blanding: element.blanding,
                     packages_count: Number(element.packages_count),
                     service_type: element.exp_imp,
                     pais_origen: element.pais_origen,
                     pais_destino: element.pais_destino,
-                    status: element.status
+                    status: element.status,
+                    time: element.time
                 }
                 newData.push(newJSON);
             });

@@ -43,7 +43,7 @@ export class ImportExportComponent {
   deletedPackagesCount = signal(0);
 
   // Table Attributes
-  displayedColumns = ['tracking', 'type', 'origin', 'destination', 'packages', 'status'];
+  displayedColumns = ['blanding', 'type', 'origin', 'destination', 'packages', 'status'];
 
   goTo(route: string) {
     this.router.navigateByUrl(route);
@@ -68,7 +68,7 @@ export class ImportExportComponent {
       if (this.adminView()) {
 
         this.backend.getServicesSummaryAdmin().subscribe(x => {
-          //console.log(`States: ${JSON.stringify(x)}`);
+          // console.log(`Services: ${JSON.stringify(x)}`);
 
           switch (x.status) {
             case 1:
