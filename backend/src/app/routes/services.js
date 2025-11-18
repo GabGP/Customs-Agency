@@ -78,10 +78,34 @@ module.exports = (app) => {
 
                     if (currPackage.precio_cont_usd > 0 && currPackage.precio_cont_usd <= 9999999999.99) {
 
-                        await connection.query(
-                            "UPDATE paquetes SET descripcion = ?, unidades = ?, peso_kg = ?, volumen_m3 = ?, precio_cont_usd = ?, categoria = ? WHERE id = ? AND tracking_number = ?;",
-                            [currPackage.descripcion, currPackage.unidades, currPackage.peso_kg, currPackage.volumen_m3, currPackage.precio_cont_usd, currPackage.categoria, currPackage.paquete_id, currPackage.tracking_number]
-                        );
+                        if (currPackage.volumen_m3 > 0 && currPackage.volumen_m3 <= 999999999) {
+
+                            if (currPackage.peso_kg > 0 && currPackage.peso_kg <= 999999999) {
+
+                                if (currPackage.unidades > 0 && currPackage.unidades <= 999999999) {
+
+                                    await connection.query(
+                                        "UPDATE paquetes SET descripcion = ?, unidades = ?, peso_kg = ?, volumen_m3 = ?, precio_cont_usd = ?, categoria = ? WHERE id = ? AND tracking_number = ?;",
+                                        [currPackage.descripcion, currPackage.unidades, currPackage.peso_kg, currPackage.volumen_m3, currPackage.precio_cont_usd, currPackage.categoria, currPackage.paquete_id, currPackage.tracking_number]
+                                    );
+
+                                } else {
+
+                                    errorMessage = { error: true, message: `The amount of units for ${currPackage.descripcion} is out of range: 0-999,999,999` }
+
+                                }
+
+                            } else {
+
+                                errorMessage = { error: true, message: `The weight for ${currPackage.descripcion} is out of range: 0-999,999,999` }
+
+                            }
+
+                        } else {
+
+                            errorMessage = { error: true, message: `The volume for ${currPackage.descripcion} is out of range: 0-999,999,999` }
+
+                        }
 
                     } else {
 
@@ -93,10 +117,34 @@ module.exports = (app) => {
 
                     if (currPackage.precio_cont_usd > 0 && currPackage.precio_cont_usd <= 9999999999.99) {
 
-                        await connection.query(
-                            "INSERT INTO paquetes (tracking_number, descripcion, fecha_carga_sistema, unidades, peso_kg, volumen_m3, precio_cont_usd, categoria) VALUES (?, ?, DATE_FORMAT(NOW(),'%Y%m%d'), ?, ?, ?, ?, ?);",
-                            [currPackage.tracking_number, currPackage.descripcion, currPackage.unidades, currPackage.peso_kg, currPackage.volumen_m3, currPackage.precio_cont_usd, currPackage.categoria]
-                        );
+                        if (currPackage.volumen_m3 > 0 && currPackage.volumen_m3 <= 999999999) {
+
+                            if (currPackage.peso_kg > 0 && currPackage.peso_kg <= 999999999) {
+
+                                if (currPackage.unidades > 0 && currPackage.unidades <= 999999999) {
+
+                                    await connection.query(
+                                        "INSERT INTO paquetes (tracking_number, descripcion, fecha_carga_sistema, unidades, peso_kg, volumen_m3, precio_cont_usd, categoria) VALUES (?, ?, DATE_FORMAT(NOW(),'%Y%m%d'), ?, ?, ?, ?, ?);",
+                                        [currPackage.tracking_number, currPackage.descripcion, currPackage.unidades, currPackage.peso_kg, currPackage.volumen_m3, currPackage.precio_cont_usd, currPackage.categoria]
+                                    );
+
+                                } else {
+
+                                    errorMessage = { error: true, message: `The amount of units for ${currPackage.descripcion} is out of range: 0-999,999,999` }
+
+                                }
+
+                            } else {
+
+                                errorMessage = { error: true, message: `The weight for ${currPackage.descripcion} is out of range: 0-999,999,999` }
+
+                            }
+
+                        } else {
+
+                            errorMessage = { error: true, message: `The volume for ${currPackage.descripcion} is out of range: 0-999,999,999` }
+
+                        }
 
                     } else {
 
@@ -143,20 +191,20 @@ module.exports = (app) => {
 
                 await connection.query("ROLLBACK;");
 
-            res.json({
-                status: 1,
-                message: errorMessage.message
-            });
+                res.json({
+                    status: 1,
+                    message: errorMessage.message
+                });
 
-                
+
             } else {
-                
+
                 await connection.query("COMMIT;");
 
-            res.json({
-                status: 0,
-                message: "Transaction succesfully done!"
-            });
+                res.json({
+                    status: 0,
+                    message: "Transaction succesfully done!"
+                });
 
             }
 
