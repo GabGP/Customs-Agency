@@ -145,7 +145,7 @@ module.exports = (app) => {
 
             await connection.query(
                 "INSERT INTO logs_duca_submition (origin_ip, destination_ip, action, type, message) VALUES (?, ?, ?, ?, ?);",
-                [req.body.destination, req.body.destination, req.body.action, req.body.type, req.body.message]
+                [req.body.origin, req.body.destination, req.body.action, req.body.type, req.body.message]
             );
 
             res.json({
@@ -212,7 +212,7 @@ module.exports = (app) => {
 
             await connection.query(
                 "INSERT INTO logs_payment (origin_ip, destination_ip, description, message) VALUES (?, ?, ?, ?, ?);",
-                [req.body.destination, req.body.destination, req.body.action, req.body.type, req.body.message]
+                [req.body.origin, req.body.destination, req.body.action, req.body.type, req.body.message]
             );
 
             res.json({
