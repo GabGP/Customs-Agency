@@ -211,7 +211,7 @@ module.exports = (app) => {
             connection = await pool.getConnection();
 
             await connection.query(
-                "INSERT INTO logs_payment (origin_ip, destination_ip, description, message) VALUES (?, ?, ?, ?, ?);",
+                "INSERT INTO logs_payment (origin_ip, destination_ip, action, type, message) VALUES (?, ?, ?, ?, ?);",
                 [req.body.origin, req.body.destination, req.body.action, req.body.type, req.body.message]
             );
 
