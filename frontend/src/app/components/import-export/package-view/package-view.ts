@@ -867,7 +867,7 @@ export class PackageViewComponent {
 
     if (this.toPay() >= 0) {
 
-      if ((this.amount > 0) && (this.amount <= 9999999.99)) {
+      if ((this.amount > 0) && (this.amount <= 9999999999.99)) {
 
         this.backend.payDUCA(this.duca_id(), this.amount, this.receiptNumber, COUNTRY).subscribe({
           next: x => {
@@ -926,7 +926,7 @@ export class PackageViewComponent {
 
       } else {
 
-        this.openSnackbar("The amount is out of range: 0.00-9,999,999.99");
+        this.openSnackbar("The amount is out of range: 0.00-0.00-9,999,999,999.99");
       }
 
     } else {
