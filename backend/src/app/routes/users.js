@@ -231,11 +231,11 @@ module.exports = (app) => {
                 const currService = services[index];
 
                 await connection.query("DELETE FROM paquetes WHERE tracking_number = ?",
-                [currService.tracking_number]);
+                    [currService.tracking_number]);
 
                 await connection.query("DELETE FROM exportaciones_importaciones WHERE tracking_number = ?",
-                [currService.tracking_number]);
-                
+                    [currService.tracking_number]);
+
             }
 
             await connection.query("DELETE FROM usuarios WHERE id = ?",
@@ -264,4 +264,44 @@ module.exports = (app) => {
         }
 
     });
+
+    // CHECKS IF THE USER IS REGISTERED
+    app.post("/user-verification", async (req, res) => {
+        let connection = null;
+
+        try {
+            connection = await pool.getConnection();
+            const data = await connection.query(`SELECT id, nombre, apellido, pais, documento_id, telefono, correo, rol
+                                                FROM usuarios
+                                                WHERE documento_id = ?`,
+                [req.body.DUI]
+            );
+
+            if (data != "") {
+                res.json({
+                    status: 1,
+                    message: "This DUI is associated with a customer!"
+                });
+
+            } else {
+                res.json({
+                    status: 2,
+                    message: "This DUI is not assocated with a customer."
+                });
+            }
+
+        } catch (error) {
+            res.json({
+                status: 0,
+                message: `${error}`
+            });
+
+        } finally {
+            if (connection) {
+                connection.release();
+            }
+        }
+
+    });
+
 }
