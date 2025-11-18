@@ -93,14 +93,14 @@ module.exports = (app) => {
 
                 res.json({
                     status: 0,
-                    message: "Transaction succesfully done!"
+                    message: "This service has been successfully registered!"
                 });
 
                 await connection.query(
                     "INSERT INTO logs_registration (origin_ip, destination_ip, action, type, message) VALUES (?, ?, ?, ?, ?);",
                     [req.headers.host, req.headers.origin, "Registration", "Response", {
                         status: 0,
-                        message: "Transaction succesfully done!"
+                        message: "This service has been successfully registered!"
                     }]
                 );
 
