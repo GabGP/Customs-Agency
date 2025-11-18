@@ -59,6 +59,8 @@ module.exports = (app) => {
     app.post("/service-update", async (req, res) => {
         let connection = null;
 
+        errorMessage = { error: false, message: "" };
+
         try {
             packages = req.body.paquetes
             deletedPackages = req.body.paquetes_eliminados
@@ -74,17 +76,33 @@ module.exports = (app) => {
 
                 if (currPackage.paquete_id != undefined) {
 
-                    await connection.query(
-                        "UPDATE paquetes SET descripcion = ?, unidades = ?, peso_kg = ?, volumen_m3 = ?, precio_cont_usd = ?, categoria = ? WHERE id = ? AND tracking_number = ?;",
-                        [currPackage.descripcion, currPackage.unidades, currPackage.peso_kg, currPackage.volumen_m3, currPackage.precio_cont_usd, currPackage.categoria, currPackage.paquete_id, currPackage.tracking_number]
-                    );
+                    if (currPackage.precio_cont_usd > 0 && currPackage.precio_cont_usd <= 9999999999.99) {
+
+                        await connection.query(
+                            "UPDATE paquetes SET descripcion = ?, unidades = ?, peso_kg = ?, volumen_m3 = ?, precio_cont_usd = ?, categoria = ? WHERE id = ? AND tracking_number = ?;",
+                            [currPackage.descripcion, currPackage.unidades, currPackage.peso_kg, currPackage.volumen_m3, currPackage.precio_cont_usd, currPackage.categoria, currPackage.paquete_id, currPackage.tracking_number]
+                        );
+
+                    } else {
+
+                        errorMessage = { error: true, message: `The content price for ${currPackage.descripcion} is out of range: 0.00-9,999,999,999.99` }
+
+                    }
 
                 } else {
 
-                    await connection.query(
-                        "INSERT INTO paquetes (tracking_number, descripcion, fecha_carga_sistema, unidades, peso_kg, volumen_m3, precio_cont_usd, categoria) VALUES (?, ?, DATE_FORMAT(NOW(),'%Y%m%d'), ?, ?, ?, ?, ?);",
-                        [currPackage.tracking_number, currPackage.descripcion, currPackage.unidades, currPackage.peso_kg, currPackage.volumen_m3, currPackage.precio_cont_usd, currPackage.categoria]
-                    );
+                    if (currPackage.precio_cont_usd > 0 && currPackage.precio_cont_usd <= 9999999999.99) {
+
+                        await connection.query(
+                            "INSERT INTO paquetes (tracking_number, descripcion, fecha_carga_sistema, unidades, peso_kg, volumen_m3, precio_cont_usd, categoria) VALUES (?, ?, DATE_FORMAT(NOW(),'%Y%m%d'), ?, ?, ?, ?, ?);",
+                            [currPackage.tracking_number, currPackage.descripcion, currPackage.unidades, currPackage.peso_kg, currPackage.volumen_m3, currPackage.precio_cont_usd, currPackage.categoria]
+                        );
+
+                    } else {
+
+                        errorMessage = { error: true, message: `The content price for ${currPackage.descripcion} is out of range: 0.00-9,999,999,999.99` }
+
+                    }
 
                 }
 
@@ -121,12 +139,26 @@ module.exports = (app) => {
 
             }
 
-            await connection.query("COMMIT;");
+            if (errorMessage.error == true) {
+
+                await connection.query("ROLLBACK;");
+
+            res.json({
+                status: 1,
+                message: errorMessage.message
+            });
+
+                
+            } else {
+                
+                await connection.query("COMMIT;");
 
             res.json({
                 status: 0,
                 message: "Transaction succesfully done!"
             });
+
+            }
 
         } catch (error) {
             connection = await pool.getConnection();
