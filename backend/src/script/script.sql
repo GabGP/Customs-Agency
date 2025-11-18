@@ -215,7 +215,7 @@ CREATE TABLE logs_duca_submition
 	PRIMARY KEY (log_id)
 );
 
-CREATE TABLE logs_payments
+CREATE TABLE logs_payment
 (
 	log_id int NOT NULL AUTO_INCREMENT,
 	origin_ip varchar(32) NOT NULL,

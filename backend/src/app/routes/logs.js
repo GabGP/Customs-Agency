@@ -101,7 +101,7 @@ module.exports = (app) => {
     });
 
     // GET VERIFICATION LOGS
-    app.post("/logs-verification", async (req, res) => {
+    app.post("/logs-verification-get", async (req, res) => {
         let connection = null;
 
         try {
@@ -137,7 +137,7 @@ module.exports = (app) => {
     });
 
     // NEW DUCA SUBMITION LOG
-    app.post("/logs-submition", async (req, res) => {
+    app.post("/logs-duca-submition", async (req, res) => {
         let connection = null;
 
         try {
@@ -168,7 +168,7 @@ module.exports = (app) => {
     });
 
     // GET DUCA SUBMITION LOGS
-    app.post("/logs-submition-get", async (req, res) => {
+    app.post("/logs-duca-submition-get", async (req, res) => {
         let connection = null;
 
         try {
