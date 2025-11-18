@@ -5,6 +5,7 @@ module.exports = (app) => {
     // REGISTER SERVICE
     app.post("/service-register", async (req, res) => {
         let connection = null;
+        errorMessage = { error: false, message: "" };
 
         try {
             service = req.body.servicio
@@ -24,19 +25,65 @@ module.exports = (app) => {
             for (let index = 0; index < packages.length; index++) {
                 const currPackage = packages[index];
 
-                await connection.query(
-                    "INSERT INTO paquetes (tracking_number, descripcion, fecha_carga_sistema, unidades, peso_kg, volumen_m3, precio_cont_usd, categoria) VALUES (?, ?, DATE_FORMAT(NOW(),'%Y%m%d'), ?, ?, ?, ?, ?);",
-                    [currPackage.tracking_number, currPackage.descripcion, currPackage.unidades, currPackage.peso_kg, currPackage.volumen_m3, currPackage.precio_cont_usd, currPackage.categoria]
-                );
+                if (currPackage.precio_cont_usd > 0 && currPackage.precio_cont_usd <= 9999999999.99) {
+
+                    if (currPackage.volumen_m3 > 0 && currPackage.volumen_m3 <= 999999999) {
+
+                        if (currPackage.peso_kg > 0 && currPackage.peso_kg <= 999999999) {
+
+                            if (currPackage.unidades > 0 && currPackage.unidades <= 999999999) {
+
+                                await connection.query(
+                                    "INSERT INTO paquetes (tracking_number, descripcion, fecha_carga_sistema, unidades, peso_kg, volumen_m3, precio_cont_usd, categoria) VALUES (?, ?, DATE_FORMAT(NOW(),'%Y%m%d'), ?, ?, ?, ?, ?);",
+                                    [currPackage.tracking_number, currPackage.descripcion, currPackage.unidades, currPackage.peso_kg, currPackage.volumen_m3, currPackage.precio_cont_usd, currPackage.categoria]
+                                );
+
+                            } else {
+
+                                errorMessage = { error: true, message: `The amount of units for ${currPackage.descripcion} is out of range: 0-999,999,999` }
+
+                            }
+
+                        } else {
+
+                            errorMessage = { error: true, message: `The weight for ${currPackage.descripcion} is out of range: 0-999,999,999` }
+
+                        }
+
+                    } else {
+
+                        errorMessage = { error: true, message: `The volume for ${currPackage.descripcion} is out of range: 0-999,999,999` }
+
+                    }
+
+                } else {
+
+                    errorMessage = { error: true, message: `The content price for ${currPackage.descripcion} is out of range: 0.00-9,999,999,999.99` }
+
+                }
 
             }
 
-            await connection.query("COMMIT;");
+            if (errorMessage.error == true) {
 
-            res.json({
-                status: 0,
-                message: "Transaction succesfully done!"
-            });
+                await connection.query("ROLLBACK;");
+
+                res.json({
+                    status: 1,
+                    message: errorMessage.message
+                });
+
+
+            } else {
+
+                await connection.query("COMMIT;");
+
+                res.json({
+                    status: 0,
+                    message: "Transaction succesfully done!"
+                });
+
+            }
 
         } catch (error) {
             connection = await pool.getConnection();
@@ -195,7 +242,6 @@ module.exports = (app) => {
                     status: 1,
                     message: errorMessage.message
                 });
-
 
             } else {
 
