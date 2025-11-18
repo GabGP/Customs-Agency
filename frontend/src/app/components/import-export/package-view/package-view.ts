@@ -680,7 +680,8 @@ export class PackageViewComponent {
         "precio_cont_$": currPackage.precio_cont_usd,
         "categoria": currPackage.categoria,
         "tracking_number": this.currTrackingNumber,
-        "id": currPackage.paquete_id
+        "id": currPackage.paquete_id,
+        "documento_id": this.documentID
       }
 
       message.paquetes.push(currContent);
