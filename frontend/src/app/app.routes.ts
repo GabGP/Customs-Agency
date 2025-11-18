@@ -11,6 +11,7 @@ import { PackageViewComponent } from './components/import-export/package-view/pa
 import { PackageDeletedComponent } from './components/import-export/package-deleted/package-deleted';
 import { TaxesComponent } from './components/taxes/taxes';
 import { PricingComponent } from './components/pricing/pricing';
+import { LogsComponent } from './components/logs/logs';
 
 export const routes: Routes = [
     { path: '', pathMatch: 'full', redirectTo: 'usr/login' }, // Add the landing page later
@@ -25,5 +26,6 @@ export const routes: Routes = [
     { path: 'services/register', component: PackageRegistrationComponent},
     { path: 'services/view', component: PackageViewComponent},
     { path: 'services/packages-deleted', component: PackageDeletedComponent},
-    { path: 'status', component: StatusComponent }
+    { path: 'status', component: StatusComponent },
+    { path: 'logs', component: LogsComponent }
 ];

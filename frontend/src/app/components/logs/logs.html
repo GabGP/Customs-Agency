@@ -1,0 +1,82 @@
+@if (!isAuthenticated()) {
+{{this.goTo('usr/login')}}
+}
+
+@if (!adminView()) {
+{{this.goTo('menu')}}
+}
+
+<div id="logs">
+
+    <div class="title">
+        Logs
+        <hr>
+    </div>
+
+    <mat-card appearance="outlined" class="overview-viewport">
+
+        <mat-card appearance="outlined" class="overview-card">
+            <mat-card-header>
+                <mat-card-title>Logs for Registration</mat-card-title>
+                <mat-card-subtitle>
+                    Logs for the registration process can be seen here.
+                </mat-card-subtitle>
+            </mat-card-header>
+
+            <mat-card-footer>
+
+            </mat-card-footer>
+
+        </mat-card>
+
+        <mat-card appearance="outlined" class="overview-card">
+            <mat-card-header>
+                <mat-card-title>Logs for Verification</mat-card-title>
+                <mat-card-subtitle>
+                    Logs for the verification process can be seen here.
+                </mat-card-subtitle>
+            </mat-card-header>
+
+            <mat-card-footer>
+
+            </mat-card-footer>
+
+        </mat-card>
+
+        <mat-card appearance="outlined" class="overview-card">
+            <mat-card-header>
+                <mat-card-title>Logs for DUCA Submition</mat-card-title>
+                <mat-card-subtitle>
+                    Logs for the DUCA submition process can be seen here.
+                </mat-card-subtitle>
+            </mat-card-header>
+
+            <mat-card-footer>
+
+            </mat-card-footer>
+
+        </mat-card>
+
+        <mat-card appearance="outlined" class="overview-card">
+            <mat-card-header>
+                <mat-card-title>Logs for Payments</mat-card-title>
+                <mat-card-subtitle>
+                    Logs for the payment process can be seen here.
+                </mat-card-subtitle>
+            </mat-card-header>
+
+            <mat-card-footer>
+
+            </mat-card-footer>
+
+        </mat-card>
+
+    </mat-card>
+
+    <mat-card appearance="outlined" class="bottom-card">
+
+        <p class="cancel" (click)="goTo('menu')">Go Back</p>
+
+    </mat-card>
+
+</div>
