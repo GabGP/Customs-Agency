@@ -31,7 +31,7 @@ import { MatTooltip } from "@angular/material/tooltip";
     MatCardModule,
     MatExpansionModule,
     MatTooltip
-],
+  ],
   templateUrl: './package-registration.html',
   styleUrl: './package-registration.scss'
 })
@@ -355,25 +355,50 @@ export class PackageRegistrationComponent {
                 "status_id": status_id
               }
 
-              const COUNTRY = (this.service_type == 0) ? this.country_origin : this.country_destination;
+              if (this.localMode() == false) {
 
-              this.backend.addService(service, this.packages, COUNTRY).subscribe({
-                next: x => {
-                  if (x.message != undefined) {
-                    this.openSnackbar(x.message);
-                  } else if (x.mensaje != undefined) {
-                    this.openSnackbar(x.mensaje);
-                  } else {
-                    this.openSnackbar(JSON.stringify(x))
-                  }
+                const COUNTRY_PROCESSING = (this.service_type == 0) ? this.country_origin : this.country_destination;
 
-                  if ((x.status == 0) || (x.status == 200)) {
-                    this.goTo("services");
-                  }
+                this.backend.addService(service, this.packages, COUNTRY_PROCESSING).subscribe({
+                  next: x => {
+                    if (x.message != undefined) {
+                      this.openSnackbar(x.message);
+                    } else if (x.mensaje != undefined) {
+                      this.openSnackbar(x.mensaje);
+                    } else {
+                      this.openSnackbar(JSON.stringify(x))
+                    }
 
-                },
-                error: err => this.openSnackbar(err)
-              });
+                    if ((x.status == 0) || (x.status == 200)) {
+                      this.goTo("services");
+                    }
+
+                  },
+                  error: err => this.openSnackbar(err)
+                });
+
+              } else {
+                const COUNTRY_PROCESSING = 'FR'
+
+                this.backend.addService(service, this.packages, COUNTRY_PROCESSING).subscribe({
+                  next: x => {
+                    if (x.message != undefined) {
+                      this.openSnackbar(x.message);
+                    } else if (x.mensaje != undefined) {
+                      this.openSnackbar(x.mensaje);
+                    } else {
+                      this.openSnackbar(JSON.stringify(x))
+                    }
+
+                    if ((x.status == 0) || (x.status == 200)) {
+                      this.goTo("services");
+                    }
+
+                  },
+                  error: err => this.openSnackbar(err)
+                });
+
+              }
 
             }
 
