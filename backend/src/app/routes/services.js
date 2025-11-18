@@ -477,11 +477,13 @@ module.exports = (app) => {
             const data = await connection.query(
                 `SELECT
                     ei.tracking_number ,
+                    ei.blanding ,
                     count(p.id) AS packages_count,
                     ei.exp_imp ,
                     ei.pais_origen,
                     ei.pais_destino ,
-                    sie.descripcion AS status
+                    sie.descripcion AS status ,
+                    ei.time
                 FROM
                     exportaciones_importaciones ei,
                     paquetes p,
@@ -493,7 +495,8 @@ module.exports = (app) => {
                 GROUP BY
                     ei.tracking_number
                 ORDER BY
-                    sie.descripcion DESC;`,
+                    sie.descripcion DESC,
+                    ei.time DESC;`,
                 [req.body.documento_id]);
 
 
@@ -548,11 +551,13 @@ module.exports = (app) => {
             const data = await connection.query(
                 `SELECT
                     ei.tracking_number ,
+                    ei.blanding ,
                     count(p.id) AS packages_count,
                     ei.exp_imp ,
                     ei.pais_origen,
                     ei.pais_destino ,
-                    sie.descripcion AS status
+                    sie.descripcion AS status ,
+                    ei.time
                 FROM
                     exportaciones_importaciones ei,
                     paquetes p,
@@ -563,7 +568,8 @@ module.exports = (app) => {
                 GROUP BY
                     ei.tracking_number
                 ORDER BY
-                    sie.descripcion DESC;`);
+                    sie.descripcion DESC, 
+                    ei.time DESC;`);
 
             var newData = [];
 
