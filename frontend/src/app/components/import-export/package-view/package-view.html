@@ -207,23 +207,23 @@
 
                         <mat-form-field class="input">
                             <mat-label>Units</mat-label>
-                            <input type="number" matInput [(ngModel)]="package.unidades" maxlength="24" name="units" />
+                            <input type="number" matInput [(ngModel)]="package.unidades" min="1" max="9999999" name="units" />
                         </mat-form-field>
 
                         <mat-form-field class="input">
                             <mat-label>Weight (kg)</mat-label>
-                            <input type="number" matInput [(ngModel)]="package.peso_kg" maxlength="24" name="weight" />
+                            <input type="number" matInput [(ngModel)]="package.peso_kg" min="1" max="9999999" name="weight" />
                         </mat-form-field>
 
                         <mat-form-field class="input">
                             <mat-label>Volume (m³)</mat-label>
-                            <input type="number" matInput [(ngModel)]="package.volumen_m3" maxlength="24"
+                            <input type="number" matInput [(ngModel)]="package.volumen_m3" min="1" max="9999999" maxlength="24"
                                 name="volume" />
                         </mat-form-field>
 
                         <mat-form-field class="input">
                             <mat-label>Content Price ($)</mat-label>
-                            <input type="number" matInput [(ngModel)]="package.precio_cont_usd" maxlength="24"
+                            <input type="number" matInput [(ngModel)]="package.precio_cont_usd" min="1" max="9999999"
                                 name="price" />
                         </mat-form-field>
 
