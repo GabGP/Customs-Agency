@@ -143,6 +143,11 @@ module.exports = (app) => {
 
             connection = await pool.getConnection();
 
+            await connection.query(
+                "INSERT INTO logs_verification (origin_ip, destination_ip, action, type, message) VALUES (?, ?, ?, ?, ?);",
+                [req.headers.origin, req.headers.host, "Service Update", "Request", req.body]
+            );
+
             await connection.query("ROLLBACK;");
             //await connection.query("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ;");
             await connection.query("START TRANSACTION;");
@@ -272,6 +277,14 @@ module.exports = (app) => {
                     message: errorMessage.message
                 });
 
+                await connection.query(
+                    "INSERT INTO logs_verification (origin_ip, destination_ip, action, type, message) VALUES (?, ?, ?, ?, ?);",
+                    [req.headers.host, req.headers.origin, "Service Update", "Response", {
+                        status: 1,
+                        message: errorMessage.message
+                    }]
+                );
+
             } else {
 
                 await connection.query("COMMIT;");
@@ -280,6 +293,14 @@ module.exports = (app) => {
                     status: 0,
                     message: "Transaction succesfully done!"
                 });
+
+                await connection.query(
+                    "INSERT INTO logs_verification (origin_ip, destination_ip, action, type, message) VALUES (?, ?, ?, ?, ?);",
+                    [req.headers.host, req.headers.origin, "Service Update", "Response", {
+                        status: 0,
+                        message: "Transaction succesfully done!"
+                    }]
+                );
 
             }
 
@@ -292,6 +313,14 @@ module.exports = (app) => {
                 message: `${error}`
             });
 
+            await connection.query(
+                "INSERT INTO logs_verification (origin_ip, destination_ip, action, type, message) VALUES (?, ?, ?, ?, ?);",
+                [req.headers.host, req.headers.origin, "Service Update", "Response", {
+                    status: 1,
+                    message: `${error}`
+                }]
+            );
+
         } finally {
             if (connection) {
                 connection.release();
@@ -300,8 +329,78 @@ module.exports = (app) => {
 
     });
 
-    // UPDATE SERVICE STATUS
+    // UPDATE SERVICE STATUS EXTERNAL
     app.post("/service-status-update", async (req, res) => {
+        let connection = null;
+
+        try {
+            connection = await pool.getConnection();
+
+            await connection.query(
+                "INSERT INTO logs_verification (origin_ip, destination_ip, action, type, message) VALUES (?, ?, ?, ?, ?);",
+                [req.headers.origin, req.headers.host, "Service Status Update", "Request", req.body]
+            );
+
+            if ((req.body.status_id == 0) || (req.body.status_id == 1)) {
+
+                await connection.query("UPDATE exportaciones_importaciones SET status_id = ? WHERE tracking_number = ?",
+                    [req.body.status_id, req.body.tracking_number]);
+
+                res.json({
+                    status: 0,
+                    message: "Status succesfully updated!"
+                });
+
+                await connection.query(
+                    "INSERT INTO logs_verification (origin_ip, destination_ip, action, type, message) VALUES (?, ?, ?, ?, ?);",
+                    [req.headers.host, req.headers.origin, "Service Status Update", "Response", {
+                        status: 0,
+                        message: "Status succesfully updated!"
+                    }]
+                );
+
+            } else {
+
+                res.json({
+                    status: 1,
+                    message: "Error: The status_id can only be changed to 0 or 1"
+                });
+
+                await connection.query(
+                    "INSERT INTO logs_verification (origin_ip, destination_ip, action, type, message) VALUES (?, ?, ?, ?, ?);",
+                    [req.headers.host, req.headers.origin, "Service Status Update", "Response", {
+                        status: 1,
+                        message: "Error: The status_id can only be changed to 0 or 1"
+                    }]
+                );
+
+            }
+
+
+        } catch (error) {
+            res.json({
+                status: 1,
+                message: `${error}`
+            });
+
+            await connection.query(
+                "INSERT INTO logs_verification (origin_ip, destination_ip, action, type, message) VALUES (?, ?, ?, ?, ?);",
+                [req.headers.host, req.headers.origin, "Service Status Update", "Response", {
+                    status: 1,
+                    message: `${error}`
+                }]
+            );
+
+        } finally {
+            if (connection) {
+                connection.release();
+            }
+        }
+
+    });
+
+    // UPDATE SERVICE STATUS LOCAL
+    app.post("/service-status-update-local", async (req, res) => {
         let connection = null;
 
         try {

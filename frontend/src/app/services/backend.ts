@@ -436,7 +436,7 @@ export class BackendService {
       "tracking_number": tracking_number
     };
 
-    return this.http.post<ImportExportResponse>(`${DOMAIN}/service-status-update`, body, { headers });
+    return this.http.post<ImportExportResponse>(`${DOMAIN}/service-status-update-local`, body, { headers });
   }
 
   ///////////////////////
