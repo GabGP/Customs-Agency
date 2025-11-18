@@ -176,3 +176,53 @@ CREATE TABLE transportes
 	Nombre varchar(10),
 	PRIMARY KEY (idTransporte)
 );
+
+-------------------------------------------------------------------------------------------
+
+CREATE TABLE logs_registration
+(
+	log_id int NOT NULL AUTO_INCREMENT,
+	origin_ip varchar(32) NOT NULL,
+	destination_ip varchar(32) NOT NULL,
+	action varchar(128) NOT NULL,
+	type varchar(128) NOT NULL,
+	time timestamp NOT NULL,
+	message text NOT NULL,
+	PRIMARY KEY (log_id)
+);
+
+CREATE TABLE logs_verification
+(
+	log_id int NOT NULL AUTO_INCREMENT,
+	origin_ip varchar(32) NOT NULL,
+	destination_ip varchar(32) NOT NULL,
+	action varchar(128) NOT NULL,
+	type varchar(128) NOT NULL,
+	time timestamp NOT NULL,
+	message text NOT NULL,
+	PRIMARY KEY (log_id)
+);
+
+CREATE TABLE logs_duca_submition
+(
+	log_id int NOT NULL AUTO_INCREMENT,
+	origin_ip varchar(32) NOT NULL,
+	destination_ip varchar(32) NOT NULL,
+	action varchar(128) NOT NULL,
+	type varchar(128) NOT NULL,
+	time timestamp NOT NULL,
+	message text NOT NULL,
+	PRIMARY KEY (log_id)
+);
+
+CREATE TABLE logs_payments
+(
+	log_id int NOT NULL AUTO_INCREMENT,
+	origin_ip varchar(32) NOT NULL,
+	destination_ip varchar(32) NOT NULL,
+	action varchar(128) NOT NULL,
+	type varchar(128) NOT NULL,
+	time timestamp NOT NULL,
+	message text NOT NULL,
+	PRIMARY KEY (log_id)
+);

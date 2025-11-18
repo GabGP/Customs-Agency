@@ -18,6 +18,11 @@ module.exports = (app) => {
             await connection.query("START TRANSACTION;");
 
             await connection.query(
+                "INSERT INTO logs_registration (origin_ip, destination_ip, action, type, message) VALUES (?, ?, ?, ?, ?);",
+                [req.headers.origin, req.headers.host, "Registration", "Request", req.body]
+            );
+
+            await connection.query(
                 "INSERT INTO exportaciones_importaciones (tracking_number, blanding, documento_id, exp_imp, transporte, pais_origen, pais_destino, status_id) VALUES (?, ?, ?, ?, ?, ?, ?, ?);",
                 [service.tracking_number, service.blanding, service.documento_id, service.exp_imp, service.transporte, service.pais_origen, service.pais_destino, service.status_id]
             );
@@ -73,6 +78,14 @@ module.exports = (app) => {
                     message: errorMessage.message
                 });
 
+                await connection.query(
+                    "INSERT INTO logs_registration (origin_ip, destination_ip, action, type, message) VALUES (?, ?, ?, ?, ?);",
+                    [req.headers.host, req.headers.origin, "Registration", "Response", {
+                        status: 1,
+                        message: errorMessage.message
+                    }]
+                );
+
 
             } else {
 
@@ -82,6 +95,14 @@ module.exports = (app) => {
                     status: 0,
                     message: "Transaction succesfully done!"
                 });
+
+                await connection.query(
+                    "INSERT INTO logs_registration (origin_ip, destination_ip, action, type, message) VALUES (?, ?, ?, ?, ?);",
+                    [req.headers.host, req.headers.origin, "Registration", "Response", {
+                        status: 0,
+                        message: "Transaction succesfully done!"
+                    }]
+                );
 
             }
 
@@ -93,6 +114,14 @@ module.exports = (app) => {
                 status: 1,
                 message: `${error}`
             });
+
+            await connection.query(
+                "INSERT INTO logs_registration (origin_ip, destination_ip, action, type, message) VALUES (?, ?, ?, ?, ?);",
+                [req.headers.host, req.headers.origin, "Registration", "Response", {
+                    status: 1,
+                    message: `${error}`
+                }]
+            );
 
         } finally {
             if (connection) {

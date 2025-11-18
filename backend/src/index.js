@@ -7,6 +7,7 @@ require("./app/routes/services")(app);
 require("./app/routes/service_status")(app);
 require("./app/routes/pricing")(app);
 require("./app/routes/fallback_tables")(app);
+require("./app/routes/logs")(app);
 
 
 const port = 3333;
