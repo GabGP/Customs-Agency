@@ -355,12 +355,22 @@ export class PackageRegistrationComponent {
                 "status_id": status_id
               }
 
+              let body = {
+                "servicio": service,
+                "paquetes": this.packages
+              };
+
               if (this.localMode() == false) {
 
                 const COUNTRY_PROCESSING = (this.service_type == 0) ? this.country_origin : this.country_destination;
 
                 this.backend.addService(service, this.packages, COUNTRY_PROCESSING).subscribe({
                   next: x => {
+                    if (COUNTRY_PROCESSING != "FR") {
+                      this.backend.logRegistration("Registration", "Request", JSON.stringify(body), COUNTRY_PROCESSING).subscribe();
+                      this.backend.logRegistration("Registration", "Response", x, COUNTRY_PROCESSING).subscribe();
+                    }
+
                     if (x.message != undefined) {
                       this.openSnackbar(x.message);
                     } else if (x.mensaje != undefined) {
@@ -374,7 +384,11 @@ export class PackageRegistrationComponent {
                     }
 
                   },
-                  error: err => this.openSnackbar(err)
+                  error: err => { 
+                    this.openSnackbar(err)
+                    this.backend.logRegistration("Registration", "Request", JSON.stringify(body), COUNTRY_PROCESSING).subscribe();
+                    this.backend.logRegistration("Registration", "Response", err, COUNTRY_PROCESSING).subscribe();
+                  }
                 });
 
               } else {

@@ -11,7 +11,7 @@ module.exports = (app) => {
 
             await connection.query(
                 "INSERT INTO logs_registration (origin_ip, destination_ip, action, type, message) VALUES (?, ?, ?, ?, ?);",
-                [req.body.destination, req.body.destination, req.body.action, req.body.type, req.body.message]
+                [req.body.origin, req.body.destination, req.body.action, req.body.type, req.body.message]
             );
 
             res.json({
