@@ -15,6 +15,7 @@ import { LocalService } from '../../../services/local';
 import { MatCardModule } from '@angular/material/card';
 import { MatExpansionModule } from '@angular/material/expansion'
 import Randomstring from 'randomstring';
+import { MatTooltip } from "@angular/material/tooltip";
 
 @Component({
   selector: 'app-package-registration',
@@ -28,8 +29,9 @@ import Randomstring from 'randomstring';
     MatOptionModule,
     MatSelectModule,
     MatCardModule,
-    MatExpansionModule
-  ],
+    MatExpansionModule,
+    MatTooltip
+],
   templateUrl: './package-registration.html',
   styleUrl: './package-registration.scss'
 })
@@ -44,6 +46,7 @@ export class PackageRegistrationComponent {
   countries = computed(() => this.status.status().countries);
   transportAPI = computed(() => this.status.status().transportAPI);
   categoriesAPI = computed(() => this.status.status().categoriesAPI);
+  localMode = signal(false);
 
   goTo(route: string) {
     this.router.navigateByUrl(route);
@@ -239,6 +242,12 @@ export class PackageRegistrationComponent {
     const json = JSON.parse(jsonString);
 
     return json.user_id != undefined ? json.user_id.valueOf() : 0;
+  }
+
+  // Change Local Mode
+
+  changeLocalMode() {
+    this.localMode.set(!this.localMode());
   }
 
   // Packages

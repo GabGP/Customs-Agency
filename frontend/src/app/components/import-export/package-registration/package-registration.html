@@ -9,6 +9,19 @@
         <hr>
     </div>
 
+    <div class="local-mode-message">
+        <p> <b>Normal Processing:</b> Every step is going to be processed by the country the service it belongs to.</p>
+        <p> <b>Local Processing:</b> Every step is going to be processed by France, even if the service belongs to a different country.</p>
+
+        <button (click)="changeLocalMode()" matTooltip="You can decide if the service gets to be processed locally or not." mat-button class="change-mode">
+            <mat-icon>
+                change_circle
+            </mat-icon>
+            Local Processing: {{(localMode())? 'ON' : 'OFF'}}
+        </button>
+
+    </div>
+
     @if (timeout()) {
         <mat-card appearance="outlined" class="warning">
 
