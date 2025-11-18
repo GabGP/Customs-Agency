@@ -12,6 +12,7 @@ import { StateService } from '../../services/state';
 import { Router } from '@angular/router';
 import { LocalService } from '../../services/local';
 import { MatTooltipModule } from '@angular/material/tooltip';
+import { DatePipe } from '@angular/common';
 
 @Component({
   selector: 'app-import-export',
@@ -43,7 +44,7 @@ export class ImportExportComponent {
   deletedPackagesCount = signal(0);
 
   // Table Attributes
-  displayedColumns = ['blanding', 'type', 'origin', 'destination', 'packages', 'status'];
+  displayedColumns = ['blanding', 'type', 'origin', 'destination', 'packages', 'status', 'time'];
 
   goTo(route: string) {
     this.router.navigateByUrl(route);
@@ -230,6 +231,15 @@ export class ImportExportComponent {
 
   enterPackageView(tracking_number: string) {
     this.goTo(`services/view?tn=${tracking_number}`);
+  }
+
+  formatTime(time: string) {
+    let date = new DatePipe('en-US').transform(
+      time,
+      'dd.MM.yyyy HH:mm:ss'
+    );
+
+    return date;
   }
 
 }

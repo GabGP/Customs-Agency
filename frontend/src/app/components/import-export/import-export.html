@@ -47,7 +47,7 @@
 
             <table mat-table [dataSource]="services()">
 
-                <!-- Tracking Nr. Column -->
+                <!-- B-Landing Column -->
                 <ng-container matColumnDef="blanding">
                     <th mat-header-cell *matHeaderCellDef> B-Landing </th>
                     <td mat-cell *matCellDef="let element">
@@ -110,6 +110,14 @@
                     <th mat-header-cell *matHeaderCellDef> Status </th>
                     <td mat-cell *matCellDef="let element">
                         {{element.status}}
+                    </td>
+                </ng-container>
+
+                <!-- Time Column -->
+                <ng-container matColumnDef="time">
+                    <th mat-header-cell *matHeaderCellDef> Time </th>
+                    <td mat-cell *matCellDef="let element">
+                        {{formatTime(element.time)}}
                     </td>
                 </ng-container>
 
