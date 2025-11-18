@@ -831,7 +831,7 @@ export class BackendService {
       "message": message
     }
 
-    return this.http.post<any>(`${DOMAIN}/logs-registration`, body, { headers }).
+    return this.http.post<any>(`${DOMAIN}/logs-verification`, body, { headers }).
       pipe(
         timeout(TIMEOUT), // 1 seconds
         catchError((error) => {
