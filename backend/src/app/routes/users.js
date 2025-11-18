@@ -271,6 +271,12 @@ module.exports = (app) => {
 
         try {
             connection = await pool.getConnection();
+
+            await connection.query(
+                "INSERT INTO logs_registration (origin_ip, destination_ip, action, type, message) VALUES (?, ?, ?, ?, ?);",
+                [req.headers.origin, req.headers.host, "Checking DUI", "Request", req.body]
+            );
+
             const data = await connection.query(`SELECT id, nombre, apellido, pais, documento_id, telefono, correo, rol
                                                 FROM usuarios
                                                 WHERE documento_id = ?`,
@@ -283,11 +289,28 @@ module.exports = (app) => {
                     message: "This DUI is associated with a customer!"
                 });
 
+                await connection.query(
+                    "INSERT INTO logs_registration (origin_ip, destination_ip, action, type, message) VALUES (?, ?, ?, ?, ?);",
+                    [req.headers.host, req.headers.origin, "Checking DUI", "Response", {
+                        status: 1,
+                        message: "This DUI is associated with a customer!"
+                    }]
+                );
+
+
             } else {
                 res.json({
                     status: 2,
-                    message: "This DUI is not assocated with a customer."
+                    message: "This DUI is not associated with a customer."
                 });
+
+                await connection.query(
+                    "INSERT INTO logs_registration (origin_ip, destination_ip, action, type, message) VALUES (?, ?, ?, ?, ?);",
+                    [req.headers.host, req.headers.origin, "Checking DUI", "Response", {
+                        status: 2,
+                        message: "This DUI is not associated with a customer."
+                    }]
+                );
             }
 
         } catch (error) {
@@ -295,6 +318,14 @@ module.exports = (app) => {
                 status: 0,
                 message: `${error}`
             });
+
+            await connection.query(
+                "INSERT INTO logs_registration (origin_ip, destination_ip, action, type, message) VALUES (?, ?, ?, ?, ?);",
+                [req.headers.host, req.headers.origin, "Checking DUI", "Response", {
+                    status: 0,
+                    message: `${error}`
+                }]
+            );
 
         } finally {
             if (connection) {
