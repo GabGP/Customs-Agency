@@ -713,4 +713,255 @@ export class BackendService {
     }
 
   }
+
+  ///////////////////////
+  //
+  //       LOGS
+  //
+  ///////////////////////
+
+  logRegistration(action: string, type: string, message: string, country: string) {
+    let headers = this.getHeaders();
+    let origin = "";
+    let destination = "";
+
+    switch (country) {
+      case 'BE':
+        if (type == "Request") {
+          origin = DOMAIN
+          destination = C_DOMAIN
+        } else {
+          origin = C_DOMAIN
+          destination = DOMAIN
+        }
+
+        break;
+
+        case 'FR':
+        if (type == "Request") {
+          origin = DOMAIN
+          destination = DOMAIN
+        } else {
+          destination = DOMAIN
+          origin = DOMAIN
+        }
+
+        break;
+
+      case 'IT':
+
+        if (type == "Request") {
+          origin = DOMAIN
+          destination = C_DOMAIN
+        } else {
+          origin = C_DOMAIN
+          destination = DOMAIN
+        }
+
+        break;
+
+    }
+
+    let body = {
+      "origin": origin,
+      "destination": destination,
+      "action": action,
+      "type": type,
+      "message": message
+    }
+
+    return this.http.post<any>(`${DOMAIN}/logs-registration`, body, { headers }).
+      pipe(
+        timeout(TIMEOUT), // 1 seconds
+        catchError((error) => {
+
+          return throwError(() => error);
+        })
+      );
+
+  }
+
+  logVerification(action: string, type: string, message: string, country: string) {
+    let headers = this.getHeaders();
+    let origin = "";
+    let destination = "";
+
+    switch (country) {
+      case 'BE':
+        if (type == "Request") {
+          origin = DOMAIN
+          destination = F_DOMAIN
+        } else {
+          origin = F_DOMAIN
+          destination = DOMAIN
+        }
+
+        break;
+
+      case 'FR':
+        if (type == "Request") {
+          origin = DOMAIN
+          destination = EC_DOMAIN
+        } else {
+          origin = EC_DOMAIN
+          destination = DOMAIN
+        }
+
+        break;
+
+      case 'IT':
+
+        if (type == "Request") {
+          origin = DOMAIN
+          destination = EC_DOMAIN
+        } else {
+          origin = EC_DOMAIN
+          destination = DOMAIN
+        }
+
+        break;
+
+    }
+
+    let body = {
+      "origin": origin,
+      "destination": destination,
+      "action": action,
+      "type": type,
+      "message": message
+    }
+
+    return this.http.post<any>(`${DOMAIN}/logs-registration`, body, { headers }).
+      pipe(
+        timeout(TIMEOUT), // 1 seconds
+        catchError((error) => {
+
+          return throwError(() => error);
+        })
+      );
+
+  }
+
+  logDUCASubmition(action: string, type: string, message: string, country: string) {
+    let headers = this.getHeaders();
+    let origin = "";
+    let destination = "";
+
+    switch (country) {
+      case 'BE':
+        if (type == "Request") {
+          origin = DOMAIN
+          destination = E_DOMAIN
+        } else {
+          origin = E_DOMAIN
+          destination = DOMAIN
+        }
+
+        break;
+
+      case 'FR':
+        if (type == "Request") {
+          origin = DOMAIN
+          destination = V_DOMAIN
+        } else {
+          origin = V_DOMAIN
+          destination = DOMAIN
+        }
+
+        break;
+
+      case 'IT':
+
+        if (type == "Request") {
+          origin = DOMAIN
+          destination = V_DOMAIN
+        } else {
+          origin = V_DOMAIN
+          destination = DOMAIN
+        }
+
+        break;
+
+    }
+
+    let body = {
+      "origin": origin,
+      "destination": destination,
+      "action": action,
+      "type": type,
+      "message": message
+    }
+
+    return this.http.post<any>(`${DOMAIN}/logs-duca-submition`, body, { headers }).
+      pipe(
+        timeout(TIMEOUT), // 1 seconds
+        catchError((error) => {
+
+          return throwError(() => error);
+        })
+      );
+
+  }
+
+  logPayment(action: string, type: string, message: string, country: string) {
+    let headers = this.getHeaders();
+    let origin = "";
+    let destination = "";
+
+    switch (country) {
+      case 'BE':
+        if (type == "Request") {
+          origin = DOMAIN
+          destination = E_DOMAIN
+        } else {
+          origin = E_DOMAIN
+          destination = DOMAIN
+        }
+
+        break;
+
+      case 'FR':
+        if (type == "Request") {
+          origin = DOMAIN
+          destination = V_DOMAIN
+        } else {
+          origin = V_DOMAIN
+          destination = DOMAIN
+        }
+
+        break;
+
+      case 'IT':
+
+        if (type == "Request") {
+          origin = DOMAIN
+          destination = V_DOMAIN
+        } else {
+          origin = V_DOMAIN
+          destination = DOMAIN
+        }
+
+        break;
+
+    }
+
+    let body = {
+      "origin": origin,
+      "destination": destination,
+      "action": action,
+      "type": type,
+      "message": message
+    }
+
+    return this.http.post<any>(`${DOMAIN}/logs-payment`, body, { headers }).
+      pipe(
+        timeout(TIMEOUT), // 1 seconds
+        catchError((error) => {
+
+          return throwError(() => error);
+        })
+      );
+
+  }
+
 }
