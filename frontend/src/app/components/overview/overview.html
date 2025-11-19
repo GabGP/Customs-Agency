@@ -11,6 +11,21 @@
 
   <mat-card appearance="outlined" class="overview-viewport">
 
+    <mat-card appearance="outlined" (click)="goTo('service-information')" class="overview-card">
+
+      <mat-card-header>
+        <mat-card-title>Service Information</mat-card-title>
+        <mat-card-subtitle>
+          Read this before making a registration.
+        </mat-card-subtitle>
+      </mat-card-header>
+
+      <mat-card-footer>
+
+      </mat-card-footer>
+
+    </mat-card>
+
     <mat-card appearance="outlined" (click)="goTo('services')" class="overview-card">
       <mat-card-header>
         <mat-card-title>Services</mat-card-title>
