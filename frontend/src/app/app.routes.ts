@@ -12,6 +12,12 @@ import { PackageDeletedComponent } from './components/import-export/package-dele
 import { TaxesComponent } from './components/taxes/taxes';
 import { PricingComponent } from './components/pricing/pricing';
 import { LogsComponent } from './components/logs/logs';
+import { LogsInformationComponent } from './components/logs/logs-information/logs-information';
+import { LogsRegistrationComponent } from './components/logs/logs-registration/logs-registration';
+import { LogsVerificationComponent } from './components/logs/logs-verification/logs-verification';
+import { LogsDucaSubmitionComponent } from './components/logs/logs-duca-submition/logs-duca-submition';
+import { LogsPaymentsComponent } from './components/logs/logs-payments/logs-payments';
+import { ServiceInformationComponent } from './components/overview/service-information/service-information';
 
 export const routes: Routes = [
     { path: '', pathMatch: 'full', redirectTo: 'usr/login' }, // Add the landing page later
@@ -23,9 +29,15 @@ export const routes: Routes = [
     { path: 'taxes', component: TaxesComponent },
     { path: 'pricing', component: PricingComponent },
     { path: 'services', component: ImportExportComponent },
-    { path: 'services/register', component: PackageRegistrationComponent},
-    { path: 'services/view', component: PackageViewComponent},
-    { path: 'services/packages-deleted', component: PackageDeletedComponent},
+    { path: 'services/register', component: PackageRegistrationComponent },
+    { path: 'services/view', component: PackageViewComponent },
+    { path: 'services/packages-deleted', component: PackageDeletedComponent },
     { path: 'status', component: StatusComponent },
-    { path: 'logs', component: LogsComponent }
+    { path: 'logs', component: LogsComponent },
+    { path: 'logs/logs-information', component: LogsInformationComponent },
+    { path: 'logs/logs-registration', component: LogsRegistrationComponent },
+    { path: 'logs/logs-verification', component: LogsVerificationComponent },
+    { path: 'logs/logs-duca-submition', component: LogsDucaSubmitionComponent },
+    { path: 'logs/logs-payment', component: LogsPaymentsComponent },
+    { path: 'service-information', component: ServiceInformationComponent }
 ];

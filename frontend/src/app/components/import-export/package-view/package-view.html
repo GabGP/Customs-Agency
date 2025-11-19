@@ -588,7 +588,10 @@
 
             @case (0) {
 
-            <p>Waiting for Updates and Verification...</p>
+            <button mat-flat-button (click)="requestUpdatesAndVerification()" class="submit-button">
+                <mat-icon>check</mat-icon>
+                Request Updates and Verification
+            </button>
 
             }
 
