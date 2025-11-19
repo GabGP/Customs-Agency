@@ -672,12 +672,12 @@ export class PackageViewComponent {
   // Submit Packages for Verification
 
   submitPackagesForVerification() {
-    const CUSTOMS_ID = "2147483647";
+    const CUSTOMS_AGENCY_ID = "2147483647";
     const COUNTRY = (this.service_type == 0) ? this.country_origin : this.country_destination;
 
     var message = {
       "Encabezado": {
-        "idAgenteAduanero": CUSTOMS_ID,
+        "idAgenteAduanero": CUSTOMS_AGENCY_ID,
         "Blanding": this.currService().blanding
       },
       "paquetes": new Array<{}>
@@ -785,7 +785,7 @@ export class PackageViewComponent {
   duca_id = signal(0);
 
   approveRegistration() {
-    const CUSTOMS_ID = "522165433216";
+    const CUSTOMS_AGENCY_ID = "2147483647";
     const COUNTRY_ISSUED = "FR";
     const COUNTRY = (this.service_type == 0) ? this.country_origin : this.country_destination;
     var currDateTime = new Date();
@@ -793,7 +793,7 @@ export class PackageViewComponent {
 
     var message = {
       "Encabezado": {
-        "idAgenteAduanero": CUSTOMS_ID,
+        "idAgenteAduanero": CUSTOMS_AGENCY_ID,
         "Blanding": this.currService().blanding,
         "PaisEmision": COUNTRY_ISSUED,
         "fecha_emision": DATE_ISSUED,
