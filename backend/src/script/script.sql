@@ -227,3 +227,30 @@ CREATE TABLE logs_payment
 	message text NOT NULL,
 	PRIMARY KEY (log_id)
 );
+
+CREATE TABLE roles_ip 
+(
+	role_ip_id int NOT NULL AUTO_INCREMENT,
+	ip varchar(32) NOT NULL,
+	description varchar(128) NOT NULL,
+	PRIMARY KEY (role_ip_id)
+);
+
+INSERT INTO eu_customs_agency.roles_ip
+(role_ip_id, ip, description)
+VALUES(1, '26.52.44.2', 'Customs Agency: BE');
+INSERT INTO eu_customs_agency.roles_ip
+(role_ip_id, ip, description)
+VALUES(2, '26.65.135.152', 'Customs Agency: FR');
+INSERT INTO eu_customs_agency.roles_ip
+(role_ip_id, ip, description)
+VALUES(3, '26.197.237.32', 'SAT: BE');
+INSERT INTO eu_customs_agency.roles_ip
+(role_ip_id, ip, description)
+VALUES(4, '26.219.226.168', 'SAT: FR');
+INSERT INTO eu_customs_agency.roles_ip
+(role_ip_id, ip, description)
+VALUES(5, '26.17.225.161', 'Customs: BE');
+INSERT INTO eu_customs_agency.roles_ip
+(role_ip_id, ip, description)
+VALUES(6, '26.64.77.17', 'Customs: FR');
