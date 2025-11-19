@@ -763,8 +763,8 @@ export class BackendService {
     }
 
     let body = {
-      "origin": origin,
-      "destination": destination,
+      "origin": origin.slice(7),
+      "destination": destination.slice(7),
       "action": action,
       "type": type,
       "message": message
@@ -824,8 +824,8 @@ export class BackendService {
     }
 
     let body = {
-      "origin": origin,
-      "destination": destination,
+      "origin": origin.slice(7),
+      "destination": destination.slice(7),
       "action": action,
       "type": type,
       "message": message
@@ -885,8 +885,8 @@ export class BackendService {
     }
 
     let body = {
-      "origin": origin,
-      "destination": destination,
+      "origin": origin.slice(7),
+      "destination": destination.slice(7),
       "action": action,
       "type": type,
       "message": message
@@ -946,8 +946,8 @@ export class BackendService {
     }
 
     let body = {
-      "origin": origin,
-      "destination": destination,
+      "origin": origin.slice(7),
+      "destination": destination.slice(7),
       "action": action,
       "type": type,
       "message": message
