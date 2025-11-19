@@ -15,7 +15,21 @@
 
     <mat-card appearance="outlined" class="overview-viewport">
 
-        <mat-card appearance="outlined" class="overview-card">
+                <mat-card appearance="outlined" (click)="goTo('logs/logs-information')" class="overview-card">
+            <mat-card-header>
+                <mat-card-title>Logs Information</mat-card-title>
+                <mat-card-subtitle>
+                    Here you can see to which IP Address each role belongs to.
+                </mat-card-subtitle>
+            </mat-card-header>
+
+            <mat-card-footer>
+
+            </mat-card-footer>
+
+        </mat-card>
+
+        <mat-card appearance="outlined" (click)="goTo('logs/logs-registration')" class="overview-card">
             <mat-card-header>
                 <mat-card-title>Logs for Registration</mat-card-title>
                 <mat-card-subtitle>
@@ -29,7 +43,7 @@
 
         </mat-card>
 
-        <mat-card appearance="outlined" class="overview-card">
+        <mat-card appearance="outlined" (click)="goTo('logs/logs-verification')" class="overview-card">
             <mat-card-header>
                 <mat-card-title>Logs for Verification</mat-card-title>
                 <mat-card-subtitle>
@@ -43,7 +57,7 @@
 
         </mat-card>
 
-        <mat-card appearance="outlined" class="overview-card">
+        <mat-card appearance="outlined" (click)="goTo('logs/logs-duca-submition')" class="overview-card">
             <mat-card-header>
                 <mat-card-title>Logs for DUCA Submition</mat-card-title>
                 <mat-card-subtitle>
@@ -57,7 +71,7 @@
 
         </mat-card>
 
-        <mat-card appearance="outlined" class="overview-card">
+        <mat-card appearance="outlined" (click)="goTo('logs/logs-payment')" class="overview-card">
             <mat-card-header>
                 <mat-card-title>Logs for Payments</mat-card-title>
                 <mat-card-subtitle>
