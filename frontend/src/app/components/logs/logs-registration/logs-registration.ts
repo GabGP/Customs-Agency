@@ -73,7 +73,7 @@ export class LogsRegistrationComponent {
 
         }
       },
-      error: err => console.log(err)
+      error: err => this.openSnackbar(JSON.stringify(err))
     })
 
   }
@@ -88,7 +88,7 @@ export class LogsRegistrationComponent {
 
         }
       },
-      error: err => console.log(err)
+      error: err => this.openSnackbar(JSON.stringify(err))
     })
 
   }

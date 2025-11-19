@@ -72,7 +72,7 @@ export class LogsDucaSubmitionComponent {
 
         }
       },
-      error: err => console.log(err)
+      error: err => this.openSnackbar(JSON.stringify(err))
     })
 
   }
@@ -87,7 +87,7 @@ export class LogsDucaSubmitionComponent {
 
         }
       },
-      error: err => console.log(err)
+      error: err => this.openSnackbar(JSON.stringify(err))
     })
 
   }
