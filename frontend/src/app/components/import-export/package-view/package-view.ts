@@ -291,6 +291,7 @@ export class PackageViewComponent {
                         status: x.data[0].status
                       };
 
+                      this.service_type = x.data[0].exp_imp;
                       this.country_origin = x.data[0].pais_origen;
                       this.country_destination = x.data[0].pais_destino;
 
