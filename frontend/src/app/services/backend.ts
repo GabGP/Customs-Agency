@@ -737,7 +737,7 @@ export class BackendService {
 
         break;
 
-        case 'FR':
+      case 'FR':
         if (type == "Request") {
           origin = DOMAIN
           destination = DOMAIN
@@ -954,6 +954,64 @@ export class BackendService {
     }
 
     return this.http.post<any>(`${DOMAIN}/logs-payment`, body, { headers }).
+      pipe(
+        timeout(TIMEOUT), // 1 seconds
+        catchError((error) => {
+
+          return throwError(() => error);
+        })
+      );
+
+  }
+
+  // GET LOGS
+
+  getLogsRegistration() {
+    let headers = this.getHeaders();
+
+    return this.http.post<any>(`${DOMAIN}/logs-registration-get`, null, { headers }).
+      pipe(
+        timeout(TIMEOUT), // 1 seconds
+        catchError((error) => {
+
+          return throwError(() => error);
+        })
+      );
+
+  }
+
+  getLogsVerification() {
+    let headers = this.getHeaders();
+
+    return this.http.post<any>(`${DOMAIN}/logs-verification-get`, null, { headers }).
+      pipe(
+        timeout(TIMEOUT), // 1 seconds
+        catchError((error) => {
+
+          return throwError(() => error);
+        })
+      );
+
+  }
+
+  getLogsDUCASubmition() {
+    let headers = this.getHeaders();
+
+    return this.http.post<any>(`${DOMAIN}/logs-duca-submition-get`, null, { headers }).
+      pipe(
+        timeout(TIMEOUT), // 1 seconds
+        catchError((error) => {
+
+          return throwError(() => error);
+        })
+      );
+
+  }
+
+  getLogsPayments() {
+    let headers = this.getHeaders();
+
+    return this.http.post<any>(`${DOMAIN}/logs-payment-get`, null, { headers }).
       pipe(
         timeout(TIMEOUT), // 1 seconds
         catchError((error) => {
