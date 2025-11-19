@@ -14,14 +14,14 @@ module.exports = (app) => {
 
             connection = await pool.getConnection();
 
-            await connection.query("ROLLBACK;");
-            //await connection.query("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ;");
-            await connection.query("START TRANSACTION;");
-
             await connection.query(
                 "INSERT INTO logs_registration (origin_ip, destination_ip, action, type, message) VALUES (?, ?, ?, ?, ?);",
                 [originIP, req.headers.host, "Registration", "Request", req.body]
             );
+
+            await connection.query("ROLLBACK;");
+            //await connection.query("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ;");
+            await connection.query("START TRANSACTION;");
 
             await connection.query(
                 "INSERT INTO exportaciones_importaciones (tracking_number, blanding, documento_id, exp_imp, transporte, pais_origen, pais_destino, status_id) VALUES (?, ?, ?, ?, ?, ?, ?, ?);",
@@ -74,11 +74,6 @@ module.exports = (app) => {
 
                 await connection.query("ROLLBACK;");
 
-                res.json({
-                    status: 1,
-                    message: errorMessage.message
-                });
-
                 await connection.query(
                     "INSERT INTO logs_registration (origin_ip, destination_ip, action, type, message) VALUES (?, ?, ?, ?, ?);",
                     [req.headers.host, originIP, "Registration", "Response", {
@@ -87,22 +82,27 @@ module.exports = (app) => {
                     }]
                 );
 
+                res.json({
+                    status: 1,
+                    message: errorMessage.message
+                });
+
             } else {
 
                 await connection.query("COMMIT;");
+
+                await connection.query(
+                    "INSERT INTO logs_registration (origin_ip, destination_ip, action, type, message) VALUES (?, ?, ?, ?, ?);",
+                    [req.headers.host, originIP, "Registration", "Response", {
+                        status: 0,
+                        message: "This service has been successfully registered!"
+                    }]
+                );
 
                 res.json({
                     status: 0,
                     message: "This service has been successfully registered!"
                 });
-
-                await connection.query(
-                    "INSERT INTO logs_registration (origin_ip, destination_ip, action, type, message) VALUES (?, ?, ?, ?, ?);",
-                    [originIP, "Registration", "Response", {
-                        status: 0,
-                        message: "This service has been successfully registered!"
-                    }]
-                );
 
             }
 
@@ -110,18 +110,18 @@ module.exports = (app) => {
             connection = await pool.getConnection();
             await connection.query("ROLLBACK;");
 
-            res.json({
-                status: 1,
-                message: `${error}`
-            });
-
             await connection.query(
                 "INSERT INTO logs_registration (origin_ip, destination_ip, action, type, message) VALUES (?, ?, ?, ?, ?);",
-                [req.headers.host, req.socket.remoteAddress, "Registration", "Response", {
+                [req.headers.host, originIP, "Registration", "Response", {
                     status: 1,
                     message: `${error}`
                 }]
             );
+
+            res.json({
+                status: 1,
+                message: `${error}`
+            });
 
         } finally {
             if (connection) {
@@ -272,11 +272,6 @@ module.exports = (app) => {
 
                 await connection.query("ROLLBACK;");
 
-                res.json({
-                    status: 1,
-                    message: errorMessage.message
-                });
-
                 await connection.query(
                     "INSERT INTO logs_verification (origin_ip, destination_ip, action, type, message) VALUES (?, ?, ?, ?, ?);",
                     [req.headers.host, originIP, "Service Update", "Response", {
@@ -285,14 +280,14 @@ module.exports = (app) => {
                     }]
                 );
 
+                res.json({
+                    status: 1,
+                    message: errorMessage.message
+                });
+
             } else {
 
                 await connection.query("COMMIT;");
-
-                res.json({
-                    status: 0,
-                    message: "Transaction succesfully done!"
-                });
 
                 await connection.query(
                     "INSERT INTO logs_verification (origin_ip, destination_ip, action, type, message) VALUES (?, ?, ?, ?, ?);",
@@ -302,16 +297,16 @@ module.exports = (app) => {
                     }]
                 );
 
+                res.json({
+                    status: 0,
+                    message: "Transaction succesfully done!"
+                });
+
             }
 
         } catch (error) {
             connection = await pool.getConnection();
             await connection.query("ROLLBACK;");
-
-            res.json({
-                status: 1,
-                message: `${error}`
-            });
 
             await connection.query(
                 "INSERT INTO logs_verification (origin_ip, destination_ip, action, type, message) VALUES (?, ?, ?, ?, ?);",
@@ -320,6 +315,11 @@ module.exports = (app) => {
                     message: `${error}`
                 }]
             );
+
+            res.json({
+                status: 1,
+                message: `${error}`
+            });
 
         } finally {
             if (connection) {
@@ -347,11 +347,6 @@ module.exports = (app) => {
                 await connection.query("UPDATE exportaciones_importaciones SET status_id = ? WHERE tracking_number = ?",
                     [req.body.status_id, req.body.tracking_number]);
 
-                res.json({
-                    status: 0,
-                    message: "Status succesfully updated!"
-                });
-
                 await connection.query(
                     "INSERT INTO logs_verification (origin_ip, destination_ip, action, type, message) VALUES (?, ?, ?, ?, ?);",
                     [req.headers.host, originIP, "Service Status Update", "Response", {
@@ -360,12 +355,12 @@ module.exports = (app) => {
                     }]
                 );
 
-            } else {
-
                 res.json({
-                    status: 1,
-                    message: "Error: The status_id can only be changed to 0 or 1"
+                    status: 0,
+                    message: "Status succesfully updated!"
                 });
+
+            } else {
 
                 await connection.query(
                     "INSERT INTO logs_verification (origin_ip, destination_ip, action, type, message) VALUES (?, ?, ?, ?, ?);",
@@ -375,14 +370,15 @@ module.exports = (app) => {
                     }]
                 );
 
+                res.json({
+                    status: 1,
+                    message: "Error: The status_id can only be changed to 0 or 1"
+                });
+
             }
 
 
         } catch (error) {
-            res.json({
-                status: 1,
-                message: `${error}`
-            });
 
             await connection.query(
                 "INSERT INTO logs_verification (origin_ip, destination_ip, action, type, message) VALUES (?, ?, ?, ?, ?);",
@@ -391,6 +387,11 @@ module.exports = (app) => {
                     message: `${error}`
                 }]
             );
+
+            res.json({
+                status: 1,
+                message: `${error}`
+            });
 
         } finally {
             if (connection) {

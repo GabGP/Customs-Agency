@@ -285,10 +285,6 @@ module.exports = (app) => {
             );
 
             if (data != "") {
-                res.json({
-                    status: 1,
-                    message: "This DUI is associated with a customer!"
-                });
 
                 await connection.query(
                     "INSERT INTO logs_duca_submition (origin_ip, destination_ip, action, type, message) VALUES (?, ?, ?, ?, ?);",
@@ -298,12 +294,12 @@ module.exports = (app) => {
                     }]
                 );
 
+                res.json({
+                    status: 1,
+                    message: "This DUI is associated with a customer!"
+                });
 
             } else {
-                res.json({
-                    status: 2,
-                    message: "This DUI is not associated with a customer."
-                });
 
                 await connection.query(
                     "INSERT INTO logs_duca_submition (origin_ip, destination_ip, action, type, message) VALUES (?, ?, ?, ?, ?);",
@@ -312,13 +308,15 @@ module.exports = (app) => {
                         message: "This DUI is not associated with a customer."
                     }]
                 );
+
+                res.json({
+                    status: 2,
+                    message: "This DUI is not associated with a customer."
+                });
+
             }
 
         } catch (error) {
-            res.json({
-                status: 0,
-                message: `${error}`
-            });
 
             await connection.query(
                 "INSERT INTO logs_duca_submition (origin_ip, destination_ip, action, type, message) VALUES (?, ?, ?, ?, ?);",
@@ -327,6 +325,11 @@ module.exports = (app) => {
                     message: `${error}`
                 }]
             );
+
+            res.json({
+                status: 0,
+                message: `${error}`
+            });
 
         } finally {
             if (connection) {
