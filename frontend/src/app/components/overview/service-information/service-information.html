@@ -1,1 +1,162 @@
-<p>service-information works!</p>
+@if (!isAuthenticated()) {
+{{this.goTo('usr/login')}}
+}
+
+<div id="service-information">
+
+    <div class="title">
+        Service Information
+        <hr>
+    </div>
+
+    <mat-card appearance="outlined" class="information-viewport">
+
+        <mat-card appearance="outlined" class="information-card">
+
+            <mat-card-header>
+                <mat-card-title>Step 0</mat-card-title>
+                <mat-card-subtitle>
+                    Get everything ready before making a registration.
+                </mat-card-subtitle>
+
+                <mat-card-content>
+                    <ul>
+                        <li>
+                            Make sure to get every information ready and to fill the forms to the best of your
+                            knowledge, so the process gets done smoothly.
+                        </li>
+
+                        <li>
+                            Make sure to register with the SAT and give your correct DUI and our <b>Customs Agency ID:
+                                2147483647</b>
+                        </li>
+
+                        <li>
+                            Make sure to register with the SAT before submitting the registration, otherwise it can
+                            delay the process when we give them the information.
+                        </li>
+                    </ul>
+                </mat-card-content>
+            </mat-card-header>
+
+            <mat-card-footer>
+
+            </mat-card-footer>
+
+        </mat-card>
+
+        <mat-card appearance="outlined" class="information-card">
+            <mat-card-header>
+                <mat-card-title>Step 1</mat-card-title>
+                <mat-card-subtitle>
+                    Register and edit packages.
+                </mat-card-subtitle>
+
+                <mat-card-content>
+                    <ul>
+                        <li>
+                            Register your packages with the correct information to the best of your knowledge. This will
+                            make the process be smoother.
+                        </li>
+
+                        <li>
+                            You can select wether you want us to process the service locally or with the country the
+                            service it belongs to.
+                        </li>
+
+                        <li>
+                            Keep in mind that after we have submitted the service for verification, you can no longer
+                            make modification to the service and would have to register a new one.
+                        </li>
+                    </ul>
+                </mat-card-content>
+            </mat-card-header>
+
+        </mat-card>
+
+        <mat-card appearance="outlined" class="information-card">
+
+            <mat-card-header>
+                <mat-card-title>Step 2</mat-card-title>
+                <mat-card-subtitle>
+                    Waiting for the verification from Customs.
+                </mat-card-subtitle>
+
+                <mat-card-content>
+                    <ul>
+                        <li>
+                            Now you just have to wait for updates and verification of the packages registered.
+                        </li>
+
+                    </ul>
+                </mat-card-content>
+            </mat-card-header>
+
+            <mat-card-footer>
+
+            </mat-card-footer>
+
+        </mat-card>
+
+        <mat-card appearance="outlined" class="information-card">
+
+            <mat-card-header>
+                <mat-card-title>Step 3</mat-card-title>
+                <mat-card-subtitle>
+                    We are submitting the DUCA to the SAT.
+                </mat-card-subtitle>
+
+                <mat-card-content>
+                    <ul>
+                        <li>
+                            If you have already registered with the SAT, then you just need to wait for to send the
+                            information.
+                        </li>
+
+                        <li>
+                            Otherwise please register with the SAT using the correct DUI and <b>Customs Agency ID:
+                                2147483647</b>
+                        </li>
+                    </ul>
+                </mat-card-content>
+            </mat-card-header>
+
+            <mat-card-footer>
+
+            </mat-card-footer>
+
+        </mat-card>
+
+        <mat-card appearance="outlined" class="information-card">
+
+            <mat-card-header>
+                <mat-card-title>Step 4</mat-card-title>
+                <mat-card-subtitle>
+                    Make the payment to the SAT.
+                </mat-card-subtitle>
+
+                <mat-card-content>
+                    <ul>
+                        <li>
+                            This is the last step. Make the due payment to the SAT either online with us or directly
+                            with the SAT.
+                        </li>
+                    </ul>
+                </mat-card-content>
+            </mat-card-header>
+
+            <mat-card-footer>
+
+            </mat-card-footer>
+
+        </mat-card>
+
+    </mat-card>
+
+    <mat-card appearance="outlined" class="bottom-card">
+
+        <p class="cancel" (click)="goTo('menu')">Go Back</p>
+
+    </mat-card>
+
+</div>
