@@ -199,7 +199,7 @@
                             <mat-select matInput [(ngModel)]="package.categoria" name="category">
                                 @for (currCategory of categoriesAPI(); track $index) {
                                 <mat-option [value]="currCategory.idCategoria">
-                                    {{currCategory.Nombre}} {{currCategory.Impuesto * 100}}%
+                                    {{currCategory.Nombre}} {{(currCategory.Impuesto * 100).toFixed(0)}}%
                                 </mat-option>
                                 }
                             </mat-select>
@@ -470,7 +470,7 @@
                                 @for (currCategory of categoriesAPI(); track $index) {
 
                                 @if (package.categoria == currCategory.idCategoria) {
-                                {{currCategory.Nombre}} {{currCategory.Impuesto * 100}}%
+                                {{currCategory.Nombre}} {{(currCategory.Impuesto * 100).toFixed(0)}}%
                                 }
 
                                 }

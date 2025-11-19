@@ -124,7 +124,7 @@
                                 @for (currCategory of categoriesAPI(); track $index) {
 
                                 @if (package.categoria == currCategory.idCategoria) {
-                                {{currCategory.Nombre}} {{currCategory.Impuesto * 100}}%
+                                {{currCategory.Nombre}} {{(currCategory.Impuesto * 100).toFixed(0)}}%
                                 }
 
                                 }

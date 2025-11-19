@@ -78,7 +78,7 @@
                     <th mat-header-cell *matHeaderCellDef> Tax </th>
                     <td mat-cell *matCellDef="let element">
 
-                        {{element.Impuesto * 100}}%
+                        {{(element.Impuesto * 100).toFixed(0)}}%
 
                     </td>
                 </ng-container>
