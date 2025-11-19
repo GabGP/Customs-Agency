@@ -49,8 +49,8 @@
 
                 <!-- B-Landing Column -->
                 <ng-container matColumnDef="blanding">
-                    <th mat-header-cell *matHeaderCellDef> B-Landing </th>
-                    <td mat-cell *matCellDef="let element">
+                    <th mat-header-cell *matHeaderCellDef class="column"> B-Landing </th>
+                    <td mat-cell *matCellDef="let element" class="column">
                         <button (click)="enterPackageView(element.tracking_number)" matButton>
                             {{element.blanding}}
                         </button>
@@ -59,12 +59,12 @@
 
                 <!-- Packages Column -->
                 <ng-container matColumnDef="packages">
-                    <th mat-header-cell *matHeaderCellDef>
+                    <th mat-header-cell *matHeaderCellDef class="column">
                         <mat-icon matTooltip="Packages">
                             inventory_2
                         </mat-icon>
                     </th>
-                    <td mat-cell *matCellDef="let element">
+                    <td mat-cell *matCellDef="let element" class="column">
 
                         {{element.packages_count}}
 
@@ -73,8 +73,8 @@
 
                 <!-- Export or Import Column -->
                 <ng-container matColumnDef="type">
-                    <th mat-header-cell *matHeaderCellDef> Type </th>
-                    <td mat-cell *matCellDef="let element">
+                    <th mat-header-cell *matHeaderCellDef class="column"> Type </th>
+                    <td mat-cell *matCellDef="let element" class="column">
 
                         @if (element.service_type == 0) {
                         Export
@@ -89,8 +89,8 @@
 
                 <!-- Origin Column -->
                 <ng-container matColumnDef="origin">
-                    <th mat-header-cell *matHeaderCellDef><mat-icon matTooltip="Origin">flight_takeoff</mat-icon></th>
-                    <td mat-cell *matCellDef="let element">
+                    <th mat-header-cell *matHeaderCellDef class="column"><mat-icon matTooltip="Origin">flight_takeoff</mat-icon></th>
+                    <td mat-cell *matCellDef="let element" class="column">
 
                         {{element.pais_origen}}
 
@@ -99,24 +99,24 @@
 
                 <!-- Destination Column -->
                 <ng-container matColumnDef="destination">
-                    <th mat-header-cell *matHeaderCellDef><mat-icon matTooltip="Destination">flight_land</mat-icon></th>
-                    <td mat-cell *matCellDef="let element">
+                    <th mat-header-cell *matHeaderCellDef class="column"><mat-icon matTooltip="Destination">flight_land</mat-icon></th>
+                    <td mat-cell *matCellDef="let element" class="column">
                         {{element.pais_destino}}
                     </td>
                 </ng-container>
 
                 <!-- Status Column -->
                 <ng-container matColumnDef="status">
-                    <th mat-header-cell *matHeaderCellDef> Status </th>
-                    <td mat-cell *matCellDef="let element">
+                    <th mat-header-cell *matHeaderCellDef class="column"> Status </th>
+                    <td mat-cell *matCellDef="let element" class="column">
                         {{element.status}}
                     </td>
                 </ng-container>
 
                 <!-- Time Column -->
                 <ng-container matColumnDef="time">
-                    <th mat-header-cell *matHeaderCellDef> Time </th>
-                    <td mat-cell *matCellDef="let element">
+                    <th mat-header-cell *matHeaderCellDef class="column"><mat-icon matTooltip="Time of Registration">access_time</mat-icon></th>
+                    <td mat-cell *matCellDef="let element" class="column">
                         {{formatTime(element.time)}}
                     </td>
                 </ng-container>

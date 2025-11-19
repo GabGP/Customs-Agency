@@ -44,7 +44,7 @@ export class ImportExportComponent {
   deletedPackagesCount = signal(0);
 
   // Table Attributes
-  displayedColumns = ['blanding', 'type', 'origin', 'destination', 'packages', 'status', 'time'];
+  displayedColumns = ['blanding', 'packages', 'type', 'origin', 'destination', 'status', 'time'];
 
   goTo(route: string) {
     this.router.navigateByUrl(route);
