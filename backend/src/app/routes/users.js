@@ -274,7 +274,7 @@ module.exports = (app) => {
             connection = await pool.getConnection();
 
             await connection.query(
-                "INSERT INTO logs_registration (origin_ip, destination_ip, action, type, message) VALUES (?, ?, ?, ?, ?);",
+                "INSERT INTO logs_duca_submition (origin_ip, destination_ip, action, type, message) VALUES (?, ?, ?, ?, ?);",
                 [originIP, req.headers.host, "Checking DUI", "Request", req.body]
             );
 
@@ -291,7 +291,7 @@ module.exports = (app) => {
                 });
 
                 await connection.query(
-                    "INSERT INTO logs_registration (origin_ip, destination_ip, action, type, message) VALUES (?, ?, ?, ?, ?);",
+                    "INSERT INTO logs_duca_submition (origin_ip, destination_ip, action, type, message) VALUES (?, ?, ?, ?, ?);",
                     [req.headers.host, originIP, "Checking DUI", "Response", {
                         status: 1,
                         message: "This DUI is associated with a customer!"
@@ -306,7 +306,7 @@ module.exports = (app) => {
                 });
 
                 await connection.query(
-                    "INSERT INTO logs_registration (origin_ip, destination_ip, action, type, message) VALUES (?, ?, ?, ?, ?);",
+                    "INSERT INTO logs_duca_submition (origin_ip, destination_ip, action, type, message) VALUES (?, ?, ?, ?, ?);",
                     [req.headers.host, originIP, "Checking DUI", "Response", {
                         status: 2,
                         message: "This DUI is not associated with a customer."
@@ -321,7 +321,7 @@ module.exports = (app) => {
             });
 
             await connection.query(
-                "INSERT INTO logs_registration (origin_ip, destination_ip, action, type, message) VALUES (?, ?, ?, ?, ?);",
+                "INSERT INTO logs_duca_submition (origin_ip, destination_ip, action, type, message) VALUES (?, ?, ?, ?, ?);",
                 [req.headers.host, originIP, "Checking DUI", "Response", {
                     status: 0,
                     message: `${error}`
