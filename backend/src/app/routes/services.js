@@ -5,7 +5,8 @@ module.exports = (app) => {
     // REGISTER SERVICE
     app.post("/service-register", async (req, res) => {
         let connection = null;
-        errorMessage = { error: false, message: "" };
+        let originIP = getOriginIP(req);
+        let errorMessage = { error: false, message: "" };
 
         try {
             service = req.body.servicio
@@ -19,7 +20,7 @@ module.exports = (app) => {
 
             await connection.query(
                 "INSERT INTO logs_registration (origin_ip, destination_ip, action, type, message) VALUES (?, ?, ?, ?, ?);",
-                [req.headers.origin, req.headers.host, "Registration", "Request", req.body]
+                [originIP, req.headers.host, "Registration", "Request", req.body]
             );
 
             await connection.query(
@@ -80,12 +81,11 @@ module.exports = (app) => {
 
                 await connection.query(
                     "INSERT INTO logs_registration (origin_ip, destination_ip, action, type, message) VALUES (?, ?, ?, ?, ?);",
-                    [req.headers.host, req.headers.origin, "Registration", "Response", {
+                    [req.headers.host, originIP, "Registration", "Response", {
                         status: 1,
                         message: errorMessage.message
                     }]
                 );
-
 
             } else {
 
@@ -98,7 +98,7 @@ module.exports = (app) => {
 
                 await connection.query(
                     "INSERT INTO logs_registration (origin_ip, destination_ip, action, type, message) VALUES (?, ?, ?, ?, ?);",
-                    [req.headers.host, req.headers.origin, "Registration", "Response", {
+                    [originIP, "Registration", "Response", {
                         status: 0,
                         message: "This service has been successfully registered!"
                     }]
@@ -117,7 +117,7 @@ module.exports = (app) => {
 
             await connection.query(
                 "INSERT INTO logs_registration (origin_ip, destination_ip, action, type, message) VALUES (?, ?, ?, ?, ?);",
-                [req.headers.host, req.headers.origin, "Registration", "Response", {
+                [req.headers.host, req.socket.remoteAddress, "Registration", "Response", {
                     status: 1,
                     message: `${error}`
                 }]
@@ -134,8 +134,8 @@ module.exports = (app) => {
     // UPDATE PACKAGES
     app.post("/service-update", async (req, res) => {
         let connection = null;
-
-        errorMessage = { error: false, message: "" };
+        let originIP = getOriginIP(req);
+        let errorMessage = { error: false, message: "" };
 
         try {
             packages = req.body.paquetes
@@ -145,7 +145,7 @@ module.exports = (app) => {
 
             await connection.query(
                 "INSERT INTO logs_verification (origin_ip, destination_ip, action, type, message) VALUES (?, ?, ?, ?, ?);",
-                [req.headers.origin, req.headers.host, "Service Update", "Request", req.body]
+                [originIP, req.headers.host, "Service Update", "Request", req.body]
             );
 
             await connection.query("ROLLBACK;");
@@ -279,7 +279,7 @@ module.exports = (app) => {
 
                 await connection.query(
                     "INSERT INTO logs_verification (origin_ip, destination_ip, action, type, message) VALUES (?, ?, ?, ?, ?);",
-                    [req.headers.host, req.headers.origin, "Service Update", "Response", {
+                    [req.headers.host, originIP, "Service Update", "Response", {
                         status: 1,
                         message: errorMessage.message
                     }]
@@ -296,7 +296,7 @@ module.exports = (app) => {
 
                 await connection.query(
                     "INSERT INTO logs_verification (origin_ip, destination_ip, action, type, message) VALUES (?, ?, ?, ?, ?);",
-                    [req.headers.host, req.headers.origin, "Service Update", "Response", {
+                    [req.headers.host, originIP, "Service Update", "Response", {
                         status: 0,
                         message: "Transaction succesfully done!"
                     }]
@@ -315,7 +315,7 @@ module.exports = (app) => {
 
             await connection.query(
                 "INSERT INTO logs_verification (origin_ip, destination_ip, action, type, message) VALUES (?, ?, ?, ?, ?);",
-                [req.headers.host, req.headers.origin, "Service Update", "Response", {
+                [req.headers.host, originIP, "Service Update", "Response", {
                     status: 1,
                     message: `${error}`
                 }]
@@ -332,13 +332,14 @@ module.exports = (app) => {
     // UPDATE SERVICE STATUS EXTERNAL
     app.post("/service-status-update", async (req, res) => {
         let connection = null;
+        let originIP = getOriginIP(req);
 
         try {
             connection = await pool.getConnection();
 
             await connection.query(
                 "INSERT INTO logs_verification (origin_ip, destination_ip, action, type, message) VALUES (?, ?, ?, ?, ?);",
-                [req.headers.origin, req.headers.host, "Service Status Update", "Request", req.body]
+                [originIP, req.headers.host, "Service Status Update", "Request", req.body]
             );
 
             if ((req.body.status_id == 0) || (req.body.status_id == 1)) {
@@ -353,7 +354,7 @@ module.exports = (app) => {
 
                 await connection.query(
                     "INSERT INTO logs_verification (origin_ip, destination_ip, action, type, message) VALUES (?, ?, ?, ?, ?);",
-                    [req.headers.host, req.headers.origin, "Service Status Update", "Response", {
+                    [req.headers.host, originIP, "Service Status Update", "Response", {
                         status: 0,
                         message: "Status succesfully updated!"
                     }]
@@ -368,7 +369,7 @@ module.exports = (app) => {
 
                 await connection.query(
                     "INSERT INTO logs_verification (origin_ip, destination_ip, action, type, message) VALUES (?, ?, ?, ?, ?);",
-                    [req.headers.host, req.headers.origin, "Service Status Update", "Response", {
+                    [req.headers.host, originIP, "Service Status Update", "Response", {
                         status: 1,
                         message: "Error: The status_id can only be changed to 0 or 1"
                     }]
@@ -385,7 +386,7 @@ module.exports = (app) => {
 
             await connection.query(
                 "INSERT INTO logs_verification (origin_ip, destination_ip, action, type, message) VALUES (?, ?, ?, ?, ?);",
-                [req.headers.host, req.headers.origin, "Service Status Update", "Response", {
+                [req.headers.host, originIP, "Service Status Update", "Response", {
                     status: 1,
                     message: `${error}`
                 }]
@@ -1224,5 +1225,15 @@ module.exports = (app) => {
         }
 
     });
+
+    // FUNCTIONS
+
+    function getOriginIP(req) {
+        let ip = req.socket?.remoteAddress || "UNKNOWN";
+        if (ip.startsWith("::ffff:")) {
+            ip = ip.slice(7);
+        }
+        return ip;
+    }
 
 }
