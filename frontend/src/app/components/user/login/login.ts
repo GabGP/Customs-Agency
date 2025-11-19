@@ -26,6 +26,8 @@ export class LoginComponent {
   email: string = "";
   password_: string = "";
 
+  emailRegex: string = "^[a-zA-Z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$";
+
   goTo(route: string) {
     this.router.navigateByUrl(route);
   }

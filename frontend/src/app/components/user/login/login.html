@@ -13,10 +13,18 @@
         <div id="login-box">
             <h2>Welcome!</h2>
 
-            <form class="login-form">
+            <form #f="ngForm" class="login-form">
                 <mat-form-field class="input">
                     <mat-label>Email</mat-label>
-                    <input type="email" autocomplete="email" matInput [(ngModel)]="email" maxlength="32" name="email">
+                    <input type="email" autocomplete="email" matInput [(ngModel)]="email" [pattern]="emailRegex"
+                        maxlength="32" #emailModel="ngModel" name="email">
+
+                    @if (emailModel.invalid && emailModel.touched) {
+                    <mat-error>
+                        Invalid email format
+                    </mat-error>
+                    }
+
                 </mat-form-field>
 
                 <mat-form-field class="input">
@@ -24,9 +32,10 @@
                     <input type="password" autocomplete="current-password" matInput [(ngModel)]="password_"
                         maxlength="32" name="password_">
                 </mat-form-field>
-            </form>
 
-            <button mat-flat-button class="button" (click)="authUser()">Enter</button>
+                <button mat-flat-button class="button" (click)="authUser()" [disabled]="f.invalid">Enter</button>
+
+            </form>
 
             <p class="signup" (click)="goTo('usr/signup')">Create User</p>
 
