@@ -866,7 +866,13 @@ export class PackageViewComponent {
           });
 
         } else {
-          this.openSnackbar(x);
+
+          if (x.mensaje != undefined) {
+            this.openSnackbar(x.mensaje);
+          } else {
+            this.openSnackbar(x);
+          }
+          
         }
 
       },
