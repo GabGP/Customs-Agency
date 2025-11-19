@@ -1022,4 +1022,19 @@ export class BackendService {
 
   }
 
+  // GET ROLE IP
+
+  getRoleIP() {
+    let headers = this.getHeaders();
+
+    return this.http.post<any>(`${DOMAIN}/role-ip-get`, null, { headers }).
+      pipe(
+        timeout(TIMEOUT), // 1 seconds
+        catchError((error) => {
+
+          return throwError(() => error);
+        })
+      );
+  }
+
 }

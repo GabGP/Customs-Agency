@@ -270,4 +270,40 @@ module.exports = (app) => {
 
     });
 
+    // GET ROLE IP
+    app.post("/role-ip-get", async (req, res) => {
+        let connection = null;
+
+        try {
+            connection = await pool.getConnection();
+            const data = await connection.query(`SELECT role_ip_id, ip, description FROM roles_ip`);
+
+            if (data != "") {
+                res.json({
+                    status: 0,
+                    message: "IPs obtained obtained!",
+                    data: data
+                });
+
+            } else {
+                res.json({
+                    status: 2,
+                    message: "Request failed"
+                });
+            }
+
+        } catch (error) {
+            res.json({
+                status: 1,
+                message: `${error}`
+            });
+
+        } finally {
+            if (connection) {
+                connection.release();
+            }
+        }
+
+    });
+
 }
