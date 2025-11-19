@@ -64,7 +64,7 @@ export class LogsPaymentsComponent {
 
   ngOnInit(): void {
 
-    this.backend.getLogsDUCASubmition().subscribe({
+    this.backend.getLogsPayments().subscribe({
       next: x => {
 
         if (x.data != undefined) {
@@ -79,7 +79,7 @@ export class LogsPaymentsComponent {
 
   refreshTable() {
 
-    this.backend.getLogsDUCASubmition().subscribe({
+    this.backend.getLogsPayments().subscribe({
       next: x => {
 
         if (x.data != undefined) {
