@@ -32,7 +32,7 @@ import { MatTooltip } from '@angular/material/tooltip';
   styleUrl: './logs-verification.scss'
 })
 export class LogsVerificationComponent {
-    private backend = inject(BackendService);
+  private backend = inject(BackendService);
   private status = inject(StateService);
   private dialog = inject(MatDialog);
   private router = inject(Router);
@@ -56,7 +56,7 @@ export class LogsVerificationComponent {
 
   // Table Attributes
   displayedColumns = ['log_id', 'origin_ip', 'destination_ip', 'action', 'type', 'time', 'view_message'];
-  
+
 
   openSnackbar(message: string) {
     this.snackbar.open(message, 'OK');
