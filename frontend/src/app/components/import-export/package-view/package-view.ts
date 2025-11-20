@@ -956,7 +956,7 @@ export class PackageViewComponent {
                           }
 
                         },
-                        error: err => this.openSnackbar(err)
+                        error: err => this.openSnackbar(JSON.stringify(err))
 
                       });
 
@@ -981,7 +981,7 @@ export class PackageViewComponent {
 
             this.backend.logPayment("Payment", "Request", JSON.stringify(message), COUNTRY).subscribe();
             this.backend.logPayment("Payment", "Response", err, COUNTRY).subscribe();
-            this.openSnackbar(err)
+            this.openSnackbar(JSON.stringify(err))
 
           }
 
