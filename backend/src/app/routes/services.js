@@ -157,7 +157,7 @@ module.exports = (app) => {
 
                 if (currPackage.paquete_id != undefined) {
 
-                    if (currPackage.precio_cont_usd > 0 && currPackage.precio_cont_usd <= 9999999999.99) {
+                    if ((currPackage.precio_cont_usd > 0 && currPackage.precio_cont_usd <= 9999999999.99) || (currPackage.precio_cont_$ > 0 && currPackage.precio_cont_$ <= 9999999999.99)) {
 
                         if (currPackage.volumen_m3 > 0 && currPackage.volumen_m3 <= 999999999) {
 
@@ -165,10 +165,21 @@ module.exports = (app) => {
 
                                 if (currPackage.unidades > 0 && currPackage.unidades <= 999999999) {
 
-                                    await connection.query(
+                                    if (currPackage.precio_cont_usd != undefined) {
+
+                                        await connection.query(
                                         "UPDATE paquetes SET descripcion = ?, unidades = ?, peso_kg = ?, volumen_m3 = ?, precio_cont_usd = ?, categoria = ? WHERE id = ? AND tracking_number = ?;",
                                         [currPackage.descripcion, currPackage.unidades, currPackage.peso_kg, currPackage.volumen_m3, currPackage.precio_cont_usd, currPackage.categoria, currPackage.paquete_id, currPackage.tracking_number]
                                     );
+
+                                    } else {
+                                        await connection.query(
+                                        "UPDATE paquetes SET descripcion = ?, unidades = ?, peso_kg = ?, volumen_m3 = ?, precio_cont_usd = ?, categoria = ? WHERE id = ? AND tracking_number = ?;",
+                                        [currPackage.descripcion, currPackage.unidades, currPackage.peso_kg, currPackage.volumen_m3, currPackage.precio_cont_$, currPackage.categoria, currPackage.paquete_id, currPackage.tracking_number]
+                                    );
+                                    }
+
+                                    
 
                                 } else {
 
@@ -196,7 +207,7 @@ module.exports = (app) => {
 
                 } else {
 
-                    if (currPackage.precio_cont_usd > 0 && currPackage.precio_cont_usd <= 9999999999.99) {
+                    if ((currPackage.precio_cont_usd > 0 && currPackage.precio_cont_usd <= 9999999999.99) || (currPackage.precio_cont_$ > 0 && currPackage.precio_cont_$ <= 9999999999.99)) {
 
                         if (currPackage.volumen_m3 > 0 && currPackage.volumen_m3 <= 999999999) {
 
@@ -204,10 +215,19 @@ module.exports = (app) => {
 
                                 if (currPackage.unidades > 0 && currPackage.unidades <= 999999999) {
 
-                                    await connection.query(
-                                        "INSERT INTO paquetes (tracking_number, descripcion, fecha_carga_sistema, unidades, peso_kg, volumen_m3, precio_cont_usd, categoria) VALUES (?, ?, DATE_FORMAT(NOW(),'%Y%m%d'), ?, ?, ?, ?, ?);",
-                                        [currPackage.tracking_number, currPackage.descripcion, currPackage.unidades, currPackage.peso_kg, currPackage.volumen_m3, currPackage.precio_cont_usd, currPackage.categoria]
-                                    );
+                                    if (currPackage.precio_cont_usd != undefined) {
+
+                                        await connection.query(
+                                            "INSERT INTO paquetes (tracking_number, descripcion, fecha_carga_sistema, unidades, peso_kg, volumen_m3, precio_cont_usd, categoria) VALUES (?, ?, DATE_FORMAT(NOW(),'%Y%m%d'), ?, ?, ?, ?, ?);",
+                                            [currPackage.tracking_number, currPackage.descripcion, currPackage.unidades, currPackage.peso_kg, currPackage.volumen_m3, currPackage.precio_cont_usd, currPackage.categoria]
+                                        );
+
+                                    } else {
+                                        await connection.query(
+                                            "INSERT INTO paquetes (tracking_number, descripcion, fecha_carga_sistema, unidades, peso_kg, volumen_m3, precio_cont_usd, categoria) VALUES (?, ?, DATE_FORMAT(NOW(),'%Y%m%d'), ?, ?, ?, ?, ?);",
+                                            [currPackage.tracking_number, currPackage.descripcion, currPackage.unidades, currPackage.peso_kg, currPackage.volumen_m3, currPackage.precio_cont_$, currPackage.categoria]
+                                        );
+                                    }
 
                                 } else {
 
@@ -245,21 +265,39 @@ module.exports = (app) => {
                     [currPackage.paquete_id, currPackage.tracking_number]
                 );
 
-                await connection.query(
-                    "INSERT INTO paquetes_eliminados (id, tracking_number, descripcion, fecha_carga_sistema, unidades, peso_kg, volumen_m3, precio_cont_usd, categoria, comentario) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?);",
-                    [
-                        currPackage.paquete_id,
-                        currPackage.tracking_number,
-                        deletedPackage[0].descripcion,
-                        deletedPackage[0].fecha_carga_sistema,
-                        deletedPackage[0].unidades,
-                        deletedPackage[0].peso_kg,
-                        deletedPackage[0].volumen_m3,
-                        deletedPackage[0].precio_cont_usd,
-                        deletedPackage[0].categoria,
-                        currPackage.comentario
-                    ]
-                );
+                if (deletedPackage[0].precio_cont_usd != undefined) {
+                    await connection.query(
+                        "INSERT INTO paquetes_eliminados (id, tracking_number, descripcion, fecha_carga_sistema, unidades, peso_kg, volumen_m3, precio_cont_usd, categoria, comentario) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?);",
+                        [
+                            currPackage.paquete_id,
+                            currPackage.tracking_number,
+                            deletedPackage[0].descripcion,
+                            deletedPackage[0].fecha_carga_sistema,
+                            deletedPackage[0].unidades,
+                            deletedPackage[0].peso_kg,
+                            deletedPackage[0].volumen_m3,
+                            deletedPackage[0].precio_cont_usd,
+                            deletedPackage[0].categoria,
+                            currPackage.comentario
+                        ]
+                    );
+                } else {
+                    await connection.query(
+                        "INSERT INTO paquetes_eliminados (id, tracking_number, descripcion, fecha_carga_sistema, unidades, peso_kg, volumen_m3, precio_cont_usd, categoria, comentario) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?);",
+                        [
+                            currPackage.paquete_id,
+                            currPackage.tracking_number,
+                            deletedPackage[0].descripcion,
+                            deletedPackage[0].fecha_carga_sistema,
+                            deletedPackage[0].unidades,
+                            deletedPackage[0].peso_kg,
+                            deletedPackage[0].volumen_m3,
+                            deletedPackage[0].precio_cont_$,
+                            deletedPackage[0].categoria,
+                            currPackage.comentario
+                        ]
+                    );
+                }
 
                 await connection.query(
                     "DELETE FROM paquetes WHERE id = ? AND tracking_number = ?;",
