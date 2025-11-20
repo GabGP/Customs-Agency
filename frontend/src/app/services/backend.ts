@@ -448,7 +448,7 @@ export class BackendService {
   getTransports_BE() {
     let headers = this.getHeaders();
 
-    return this.http.get<any>(`${E_DOMAIN}/sat/api/listado_transportes.php`, { headers }).
+    return this.http.get<any>(`${E_DOMAIN}/sat/api/ListadoTransportes.php`, { headers }).
       pipe(
         timeout(TIMEOUT), // 1 seconds
         catchError((error) => {
@@ -476,7 +476,7 @@ export class BackendService {
   getCategories_BE() {
     let headers = this.getHeaders();
 
-    return this.http.get<any>(`${E_DOMAIN}/sat/api/listado_categorias.php`, { headers }).
+    return this.http.get<any>(`${E_DOMAIN}/sat/api/ListadoCategorias.php`, { headers }).
       pipe(
         timeout(TIMEOUT), // 1 seconds
         catchError((error) => {
@@ -517,7 +517,7 @@ export class BackendService {
 
     switch (country) {
       case 'BE':
-        return this.http.post<any>(`${E_DOMAIN}/sat/api/recibir_duca.php`, body, { headers }).
+        return this.http.post<any>(`${E_DOMAIN}/sat/api/RecepcionDuca.php`, body, { headers }).
           pipe(
             timeout(5000 + TIMEOUT), // 1 seconds
             catchError((error) => {
@@ -559,14 +559,15 @@ export class BackendService {
 
   }
 
-  consultDUCA(duca_id: number, country: string) {
+  consultDUCA(duca_id: number, blanding_id: number, country: string) {
     let headers = this.getHeaders();
 
     let body = { "idDuca": duca_id }
+    let blanding = { "Blanding": blanding_id };
 
     switch (country) {
       case 'BE':
-        return this.http.get<any>(`${E_DOMAIN}/sat/api/consultar_duca.php?id=${duca_id}`, { headers }).
+        return this.http.post<any>(`${E_DOMAIN}/sat/api/ConsultaDucaxBlanding.php`, blanding, { headers }).
           pipe(
             timeout(TIMEOUT), // 1 seconds
             catchError((error) => {
@@ -619,7 +620,7 @@ export class BackendService {
 
     switch (country) {
       case 'BE':
-        return this.http.post<any>(`${E_DOMAIN}/sat/api/registrar_pago.php`, body, { headers }).
+        return this.http.post<any>(`${E_DOMAIN}/sat/api/PagoDuca.php`, body, { headers }).
           pipe(
             timeout(TIMEOUT), // 1 seconds
             catchError((error) => {

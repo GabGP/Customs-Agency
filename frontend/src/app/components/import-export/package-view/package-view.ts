@@ -61,6 +61,7 @@ export class PackageViewComponent {
 
   timeout = signal(false);
   isCategoriesLoading = signal(true);
+  blanding = signal(0);
 
   // Edit Mode
 
@@ -154,6 +155,7 @@ export class PackageViewComponent {
                 status: x.data[0].status
               };
 
+              this.blanding.set(x.data[0].blanding);
               this.service_type = x.data[0].exp_imp;
               this.country_origin = x.data[0].pais_origen;
               this.country_destination = x.data[0].pais_destino;
@@ -204,7 +206,7 @@ export class PackageViewComponent {
 
                           let body = { "idDuca": this.duca_id() }
 
-                          this.backend.consultDUCA(this.duca_id(), COUNTRY).subscribe({
+                          this.backend.consultDUCA(this.duca_id(), this.blanding(), COUNTRY).subscribe({
                             next: x => {
                               //console.log(`DUCA: ${JSON.stringify(x)}`);
                               this.backend.logPayment("Consult DUCA", "Request", JSON.stringify(body), COUNTRY).subscribe();
@@ -291,6 +293,7 @@ export class PackageViewComponent {
                         status: x.data[0].status
                       };
 
+                      this.blanding.set(x.data[0].blanding);
                       this.service_type = x.data[0].exp_imp;
                       this.country_origin = x.data[0].pais_origen;
                       this.country_destination = x.data[0].pais_destino;
@@ -337,7 +340,7 @@ export class PackageViewComponent {
                                 if (this.currService().status_id == 2) {
                                   const COUNTRY = (this.service_type == 0) ? this.country_origin : this.country_destination;
 
-                                  this.backend.consultDUCA(this.duca_id(), COUNTRY).subscribe(x => {
+                                  this.backend.consultDUCA(this.duca_id(), this.blanding(), COUNTRY).subscribe(x => {
                                     //console.log(`DUCA: ${JSON.stringify(x)}`);
 
                                     if (x.Saldo != undefined) {
@@ -921,7 +924,7 @@ export class PackageViewComponent {
 
               let body = { "idDuca": this.duca_id() }
 
-              this.backend.consultDUCA(this.duca_id(), COUNTRY).subscribe({
+              this.backend.consultDUCA(this.duca_id(), this.blanding(), COUNTRY).subscribe({
                 next: x => {
                   //console.log(`DUCA: ${JSON.stringify(x)}`);
                   this.backend.logPayment("Consult DUCA", "Request", JSON.stringify(body), COUNTRY).subscribe();
