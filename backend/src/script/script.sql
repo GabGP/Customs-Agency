@@ -73,6 +73,8 @@ CREATE TABLE exportaciones_importaciones
     exp_imp INT NOT NULL,
     status_id INT NOT NULL,
     time timestamp NOT NULL,
+    aduana varchar(2),
+    sat varchar(2),
     UNIQUE(blanding),
     PRIMARY KEY(tracking_number),
     FOREIGN KEY(status_id) REFERENCES status_imp_exp (id)

@@ -789,7 +789,9 @@ module.exports = (app) => {
                     p.volumen_m3 ,
                     p.precio_cont_usd ,
                     ei.status_id ,
-                    sie.descripcion AS status
+                    sie.descripcion AS status ,
+                    ei.aduana ,
+                    ei.sat
                 FROM
                     exportaciones_importaciones ei,
                     paquetes p,
@@ -881,7 +883,9 @@ module.exports = (app) => {
                     p.volumen_m3 ,
                     p.precio_cont_usd ,
                     ei.status_id ,
-                    sie.descripcion AS status
+                    sie.descripcion AS status ,
+                    ei.aduana ,
+                    ei.sat
                 FROM
                     exportaciones_importaciones ei,
                     paquetes p,
@@ -972,6 +976,62 @@ module.exports = (app) => {
                     message: "Request failed"
                 });
             }
+
+        } catch (error) {
+            res.json({
+                status: 1,
+                message: `${error}`
+            });
+
+        } finally {
+            if (connection) {
+                connection.release();
+            }
+        }
+
+    });
+
+    //UPDATE CUSTOMS
+    app.post("/service-customs-update", async (req, res) => {
+        let connection = null;
+
+        try {
+            connection = await pool.getConnection();
+            await connection.query("UPDATE exportaciones_importaciones SET aduana = ? WHERE tracking_number = ?",
+                [req.body.aduana, req.body.tracking_number]);
+
+            res.json({
+                status: 0,
+                message: "Aduana succesfully updated!"
+            });
+
+        } catch (error) {
+            res.json({
+                status: 1,
+                message: `${error}`
+            });
+
+        } finally {
+            if (connection) {
+                connection.release();
+            }
+        }
+
+    });
+
+    //UPDATE SAT
+    app.post("/service-sat-update", async (req, res) => {
+        let connection = null;
+
+        try {
+            connection = await pool.getConnection();
+            await connection.query("UPDATE exportaciones_importaciones SET sat = ? WHERE tracking_number = ?",
+                [req.body.sat, req.body.tracking_number]);
+
+            res.json({
+                status: 0,
+                message: "SAT succesfully updated!"
+            });
 
         } catch (error) {
             res.json({

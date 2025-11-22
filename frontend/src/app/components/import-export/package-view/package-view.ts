@@ -155,6 +155,10 @@ export class PackageViewComponent {
                 status: x.data[0].status
               };
 
+              if (x.data[0].sat != null) {
+                this.processingCountry.set(x.data[0].sat);
+              }
+
               this.blanding.set(x.data[0].blanding);
               this.service_type = x.data[0].exp_imp;
               this.country_origin = x.data[0].pais_origen;
@@ -202,15 +206,13 @@ export class PackageViewComponent {
 
                         if (this.currService().status_id == 2) {
 
-                          const COUNTRY = (this.service_type == 0) ? this.country_origin : this.country_destination;
-
                           let body = { "idDuca": this.duca_id() }
 
-                          this.backend.consultDUCA(this.duca_id(), this.blanding(), COUNTRY).subscribe({
+                          this.backend.consultDUCA(this.duca_id(), this.blanding(), this.processingCountry()).subscribe({
                             next: x => {
                               //console.log(`DUCA: ${JSON.stringify(x)}`);
-                              this.backend.logPayment("Consult DUCA", "Request", JSON.stringify(body), COUNTRY).subscribe();
-                              this.backend.logPayment("Consult DUCA", "Response", x, COUNTRY).subscribe();
+                              this.backend.logPayment("Consult DUCA", "Request", JSON.stringify(body), this.processingCountry()).subscribe();
+                              this.backend.logPayment("Consult DUCA", "Response", x, this.processingCountry()).subscribe();
 
                               if (x.Saldo != undefined) {
                                 this.toPay.set(x.Saldo);
@@ -220,8 +222,8 @@ export class PackageViewComponent {
                             },
                             error: err => {
 
-                              this.backend.logPayment("Consult DUCA", "Request", JSON.stringify(body), COUNTRY).subscribe();
-                              this.backend.logPayment("Consult DUCA", "Response", err, COUNTRY).subscribe();
+                              this.backend.logPayment("Consult DUCA", "Request", JSON.stringify(body), this.processingCountry()).subscribe();
+                              this.backend.logPayment("Consult DUCA", "Response", err, this.processingCountry()).subscribe();
 
                             }
                           });
@@ -293,6 +295,10 @@ export class PackageViewComponent {
                         status: x.data[0].status
                       };
 
+                      if (x.data[0].sat != null) {
+                        this.processingCountry.set(x.data[0].sat);
+                      }
+
                       this.blanding.set(x.data[0].blanding);
                       this.service_type = x.data[0].exp_imp;
                       this.country_origin = x.data[0].pais_origen;
@@ -338,9 +344,8 @@ export class PackageViewComponent {
                                 this.duca_id.set(x.data[0].duca_id);
 
                                 if (this.currService().status_id == 2) {
-                                  const COUNTRY = (this.service_type == 0) ? this.country_origin : this.country_destination;
 
-                                  this.backend.consultDUCA(this.duca_id(), this.blanding(), COUNTRY).subscribe(x => {
+                                  this.backend.consultDUCA(this.duca_id(), this.blanding(), this.processingCountry()).subscribe(x => {
                                     //console.log(`DUCA: ${JSON.stringify(x)}`);
 
                                     if (x.Saldo != undefined) {
@@ -533,6 +538,20 @@ export class PackageViewComponent {
     return json.user_id != undefined ? json.user_id.valueOf() : 0;
   }
 
+  // Change Processing Country
+
+  processingCountry = signal('FR');
+
+  changeProcessingCountry() {
+
+    if (this.processingCountry() == 'FR') {
+      this.processingCountry.set('BE');
+    } else {
+      this.processingCountry.set('FR');
+    }
+
+  }
+
   // Packages
 
   packages: any[] = [];
@@ -673,11 +692,10 @@ export class PackageViewComponent {
 
   }
 
-  // Submit Packages for Verification
+  // Submit Packages for Verification - Customs
 
   submitPackagesForVerification() {
     const CUSTOMS_AGENCY_ID = "2147483647";
-    const COUNTRY = (this.service_type == 0) ? this.country_origin : this.country_destination;
 
     var message = {
       "Encabezado": {
@@ -703,11 +721,11 @@ export class PackageViewComponent {
       message.paquetes.push(currContent);
     });
 
-    this.backend.submitPackagesForVerification(message, COUNTRY).subscribe({
+    this.backend.submitPackagesForVerification(message, this.processingCountry()).subscribe({
       next: x => {
 
-        this.backend.logVerification("Verification", "Request", JSON.stringify(message), COUNTRY).subscribe();
-        this.backend.logVerification("Verification", "Response", x, COUNTRY).subscribe();
+        this.backend.logVerification("Verification", "Request", JSON.stringify(message), this.processingCountry()).subscribe();
+        this.backend.logVerification("Verification", "Response", x, this.processingCountry()).subscribe();
 
         if (x.success) {
           this.openSnackbar(x.message);
@@ -740,8 +758,8 @@ export class PackageViewComponent {
       },
       error: err => {
 
-        this.backend.logVerification("Verification", "Request", JSON.stringify(message), COUNTRY).subscribe();
-        this.backend.logVerification("Verification", "Response", err, COUNTRY).subscribe();
+        this.backend.logVerification("Verification", "Request", JSON.stringify(message), this.processingCountry()).subscribe();
+        this.backend.logVerification("Verification", "Response", err, this.processingCountry()).subscribe();
 
         if (err.message != undefined) {
           this.openSnackbar(err.message)
@@ -757,7 +775,7 @@ export class PackageViewComponent {
 
   }
 
-  // Request Updates and Verification - Simulation
+  // Request Updates and Verification - Simulation - Customs
 
   requestUpdatesAndVerification() {
 
@@ -784,14 +802,13 @@ export class PackageViewComponent {
 
   }
 
-  // Approve Registration
+  // Approve Registration - SAT
 
   duca_id = signal(0);
 
   approveRegistration() {
     const CUSTOMS_AGENCY_ID = "2147483647";
     const COUNTRY_ISSUED = "FR";
-    const COUNTRY = (this.service_type == 0) ? this.country_origin : this.country_destination;
     var currDateTime = new Date();
     const DATE_ISSUED = new DatePipe("en-US").transform(currDateTime, 'yMMdd');
 
@@ -826,11 +843,11 @@ export class PackageViewComponent {
 
     // console.log(message);
 
-    this.backend.submitDUCA(message, COUNTRY).subscribe({
+    this.backend.submitDUCA(message, this.processingCountry()).subscribe({
       next: x => {
         //console.log(`PackagesToService: ${JSON.stringify(x)}`);
-        this.backend.logDUCASubmition("DUCA Submition", "Request", JSON.stringify(message), COUNTRY).subscribe();
-        this.backend.logDUCASubmition("DUCA Submition", "Response", x, COUNTRY).subscribe();
+        this.backend.logDUCASubmition("DUCA Submition", "Request", JSON.stringify(message), this.processingCountry()).subscribe();
+        this.backend.logDUCASubmition("DUCA Submition", "Response", x, this.processingCountry()).subscribe();
 
         if (x.ID != undefined) {
           this.openSnackbar("Submission successful!"); // Success!
@@ -859,7 +876,14 @@ export class PackageViewComponent {
                   default:
                     // Success!
 
-                    this.ngOnInit();
+                    this.backend.updateServiceSAT(this.processingCountry(), this.currTrackingNumber).subscribe({
+                      next: x => {
+                        this.ngOnInit();
+                      },
+                      error: err => {
+                        console.log(err)
+                      }
+                    })
                     break;
                 }
 
@@ -876,14 +900,14 @@ export class PackageViewComponent {
           } else {
             this.openSnackbar(x);
           }
-          
+
         }
 
       },
       error: err => {
 
-        this.backend.logDUCASubmition("DUCA Submition", "Request", JSON.stringify(message), COUNTRY).subscribe();
-        this.backend.logDUCASubmition("DUCA Submition", "Response", err, COUNTRY).subscribe();
+        this.backend.logDUCASubmition("DUCA Submition", "Request", JSON.stringify(message), this.processingCountry()).subscribe();
+        this.backend.logDUCASubmition("DUCA Submition", "Response", err, this.processingCountry()).subscribe();
 
         this.openSnackbar(err)
       }
@@ -892,15 +916,13 @@ export class PackageViewComponent {
 
   }
 
-  // Send Payment Confirmation
+  // Send Payment Confirmation - SAT
 
   receiptNumber: number = 0;
   amount: number = 0;
   toPay = signal(-1);
 
   sendPaymentConfirmation() {
-
-    const COUNTRY = (this.service_type == 0) ? this.country_origin : this.country_destination;
 
     if (this.toPay() >= 0) {
 
@@ -912,11 +934,11 @@ export class PackageViewComponent {
           "Recibo": this.receiptNumber
         }
 
-        this.backend.payDUCA(this.duca_id(), this.amount, this.receiptNumber, COUNTRY).subscribe({
+        this.backend.payDUCA(this.duca_id(), this.amount, this.receiptNumber, this.processingCountry()).subscribe({
           next: x => {
 
-            this.backend.logPayment("Payment", "Request", JSON.stringify(message), COUNTRY).subscribe();
-            this.backend.logPayment("Payment", "Response", x, COUNTRY).subscribe();
+            this.backend.logPayment("Payment", "Request", JSON.stringify(message), this.processingCountry()).subscribe();
+            this.backend.logPayment("Payment", "Response", x, this.processingCountry()).subscribe();
 
             this.openSnackbar(x.mensaje);
 
@@ -924,11 +946,11 @@ export class PackageViewComponent {
 
               let body = { "idDuca": this.duca_id() }
 
-              this.backend.consultDUCA(this.duca_id(), this.blanding(), COUNTRY).subscribe({
+              this.backend.consultDUCA(this.duca_id(), this.blanding(), this.processingCountry()).subscribe({
                 next: x => {
                   //console.log(`DUCA: ${JSON.stringify(x)}`);
-                  this.backend.logPayment("Consult DUCA", "Request", JSON.stringify(body), COUNTRY).subscribe();
-                  this.backend.logPayment("Consult DUCA", "Response", x, COUNTRY).subscribe();
+                  this.backend.logPayment("Consult DUCA", "Request", JSON.stringify(body), this.processingCountry()).subscribe();
+                  this.backend.logPayment("Consult DUCA", "Response", x, this.processingCountry()).subscribe();
 
                   if (x.Saldo != undefined) {
                     this.toPay.set(x.Saldo);
@@ -966,8 +988,8 @@ export class PackageViewComponent {
                 },
                 error: err => {
 
-                  this.backend.logPayment("Consult DUCA", "Request", JSON.stringify(body), COUNTRY).subscribe();
-                  this.backend.logPayment("Consult DUCA", "Response", err, COUNTRY).subscribe();
+                  this.backend.logPayment("Consult DUCA", "Request", JSON.stringify(body), this.processingCountry()).subscribe();
+                  this.backend.logPayment("Consult DUCA", "Response", err, this.processingCountry()).subscribe();
 
                   this.openSnackbar(err)
                 }
@@ -979,8 +1001,8 @@ export class PackageViewComponent {
           },
           error: err => {
 
-            this.backend.logPayment("Payment", "Request", JSON.stringify(message), COUNTRY).subscribe();
-            this.backend.logPayment("Payment", "Response", err, COUNTRY).subscribe();
+            this.backend.logPayment("Payment", "Request", JSON.stringify(message), this.processingCountry()).subscribe();
+            this.backend.logPayment("Payment", "Response", err, this.processingCountry()).subscribe();
             this.openSnackbar(JSON.stringify(err))
 
           }
