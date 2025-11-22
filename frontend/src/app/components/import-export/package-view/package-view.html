@@ -573,6 +573,61 @@
 
         }
 
+        @if (adminView()) {
+
+        @switch (currService().status_id) {
+
+        @case (-1) {
+
+        <div class="processing-message">
+
+            <button (click)="changeProcessingCountry()" matTooltip="You can decide who gets to process this step."
+                mat-button class="change-processing">
+                <mat-icon>
+                    change_circle
+                </mat-icon>
+                Who is going to process this step?: {{(processingCountry() == 'FR')? 'France' : 'Belgium'}}
+            </button>
+
+        </div>
+
+        }
+
+        @case (1) {
+
+        <div class="processing-message">
+
+            <button (click)="changeProcessingCountry()" matTooltip="You can decide who gets to process this step."
+                mat-button class="change-processing">
+                <mat-icon>
+                    change_circle
+                </mat-icon>
+                Who is going to process this step?: {{(processingCountry() == 'FR')? 'France' : 'Belgium'}}
+            </button>
+
+        </div>
+
+        }
+
+        @case (2) {
+
+        <div class="processing-message">
+
+            <button (click)="changeProcessingCountry()" matTooltip="You can decide who gets to process this step."
+                mat-button class="change-processing" disabled>
+                <mat-icon>
+                    change_circle
+                </mat-icon>
+                Who is going to process this step?: {{(processingCountry() == 'FR')? 'France' : 'Belgium'}}
+            </button>
+
+        </div>
+
+        }
+        }
+
+        }
+
         <mat-card appearance="outlined" class="bottom-card">
 
             @if (adminView()) {
@@ -588,7 +643,10 @@
 
             @case (0) {
 
-            <p>Waiting for Updates and Verification...</p>
+            <button mat-flat-button (click)="requestUpdatesAndVerification()" class="submit-button">
+                <mat-icon>check</mat-icon>
+                Request Updates and Verification
+            </button>
 
             }
 
