@@ -46,7 +46,6 @@ export class PackageRegistrationComponent {
   countries = computed(() => this.status.status().countries);
   transportAPI = computed(() => this.status.status().transportAPI);
   categoriesAPI = computed(() => this.status.status().categoriesAPI);
-  localMode = signal(false);
 
   goTo(route: string) {
     this.router.navigateByUrl(route);
@@ -244,10 +243,18 @@ export class PackageRegistrationComponent {
     return json.user_id != undefined ? json.user_id.valueOf() : 0;
   }
 
-  // Change Local Mode
+  // Change Processing Country
+  
+  processingCountry = signal('FR');
 
-  changeLocalMode() {
-    this.localMode.set(!this.localMode());
+  changeProcessingCountry() {
+
+    if (this.processingCountry() == 'FR') {
+      this.processingCountry.set('BE');
+    } else {
+      this.processingCountry.set('FR');
+    }
+
   }
 
   // Packages
@@ -360,15 +367,11 @@ export class PackageRegistrationComponent {
                 "paquetes": this.packages
               };
 
-              if (this.localMode() == false) {
-
-                const COUNTRY_PROCESSING = (this.service_type == 0) ? this.country_origin : this.country_destination;
-
-                this.backend.addService(service, this.packages, COUNTRY_PROCESSING).subscribe({
+                this.backend.addService(service, this.packages, this.processingCountry()).subscribe({
                   next: x => {
-                    if (COUNTRY_PROCESSING != "FR") {
-                      this.backend.logRegistration("Registration", "Request", JSON.stringify(body), COUNTRY_PROCESSING).subscribe();
-                      this.backend.logRegistration("Registration", "Response", x, COUNTRY_PROCESSING).subscribe();
+                    if (this.processingCountry() != "FR") {
+                      this.backend.logRegistration("Registration", "Request", JSON.stringify(body), this.processingCountry()).subscribe();
+                      this.backend.logRegistration("Registration", "Response", x, this.processingCountry()).subscribe();
                     }
 
                     if (x.message != undefined) {
@@ -384,35 +387,12 @@ export class PackageRegistrationComponent {
                     }
 
                   },
-                  error: err => { 
+                  error: err => {
                     this.openSnackbar(err)
-                    this.backend.logRegistration("Registration", "Request", JSON.stringify(body), COUNTRY_PROCESSING).subscribe();
-                    this.backend.logRegistration("Registration", "Response", err, COUNTRY_PROCESSING).subscribe();
+                    this.backend.logRegistration("Registration", "Request", JSON.stringify(body), this.processingCountry()).subscribe();
+                    this.backend.logRegistration("Registration", "Response", err, this.processingCountry()).subscribe();
                   }
                 });
-
-              } else {
-                const COUNTRY_PROCESSING = 'FR'
-
-                this.backend.addService(service, this.packages, COUNTRY_PROCESSING).subscribe({
-                  next: x => {
-                    if (x.message != undefined) {
-                      this.openSnackbar(x.message);
-                    } else if (x.mensaje != undefined) {
-                      this.openSnackbar(x.mensaje);
-                    } else {
-                      this.openSnackbar(JSON.stringify(x))
-                    }
-
-                    if ((x.status == 0) || (x.status == 200)) {
-                      this.goTo("services");
-                    }
-
-                  },
-                  error: err => this.openSnackbar(err)
-                });
-
-              }
 
             }
 

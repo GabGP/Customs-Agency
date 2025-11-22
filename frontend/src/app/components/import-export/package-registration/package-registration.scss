@@ -60,13 +60,14 @@
 
     }
 
-    .local-mode-message {
+    .processing-message {
+        margin-top: 20px;
         width: 800px;
 
         display: flex;
         flex-direction: column;
 
-        .change-mode {
+        .change-processing {
             justify-items: center;
         }
     }
