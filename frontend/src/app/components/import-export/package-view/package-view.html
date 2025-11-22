@@ -689,10 +689,16 @@
 
             }
 
+            @else if ((toPay() == undefined) || (toPay() == null) || (toPay() == -1)) {
+                
+                <p>There was an error while getting the amount to pay.</p>
+                <p>Please try again later or get in contact with an admin.</p>
+            }
+
             @else {
 
             <p>
-                Payment has been completed!
+                The payment has been completed!
             </p>
 
             <button mat-flat-button (click)="completeTheProcess()" class="submit-button">
