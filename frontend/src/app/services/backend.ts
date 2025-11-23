@@ -3,8 +3,8 @@ import { inject, Injectable } from '@angular/core';
 import { CountriesResponse, ImportExportPackagesResponse, ImportExportResponse, ImportExportStatusResponse, PackagesResponse, UsersResponse } from '../models/response.model';
 import { catchError, throwError, timeout } from 'rxjs';
 
-const DOMAIN = "http://26.94.87.242:3333" // PC
-// const DOMAIN = "http://26.65.135.152:3333" // Laptop
+// const DOMAIN = "http://26.94.87.242:3333" // PC
+const DOMAIN = "http://26.65.135.152:3333" // Laptop
 const C_DOMAIN = "http://26.52.44.2:3030"
 const J_DOMAIN = DOMAIN
 
