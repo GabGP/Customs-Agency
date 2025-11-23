@@ -207,11 +207,18 @@ export class PackageViewComponent {
                         if (this.currService().status_id == 2) {
 
                           let body = { "idDuca": this.duca_id() }
+                          let blanding = { "Blanding": this.blanding() }
 
                           this.backend.consultDUCA(this.duca_id(), this.blanding(), this.processingCountry()).subscribe({
                             next: x => {
                               //console.log(`DUCA: ${JSON.stringify(x)}`);
-                              this.backend.logPayment("Consult DUCA", "Request", JSON.stringify(body), this.processingCountry()).subscribe();
+
+                              if (this.processingCountry() == "BE") {
+                                this.backend.logPayment("Consult DUCA", "Request", JSON.stringify(blanding), this.processingCountry()).subscribe();
+                              } else {
+                                this.backend.logPayment("Consult DUCA", "Request", JSON.stringify(body), this.processingCountry()).subscribe();
+                              }
+
                               this.backend.logPayment("Consult DUCA", "Response", x, this.processingCountry()).subscribe();
 
                               if (x.Saldo != undefined) {
@@ -222,7 +229,12 @@ export class PackageViewComponent {
                             },
                             error: err => {
 
-                              this.backend.logPayment("Consult DUCA", "Request", JSON.stringify(body), this.processingCountry()).subscribe();
+                              if (this.processingCountry() == "BE") {
+                                this.backend.logPayment("Consult DUCA", "Request", JSON.stringify(blanding), this.processingCountry()).subscribe();
+                              } else {
+                                this.backend.logPayment("Consult DUCA", "Request", JSON.stringify(body), this.processingCountry()).subscribe();
+                              }
+
                               this.backend.logPayment("Consult DUCA", "Response", err, this.processingCountry()).subscribe();
 
                             }
@@ -345,14 +357,38 @@ export class PackageViewComponent {
 
                                 if (this.currService().status_id == 2) {
 
-                                  this.backend.consultDUCA(this.duca_id(), this.blanding(), this.processingCountry()).subscribe(x => {
-                                    //console.log(`DUCA: ${JSON.stringify(x)}`);
+                                  let body = { "idDuca": this.duca_id() }
+                                  let blanding = { "Blanding": this.blanding() }
 
-                                    if (x.Saldo != undefined) {
-                                      this.toPay.set(x.Saldo);
+                                  this.backend.consultDUCA(this.duca_id(), this.blanding(), this.processingCountry()).subscribe({
+                                    next: x => {
+                                      //console.log(`DUCA: ${JSON.stringify(x)}`);
+
+                                      if (this.processingCountry() == "BE") {
+                                        this.backend.logPayment("Consult DUCA", "Request", JSON.stringify(blanding), this.processingCountry()).subscribe();
+                                      } else {
+                                        this.backend.logPayment("Consult DUCA", "Request", JSON.stringify(body), this.processingCountry()).subscribe();
+                                      }
+
+                                      this.backend.logPayment("Consult DUCA", "Response", x, this.processingCountry()).subscribe();
+
+                                      if (x.Saldo != undefined) {
+                                        this.toPay.set(x.Saldo);
+
+                                      }
+
+                                    },
+                                    error: err => {
+
+                                      if (this.processingCountry() == "BE") {
+                                        this.backend.logPayment("Consult DUCA", "Request", JSON.stringify(blanding), this.processingCountry()).subscribe();
+                                      } else {
+                                        this.backend.logPayment("Consult DUCA", "Request", JSON.stringify(body), this.processingCountry()).subscribe();
+                                      }
+
+                                      this.backend.logPayment("Consult DUCA", "Response", err, this.processingCountry()).subscribe();
 
                                     }
-
                                   });
 
                                 }
