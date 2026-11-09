@@ -1,208 +1,143 @@
-# Customs Agency (Agencia de Aduanas)
+<h1 align="center">Customs Agency</h1>
 
-A full-stack web application designed to manage, process, and track import and export customs procedures, package declarations, Single Central American Declaration (DUCA) workflows, tax/pricing calculations, and multi-stage audit logging.
+<p align="center">
+  <strong>A web app for a customs agency: clients register shipments, staff move them through customs, and every step is logged.</strong><br>
+  Built with Angular, Express and MariaDB as one piece of a class-wide simulation of international trade, where each student played a different organisation.
+</p>
 
-## NOTE:
+<p align="center">
+  <img src="docs/media/walkthrough.webp" width="720" alt="Walkthrough of the app: the admin menu, the step-by-step service guide, the shipment registration form with its price estimate, the five workflow states, the country catalogue and the audit log sections">
+</p>
 
-This was part of a university project between the whole class where each classmate was an entity in the customs declaration simulation. The current state of the project is for demonstration and historic purpose only as it needs the other projects to communicate.
-
----
-
-## Table of Contents
-
-- [Overview](#overview)
-- [Key Features](#key-features)
-- [System Architecture](#system-architecture)
-- [Technologies Used](#technologies-used)
-- [Database Schema](#database-schema)
-- [Prerequisites](#prerequisites)
-- [Setup & Installation](#setup--installation)
-  - [1. Database Configuration](#1-database-configuration)
-  - [2. Backend Setup](#2-backend-setup)
-  - [3. Frontend Setup](#3-frontend-setup)
-- [Running the Application](#running-the-application)
-- [API Overview](#api-overview)
-- [License](#license)
+> [!NOTE]
+> This was one part of a university simulation in which every classmate ran a different organisation (customs authority, tax office, carriers and so on), and the systems talked to each other over a private network. Running it alone works, but anything that depended on the other teams' systems, such as live transport modes and tax categories, falls back to local data or stays empty. It's kept for demonstration and as a record of the project.
 
 ---
 
-## Overview
+## What it does
 
-The **Customs Agency System** provides an end-to-end digital solution for handling international trade and customs declarations. It enables clients to submit export/import shipment registrations, declare cargo packages, monitor declaration status across lifecycle stages, compute estimated taxes and tariffs, and maintain comprehensive audit trails for customs authorities.
-
----
-
-## Key Features
-
-- 👤 **User & Role Management**: Sign up, log in, manage user profile accounts, and enforce role-based access control (`ADMIN` vs `CLIENT`).
-- 📦 **Import & Export Operations**: Register international shipments with tracking numbers, Bill of Lading (Blanding), country of origin and destination ISO codes, transport modes, and assigned customs offices.
-- 📋 **Package & Inventory Tracking**: Declare detailed package contents per shipment (unit count, weight in kg, volume in m³, item values), handle cargo package updates, and preserve deleted package records with audit notes.
-- 🔄 **Customs Workflow Pipeline**: Real-time status progression through 5 sequential stages:
-  1. `Registration Received` (-1)
-  2. `Pending Verification` (0)
-  3. `Pending DUCA Submission` (1)
-  4. `Pending Payment` (2)
-  5. `Completed!` (3)
-- 💰 **Tax & Pricing Calculation Engine**: Dynamic calculation of tariff procedure fees, dimensional tariffs (weight/volume), per-package rates, and category-specific import taxes.
-- 📜 **Audit & System Logs**: Dedicated logging modules for tracking transactional events across each process phase (`Registration`, `Verification`, `DUCA Submission`, `Payment`) along with authorized IP role records.
-- 🌍 **Master Data Management**: Catalog for ISO country codes, regional customs offices, transport types, and tax categories.
+- **Accounts with two roles.** Clients sign up and manage their profile; administrators also get the management screens.
+- **Register a shipment.** Choose import or export, transport mode, origin and destination, then declare each package (units, weight, volume, value). The app estimates the cost as you go, from the per-kilo, per-cubic-metre, per-package and per-procedure fees.
+- **Follow it through customs.** Every shipment moves through five stages: registration received, pending verification, pending submission of the DUCA (the Central American single customs declaration), pending payment, and completed.
+- **Nothing gets lost.** Removed packages are kept with a note explaining why, and every stage (registration, verification, declaration, payment) writes its own audit log, along with which partner system is behind each IP address.
+- **Keeps working when partners don't answer.** If another team's service times out, the app warns the user and falls back to its own copy of the data.
+- **Manage the reference data.** Countries, transport modes, tax categories, fees and workflow states can all be edited by an administrator.
 
 ---
 
-## System Architecture
+## Screenshots
 
-The application is built using a modern decoupled client-server architecture:
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="docs/media/admin-menu.jpg" alt="Main menu for an administrator: service information, services and taxes, plus countries, logs and states under Management">
+      <br><sub><b>Menu.</b> Administrators get a Management section on top of the client options.</sub>
+    </td>
+    <td width="50%" valign="top">
+      <img src="docs/media/register-shipment.jpg" alt="Shipment registration form with import or export, transport mode, origin, destination, packages and an estimated price, under a warning that a partner service timed out">
+      <br><sub><b>Registering a shipment,</b> with the warning shown when a partner system doesn't answer.</sub>
+    </td>
+  </tr>
+  <tr>
+    <td valign="top">
+      <img src="docs/media/service-steps.jpg" alt="Service information page listing the steps from preparing documents to paying the tax authority">
+      <br><sub><b>The process, step by step,</b> as explained to clients.</sub>
+    </td>
+    <td valign="top">
+      <img src="docs/media/workflow-states.jpg" alt="Status table with codes -1 to 3: registration received, pending verification, pending DUCA submission, pending payment, completed">
+      <br><sub><b>Workflow states,</b> editable by administrators.</sub>
+    </td>
+  </tr>
+</table>
+
+---
+
+## How it's built
 
 ```mermaid
-graph TD
-    Client["Angular 20 Frontend<br/>(Port 4200)"]
-    API["Node.js + Express REST API Backend<br/>(Port 3333)"]
-    DB[("MariaDB Database<br/>(eu_customs_agency)")]
-
-    Client -->|HTTP / JSON REST API| API
-    API -->|SQL Queries via mariadb client| DB
+graph LR
+    Browser["Angular 20 app<br/>(port 4200)"] -->|JSON over HTTP| API["Express 5 API<br/>(port 3333)"]
+    API -->|SQL| DB[("MariaDB<br/>eu_customs_agency")]
+    API -.->|requests| Partners["Other teams' systems"]
 ```
 
-- **Frontend Tier**: Single Page Application built with Angular 20 and Angular Material, featuring dynamic routing, reactive forms, state management services, and real-time status UI modules.
-- **Backend Tier**: Express 5 REST API handling request routing, payload validation, CORS header policies, and database connection pooling.
-- **Database Tier**: MariaDB relational database enforcing foreign key integrity across users, roles, shipments, packages, pricing models, and transactional audit logs.
+- **Frontend:** Angular 20 with Angular Material, TypeScript and SCSS.
+- **Backend:** Node.js with Express 5, talking to the database through the `mariadb` driver.
+- **Database:** MariaDB (or MySQL), with foreign keys tying users, shipments, packages, fees and logs together.
 
 ---
 
-## Technologies Used
+## Run it
 
-### Frontend
-- **Framework**: [Angular 20.2](https://angular.dev/)
-- **UI Components**: [Angular Material 20.2](https://material.angular.io/) / Angular CDK
-- **Language**: TypeScript 5.9
-- **Styling**: SCSS
+You need Node.js 22, npm, and MariaDB or MySQL running on port 3306.
 
-### Backend
-- **Runtime**: [Node.js](https://nodejs.org/) (v22.x recommended)
-- **Web Framework**: Express.js (v5.1.0)
-- **Database Driver**: `mariadb` (v3.4.5)
-- **Cross-Origin Handling**: `cors` (v2.8.5)
-- **Development Tooling**: `nodemon`
+**1. Database.** Create it and load the schema with its starting data:
 
-### Database
-- **DBMS**: MariaDB / MySQL
-- **Database Name**: `eu_customs_agency`
+```bash
+mysql -u root -p -e "CREATE DATABASE eu_customs_agency CHARACTER SET utf8mb4;"
+mysql -u root -p --default-character-set=utf8mb4 eu_customs_agency < backend/src/script/script.sql
+```
+
+The connection settings (host `localhost`, user `root`, empty password) are in [`backend/src/config/database.js`](backend/src/config/database.js).
+
+**2. Backend.**
+
+```bash
+cd backend
+npm install
+npm start          # http://localhost:3333
+```
+
+**3. Frontend.**
+
+```bash
+cd frontend
+npm install
+npm start          # http://localhost:4200
+```
+
+The address of the backend (and of the partner systems) is set at the top of [`frontend/src/app/services/backend.ts`](frontend/src/app/services/backend.ts); point `DOMAIN` at `http://localhost:3333` to run everything on one machine.
 
 ---
 
-## Database Schema
+## Reference
 
-Key database tables configured in `script.sql`:
+### Database tables
 
-| Table Name | Description |
+| Table | Holds |
 | :--- | :--- |
-| `codigo_pais` | ISO country codes and country names |
-| `pais_aduanas` | Customs offices associated with countries |
+| `codigo_pais` | Countries and their ISO codes |
+| `pais_aduanas` | Customs offices per country |
 | `rol` | User roles (`ADMIN`, `CLIENT`) |
-| `usuarios` | Registered system users (DUI, phone, email, credentials) |
-| `empleados` | Employee records linked to user accounts |
-| `exportaciones_importaciones` | Master shipment declarations (tracking number, DUCA ID, Blanding, origin/destination) |
-| `status_imp_exp` | Workflow status codes (-1 to 3) |
-| `paquetes` | Packages registered under specific shipment tracking numbers |
-| `paquetes_eliminados` | Log of removed packages with explanatory comments |
-| `precio_servicio` | Service fee parameters (per kg, per m³, per package, per procedure) |
-| `impuestos` | Category-specific tax percentages |
-| `transportes` | Transport modes (land, sea, air) |
-| `logs_*` | Audit logs for registration, verification, DUCA submission, and payment phases |
-| `roles_ip` | IP address registry for authorized customs entities |
+| `usuarios` | Users (ID number, phone, email, hashed password) |
+| `empleados` | Employees linked to user accounts |
+| `exportaciones_importaciones` | Shipments: tracking number, DUCA ID, bill of lading, origin and destination |
+| `status_imp_exp` | Workflow states (−1 to 3) |
+| `paquetes` | Packages in each shipment |
+| `paquetes_eliminados` | Removed packages, with the reason |
+| `precio_servicio` | Fees per kg, per m³, per package and per procedure |
+| `impuestos` | Tax percentage per category |
+| `transportes` | Transport modes |
+| `logs_*` | Audit logs for registration, verification, DUCA submission and payment |
+| `roles_ip` | Which partner system is behind each IP address |
+
+### API
+
+The backend exposes about 55 routes, mostly `POST` with a JSON body. The main ones, by area (all in [`backend/src/app/routes/`](backend/src/app/routes/)):
+
+| Area | Routes |
+| :--- | :--- |
+| Accounts | `/signup`, `/auth` (log in), `/account-information`, `/account-update`, `/account-login-update`, `/account-role`, `/account-delete` |
+| Shipments | `/service-register`, `/service-update`, `/services-pending`, `/services-summary`, `GET /package-service-get/:tracking_number/:documento_id` |
+| Removed packages | `/services-packages-deleted`, `/services-package-deleted-recover`, `/services-packages-deleted-delete` |
+| Moving through customs | `/service-status-update`, `/service-customs-update`, `/service-duca-update`, `/service-sat-update` |
+| Workflow states | `/status`, `/status-add`, `/status-update`, `/status-delete` |
+| Reference data | `/countries`, `/country-add`, `/country-update`, `/country-delete`, `GET /transport-get`, `/transport-update`, `GET /taxes-get`, `/taxes-update` |
+| Fees | `GET /pricing`, `/pricing-update` |
+| Audit logs | `/logs-registration`, `/logs-verification`, `/logs-duca-submition`, `/logs-payment` (each with a `-get` variant), `/role-ip-get` |
+
+Most shipment routes have an `-admin` variant that returns every client's data.
 
 ---
 
-## Prerequisites
-
-Ensure you have the following installed on your development machine:
-
-- **Node.js**: `v22.19.0` or later
-- **npm**: `v10.9.3` or later
-- **MariaDB** or **MySQL**: Running locally on port `3306`
-
----
-
-## Setup & Installation
-
-### 1. Database Configuration
-
-1. Start your local MariaDB / MySQL server.
-2. Create the database `eu_customs_agency`:
-   ```sql
-   CREATE DATABASE eu_customs_agency;
-   ```
-3. Import the initial schema and seed data located at `./backend/src/script/script.sql`:
-   ```bash
-   mysql -u root -p eu_customs_agency < backend/src/script/script.sql
-   ```
-4. Verify connection credentials in `./backend/src/config/database.js`:
-   - **Host**: `localhost`
-   - **User**: `root`
-   - **Password**: `""` (or update with your local password)
-   - **Database**: `eu_customs_agency`
-
----
-
-### 2. Backend Setup
-
-1. Navigate to the `backend` directory:
-   ```bash
-   cd backend
-   ```
-2. Install dependencies:
-   ```bash
-   npm install
-   ```
-
----
-
-### 3. Frontend Setup
-
-1. Navigate to the `frontend` directory:
-   ```bash
-   cd frontend
-   ```
-2. Install dependencies:
-   ```bash
-   npm install
-   ```
-
----
-
-## Running the Application
-
-### 1. Start the Backend API Server
-
-From the `backend` folder:
-```bash
-npm start
-```
-The server will start on `http://localhost:3333`.
-
-### 2. Start the Frontend Angular Server
-
-From the `frontend` folder:
-```bash
-npm start
-```
-The application will be accessible at `http://localhost:4200`.
-
----
-
-## API Overview
-
-The backend exposes RESTful endpoints organized by resource:
-
-- **User Accounts**: `/users`, `/users/login`, `/users/signup`
-- **Shipment Services**: `/services`, `/services/packages`, `/services/packages-deleted`
-- **Service Status**: `/service_status`
-- **Master Data**: `/countries`, `/aduanas`, `/roles`, `/fallback/taxes`, `/fallback/transports`
-- **Pricing & Rates**: `/pricing`
-- **Audit Logs**: `/logs/registration`, `/logs/verification`, `/logs/duca`, `/logs/payment`, `/logs/roles_ip`
-
----
-
-## License
-
-This project is open source and available under the [MIT License](LICENSE).
+Made by [@GabGP](https://github.com/GabGP). Released under the [MIT License](LICENSE).
