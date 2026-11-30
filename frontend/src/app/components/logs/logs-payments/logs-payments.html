@@ -1,124 +1,97 @@
 @if (!isAuthenticated()) {
-{{this.goTo('usr/login')}}
+{{ this.goTo('usr/login') }}
 }
 
 @if (!adminView()) {
-{{this.goTo('menu')}}
+{{ this.goTo('menu') }}
 }
 
-<div id="logs">
-
-    <div class="title">
-        Logs - Payments
-        <hr>
+<div class="atelier-page">
+  <header class="page-header">
+    <div>
+      <div class="breadcrumb">
+        Audit Logs <span class="sep">/</span> <span class="current">Payments</span>
+      </div>
+      <h1 class="page-title">Payment Logs</h1>
+      <p class="page-subtitle">SAT payment confirmation payloads and settlement records.</p>
     </div>
 
-    <mat-card appearance="outlined" class="logs-card">
+    <div class="page-actions">
+      <button mat-stroked-button class="atelier-tonal-btn" (click)="goTo('logs')">
+        <mat-icon>arrow_back</mat-icon>
+        Back to Logs
+      </button>
+    </div>
+  </header>
 
-        <div class="table">
+  <mat-card class="glass-card glass-table-card">
+    @if (logs().length === 0) {
+    <div class="empty-state">
+      <mat-icon>payments</mat-icon>
+      <h3>No payment logs yet</h3>
+      <p>Payment confirmation exchanges will appear here once recorded.</p>
+    </div>
+    } @else {
+    <div class="table-scroll">
+      <table mat-table [dataSource]="logs()">
+        <ng-container matColumnDef="log_id">
+          <th mat-header-cell *matHeaderCellDef>Log ID</th>
+          <td mat-cell *matCellDef="let element"><span class="chip chip-slate">#{{ element.log_id }}</span></td>
+        </ng-container>
 
-            <table mat-table [dataSource]="logs()">
+        <ng-container matColumnDef="origin_ip">
+          <th mat-header-cell *matHeaderCellDef>Origin IP</th>
+          <td mat-cell *matCellDef="let element">{{ element.origin_ip }}</td>
+        </ng-container>
 
-                <!-- Log ID Column -->
-                <ng-container matColumnDef="log_id" class="column">
-                    <th mat-header-cell *matHeaderCellDef class="column"> Log ID </th>
-                    <td mat-cell *matCellDef="let element" class="column">
+        <ng-container matColumnDef="destination_ip">
+          <th mat-header-cell *matHeaderCellDef>Destination IP</th>
+          <td mat-cell *matCellDef="let element">{{ element.destination_ip }}</td>
+        </ng-container>
 
-                        {{element.log_id}}
+        <ng-container matColumnDef="action">
+          <th mat-header-cell *matHeaderCellDef>Action</th>
+          <td mat-cell *matCellDef="let element"><strong>{{ element.action }}</strong></td>
+        </ng-container>
 
-                    </td>
-                </ng-container>
+        <ng-container matColumnDef="type">
+          <th mat-header-cell *matHeaderCellDef>Type</th>
+          <td mat-cell *matCellDef="let element">
+            <span class="chip" [class.chip-blue]="element.type === 'Request'" [class.chip-green]="element.type !== 'Request'">
+              {{ element.type }}
+            </span>
+          </td>
+        </ng-container>
 
-                <!-- Origin IP Column -->
-                <ng-container matColumnDef="origin_ip" class="column">
-                    <th mat-header-cell *matHeaderCellDef class="column"> Origin IP </th>
-                    <td mat-cell *matCellDef="let element" class="column">
+        <ng-container matColumnDef="time">
+          <th mat-header-cell *matHeaderCellDef>Timestamp</th>
+          <td mat-cell *matCellDef="let element">{{ formatTime(element.time) }}</td>
+        </ng-container>
 
-                        {{element.origin_ip}}
+        <ng-container matColumnDef="view_message">
+          <th mat-header-cell *matHeaderCellDef>Payload</th>
+          <td mat-cell *matCellDef="let element">
+            <button mat-stroked-button class="atelier-tonal-btn payload-btn" matTooltip="Inspect raw payload" (click)="viewLogMessage(element.log_id, element.message, messageLogDialog)" aria-label="view-message">
+              <mat-icon>open_in_full</mat-icon>
+              View
+            </button>
+          </td>
+        </ng-container>
 
-                    </td>
-                </ng-container>
-
-                <!-- Destination IP Column -->
-                <ng-container matColumnDef="destination_ip" class="column">
-                    <th mat-header-cell *matHeaderCellDef class="column"> Destination IP </th>
-                    <td mat-cell *matCellDef="let element" class="column">
-
-                        {{element.destination_ip}}
-
-                    </td>
-                </ng-container>
-
-                <!-- Action Column -->
-                <ng-container matColumnDef="action">
-                    <th mat-header-cell *matHeaderCellDef class="column"> Action </th>
-                    <td mat-cell *matCellDef="let element" class="column">
-
-                        {{element.action}}
-
-                    </td>
-                </ng-container>
-
-                <!-- Type Column -->
-                <ng-container matColumnDef="type">
-                    <th mat-header-cell *matHeaderCellDef class="column"> Type </th>
-                    <td mat-cell *matCellDef="let element" class="column">
-
-                        {{element.type}}
-
-                    </td>
-                </ng-container>
-
-                <!-- Time Column -->
-                <ng-container matColumnDef="time">
-                    <th mat-header-cell *matHeaderCellDef class="column"><mat-icon
-                            matTooltip="Time">access_time</mat-icon> </th>
-                    <td mat-cell *matCellDef="let element" class="column">
-
-                        {{formatTime(element.time)}}
-
-                    </td>
-                </ng-container>
-
-                <!-- View Message Column -->
-                <ng-container matColumnDef="view_message">
-                    <th mat-header-cell *matHeaderCellDef class="column"> View Message </th>
-                    <td mat-cell *matCellDef="let element" class="column">
-
-                        <button matButton (click)="viewLogMessage(element.log_id, element.message, messageLogDialog)" aria-label="view-message">
-                            <mat-icon>open_in_full</mat-icon>
-                            View Message
-                        </button>
-
-                    </td>
-                </ng-container>
-
-                <tr mat-header-row *matHeaderRowDef="displayedColumns; sticky: true"></tr>
-                <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
-            </table>
-
-        </div>
-
-    </mat-card>
-
-    <mat-card appearance="outlined" class="bottom-card">
-
-        <p class="cancel" (click)="goTo('logs')">Go Back</p>
-
-    </mat-card>
-
+        <tr mat-header-row *matHeaderRowDef="displayedColumns; sticky: true"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+      </table>
+    </div>
+    }
+  </mat-card>
 </div>
 
 <ng-template #messageLogDialog>
-
-    <div id="template">
-        <h2 mat-dialog-title>Log Message #{{logID()}}</h2>
-    <mat-dialog-content class="content">
-        <p>{{logMessage()}}</p>
-    </mat-dialog-content>
-    <mat-dialog-actions>
-        <button mat-button mat-dialog-close cdkFocusInitial>Close</button>
-    </mat-dialog-actions>
-    </div>
-    
+  <h2 mat-dialog-title>Log Payload #{{ logID() }}</h2>
+  <mat-dialog-content>
+    <pre class="log-payload">{{ logMessage() }}</pre>
+  </mat-dialog-content>
+  <mat-dialog-actions align="end">
+    <button mat-flat-button mat-dialog-close cdkFocusInitial class="atelier-primary-btn">Close</button>
+  </mat-dialog-actions>
 </ng-template>

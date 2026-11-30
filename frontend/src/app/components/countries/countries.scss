@@ -1,69 +1,15 @@
-#countries {
-    width: 100%;
+.fixed-table {
+  table-layout: fixed;
+}
 
-    display: flex;
-    flex-direction: column;
-    align-items: center;
+.col-code { width: 170px; }
+.col-name { width: auto; }
+.col-action { width: 96px; text-align: center; }
 
-    .title {
-        margin-top: 20px;
-        width: 800px;
+.row-editing {
+  background-color: rgba(0, 97, 164, 0.06) !important;
+}
 
-        font-size: x-large;
-        font-weight: bold;
-
-        text-align: left;
-        
-    }
-
-    app-country-add {
-        width: 100%;
-    }
-
-    .country-card {
-        margin-top: 20px;
-        width: 800px;
-
-        align-items: center;
-
-        .table {
-            width: 750px;
-            max-width: 775px;
-            height: 600px;
-            padding-right: 12px;
-            padding-left: 12px;
-            overflow: auto;
-
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-
-            .code-iso-field {
-                margin: 20px 0px 20px 0px;
-                width: 60px;
-            }
-
-            .name-field {
-                margin: 20px 0px 20px 0px;
-                width: 100px;
-            }
-
-        }
-    }
-
-    .bottom-card {
-        margin-top: 20px;
-        width: 800px;
-
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-
-        .cancel {
-            text-decoration: underline;
-            cursor: pointer;
-        }
-    }
-
+.confirm-btn {
+  color: var(--atelier-primary) !important;
 }

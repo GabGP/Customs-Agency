@@ -1,88 +1,14 @@
-#taxes {
-    width: 100%;
+.loading-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 56px 24px;
+  color: var(--atelier-ink-muted);
+  font-size: 13.5px;
+}
 
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-
-    .title {
-        margin-top: 20px;
-        width: 800px;
-
-        font-size: x-large;
-        font-weight: bold;
-
-        text-align: left;
-
-        .sender {
-            font-size: small;
-        }
-        
-    }
-
-    .warning {
-        margin-top: 20px;
-        width: 800px;
-
-        border-width: 4px;
-        border-color: brown;
-
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-
-        .information {
-            width: 500px;
-
-            text-align: center;
-        }
-    }
-
-    .card {
-        margin-top: 20px;
-        min-height: 600px;
-        width: 800px;
-
-        align-items: center;
-        justify-content: center;
-
-        .table {
-            width: 750px;
-            max-width: 775px;
-            height: 600px;
-            padding-right: 12px;
-            padding-left: 12px;
-            overflow: auto;
-
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-
-            .code-field {
-                margin: 20px 0px 20px 0px;
-                width: 60px;
-            }
-
-            .status-field {
-                width: 100px;
-            }
-        }
-    }
-
-    .bottom-card {
-        margin-top: 20px;
-        width: 800px;
-
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-
-        .cancel {
-            text-decoration: underline;
-            cursor: pointer;
-        }
-    }
-
+.category-name {
+  font-weight: 500;
 }

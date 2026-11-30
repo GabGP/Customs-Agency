@@ -1,56 +1,49 @@
 @if (!isAuthenticated()) {
-{{this.goTo('usr/login')}}
+{{ this.goTo('usr/login') }}
 }
 
 @if (!adminView()) {
-{{this.goTo('menu')}}
+{{ this.goTo('menu') }}
 }
 
-<div id="logs">
-
-    <div class="title">
-        Logs Information
-        <hr>
+<div class="atelier-page">
+  <header class="page-header">
+    <div>
+      <div class="breadcrumb">
+        Audit Logs <span class="sep">/</span> <span class="current">IP Directory</span>
+      </div>
+      <h1 class="page-title">Logs Information</h1>
+      <p class="page-subtitle">Partner system roles mapped to their respective network IP addresses.</p>
     </div>
 
-    <mat-card appearance="outlined" class="logs-card">
+    <div class="page-actions">
+      <button mat-stroked-button class="atelier-tonal-btn" (click)="refreshTable()">
+        <mat-icon>refresh</mat-icon>
+        Refresh
+      </button>
+      <button mat-stroked-button class="atelier-tonal-btn" (click)="goTo('logs')">
+        <mat-icon>arrow_back</mat-icon>
+        Back to Logs
+      </button>
+    </div>
+  </header>
 
-        <div class="table">
+  <mat-card class="glass-card glass-table-card">
+    <div class="table-scroll">
+      <table mat-table [dataSource]="table()">
+        <ng-container matColumnDef="role">
+          <th mat-header-cell *matHeaderCellDef>Partner Role</th>
+          <td mat-cell *matCellDef="let element"><strong>{{ element.description }}</strong></td>
+        </ng-container>
 
-            <table mat-table [dataSource]="table()">
+        <ng-container matColumnDef="ip">
+          <th mat-header-cell *matHeaderCellDef>IP Address</th>
+          <td mat-cell *matCellDef="let element"><span class="chip chip-blue">{{ element.ip }}</span></td>
+        </ng-container>
 
-                <!-- Role Column -->
-                <ng-container matColumnDef="role" class="column">
-                    <th mat-header-cell *matHeaderCellDef class="column"> Role </th>
-                    <td mat-cell *matCellDef="let element" class="column">
-
-                        {{element.description}}
-
-                    </td>
-                </ng-container>
-
-                <!-- IP Column -->
-                <ng-container matColumnDef="ip" class="column">
-                    <th mat-header-cell *matHeaderCellDef class="column"> IP </th>
-                    <td mat-cell *matCellDef="let element" class="column">
-
-                        {{element.ip}}
-
-                    </td>
-                </ng-container>
-
-                <tr mat-header-row *matHeaderRowDef="displayedColumns; sticky: true"></tr>
-                <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
-            </table>
-
-        </div>
-
-    </mat-card>
-
-    <mat-card appearance="outlined" class="bottom-card">
-
-        <p class="cancel" (click)="goTo('logs')">Go Back</p>
-
-    </mat-card>
-
+        <tr mat-header-row *matHeaderRowDef="displayedColumns; sticky: true"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+      </table>
+    </div>
+  </mat-card>
 </div>

@@ -1,42 +1,36 @@
-<div id="country-add">
-    @if (!addingCountry) {
-    <button mat-stroked-button (click)="enterCountryForm()" class="add-button">
-        <mat-icon>add</mat-icon>
-        Add New Country
-    </button>
+<div class="add-container">
+  @if (!addingCountry) {
+  <button mat-flat-button class="atelier-primary-btn" (click)="enterCountryForm()">
+    <mat-icon>add</mat-icon>
+    Add New Country
+  </button>
+  } @else {
+  <mat-card class="glass-card add-card">
+    <div class="card-section-head">
+      <h2><mat-icon>public</mat-icon> New Country</h2>
+    </div>
+    <form class="form-grid-2">
+      <mat-form-field appearance="outline">
+        <mat-label>Code (ISO)</mat-label>
+        <input type="text" matInput [(ngModel)]="iso_code" maxlength="64" name="iso-code">
+      </mat-form-field>
 
-    } @else {
+      <mat-form-field appearance="outline">
+        <mat-label>Country Name</mat-label>
+        <input type="text" matInput [(ngModel)]="country_name" maxlength="64" name="country-name">
+      </mat-form-field>
+    </form>
 
-    <mat-card appearance="outlined" class="country-add-card">
-
-        <form class="country-form">
-            <mat-form-field appearance="outline" class="input-field">
-                <mat-label>Code (ISO)</mat-label>
-                <input type="text" matInput [(ngModel)]="iso_code" maxlength="64" name="iso-code">
-            </mat-form-field>
-
-            <mat-form-field appearance="outline" class="input-field">
-                <mat-label>Country Name</mat-label>
-                <input type="text" matInput [(ngModel)]="country_name" maxlength="64" name="country-name">
-            </mat-form-field>
-
-        </form>
-
-        <div class="footer">
-
-            <button mat-stroked-button (click)="addNewCountry(country_name, iso_code)">
-                <mat-icon>check</mat-icon>
-                Add
-            </button>
-
-            <button mat-stroked-button (click)="exitCountryForm()">
-                <mat-icon>cancel</mat-icon>
-                Cancel
-            </button>
-
-        </div>
-
-    </mat-card>
-    }
-
+    <div class="add-actions">
+      <button mat-stroked-button class="atelier-tonal-btn" (click)="exitCountryForm()">
+        <mat-icon>close</mat-icon>
+        Cancel
+      </button>
+      <button mat-flat-button class="atelier-primary-btn" (click)="addNewCountry(country_name, iso_code)">
+        <mat-icon>check</mat-icon>
+        Add Country
+      </button>
+    </div>
+  </mat-card>
+  }
 </div>

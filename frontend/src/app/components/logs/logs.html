@@ -1,96 +1,81 @@
 @if (!isAuthenticated()) {
-{{this.goTo('usr/login')}}
+{{ this.goTo('usr/login') }}
 }
 
 @if (!adminView()) {
-{{this.goTo('menu')}}
+{{ this.goTo('menu') }}
 }
 
-<div id="logs">
-
-    <div class="title">
-        Logs
-        <hr>
+<div class="atelier-page">
+  <header class="page-header">
+    <div>
+      <div class="breadcrumb">
+        Management <span class="sep">/</span> <span class="current">Audit Logs</span>
+      </div>
+      <h1 class="page-title">Audit Logs</h1>
+      <p class="page-subtitle">Inspect partner IP mappings and communication traces across every customs stage.</p>
     </div>
+  </header>
 
-    <mat-card appearance="outlined" class="overview-viewport">
-
-        <mat-card appearance="outlined" (click)="goTo('logs/logs-information')" class="overview-card">
-            <mat-card-header>
-                <mat-card-title>Logs Information</mat-card-title>
-                <mat-card-subtitle>
-                    Here you can see to which IP Address each role belongs to.
-                </mat-card-subtitle>
-            </mat-card-header>
-
-            <mat-card-footer>
-
-            </mat-card-footer>
-
-        </mat-card>
-
-        <mat-card appearance="outlined" (click)="goTo('logs/logs-registration')" class="overview-card">
-            <mat-card-header>
-                <mat-card-title>Logs for Registration</mat-card-title>
-                <mat-card-subtitle>
-                    Logs for the registration process can be seen here.
-                </mat-card-subtitle>
-            </mat-card-header>
-
-            <mat-card-footer>
-
-            </mat-card-footer>
-
-        </mat-card>
-
-        <mat-card appearance="outlined" (click)="goTo('logs/logs-verification')" class="overview-card">
-            <mat-card-header>
-                <mat-card-title>Logs for Verification</mat-card-title>
-                <mat-card-subtitle>
-                    Logs for the verification process can be seen here.
-                </mat-card-subtitle>
-            </mat-card-header>
-
-            <mat-card-footer>
-
-            </mat-card-footer>
-
-        </mat-card>
-
-        <mat-card appearance="outlined" (click)="goTo('logs/logs-duca-submition')" class="overview-card">
-            <mat-card-header>
-                <mat-card-title>Logs for DUCA Submission</mat-card-title>
-                <mat-card-subtitle>
-                    Logs for the DUCA submission process can be seen here.
-                </mat-card-subtitle>
-            </mat-card-header>
-
-            <mat-card-footer>
-
-            </mat-card-footer>
-
-        </mat-card>
-
-        <mat-card appearance="outlined" (click)="goTo('logs/logs-payment')" class="overview-card">
-            <mat-card-header>
-                <mat-card-title>Logs for Payments</mat-card-title>
-                <mat-card-subtitle>
-                    Logs for the payment process can be seen here.
-                </mat-card-subtitle>
-            </mat-card-header>
-
-            <mat-card-footer>
-
-            </mat-card-footer>
-
-        </mat-card>
-
+  <section class="bento-grid">
+    <mat-card class="glass-card interactive log-card" (click)="goTo('logs/logs-information')">
+      <div>
+        <div class="card-top">
+          <div class="icon-badge badge-slate"><mat-icon>dns</mat-icon></div>
+          <span class="chip chip-slate">IP Directory</span>
+        </div>
+        <h3 class="card-title">Logs Information</h3>
+        <p class="card-desc">See which partner organisation and role belongs to each network IP address.</p>
+      </div>
+      <div class="card-footer"><span>View IP Map</span><mat-icon>arrow_forward</mat-icon></div>
     </mat-card>
 
-    <mat-card appearance="outlined" class="bottom-card">
-
-        <p class="cancel" (click)="goTo('menu')">Go Back</p>
-
+    <mat-card class="glass-card interactive log-card" (click)="goTo('logs/logs-registration')">
+      <div>
+        <div class="card-top">
+          <div class="icon-badge badge-blue"><mat-icon>app_registration</mat-icon></div>
+          <span class="chip chip-blue">Stage 1</span>
+        </div>
+        <h3 class="card-title">Registration Logs</h3>
+        <p class="card-desc">Audit requests and responses logged during shipment and package registration.</p>
+      </div>
+      <div class="card-footer"><span>Open Logs</span><mat-icon>arrow_forward</mat-icon></div>
     </mat-card>
 
+    <mat-card class="glass-card interactive log-card" (click)="goTo('logs/logs-verification')">
+      <div>
+        <div class="card-top">
+          <div class="icon-badge badge-teal"><mat-icon>fact_check</mat-icon></div>
+          <span class="chip chip-blue">Stage 2</span>
+        </div>
+        <h3 class="card-title">Verification Logs</h3>
+        <p class="card-desc">Review customs verification payloads exchanged with partner customs authorities.</p>
+      </div>
+      <div class="card-footer"><span>Open Logs</span><mat-icon>arrow_forward</mat-icon></div>
+    </mat-card>
+
+    <mat-card class="glass-card interactive log-card" (click)="goTo('logs/logs-duca-submition')">
+      <div>
+        <div class="card-top">
+          <div class="icon-badge badge-indigo"><mat-icon>description</mat-icon></div>
+          <span class="chip chip-amber">Stage 3</span>
+        </div>
+        <h3 class="card-title">DUCA Submission Logs</h3>
+        <p class="card-desc">Trace DUCA declaration transmissions and partner responses with the tax office.</p>
+      </div>
+      <div class="card-footer"><span>Open Logs</span><mat-icon>arrow_forward</mat-icon></div>
+    </mat-card>
+
+    <mat-card class="glass-card interactive log-card" (click)="goTo('logs/logs-payment')">
+      <div>
+        <div class="card-top">
+          <div class="icon-badge badge-violet"><mat-icon>payments</mat-icon></div>
+          <span class="chip chip-green">Stage 4</span>
+        </div>
+        <h3 class="card-title">Payment Logs</h3>
+        <p class="card-desc">Inspect SAT payment confirmations and settlement records for cleared shipments.</p>
+      </div>
+      <div class="card-footer"><span>Open Logs</span><mat-icon>arrow_forward</mat-icon></div>
+    </mat-card>
+  </section>
 </div>

@@ -1,70 +1,19 @@
-#logs {
-    width: 100%;
-
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-
-    .title {
-        margin-top: 20px;
-        width: 1200px;
-
-        font-size: x-large;
-        font-weight: bold;
-
-        text-align: left;
-
-    }
-
-    .logs-card {
-        margin-top: 20px;
-        width: 1200px;
-
-        align-items: center;
-
-        .table {
-            width: 1150px;
-            max-width: 1175px;
-            height: 600px;
-            padding-right: 12px;
-            padding-left: 12px;
-            overflow: auto;
-
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-
-            .column {
-                align-items: center;
-                text-align: center;
-            }
-        }
-    }
-
-    .bottom-card {
-        margin-top: 20px;
-        width: 1200px;
-
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-
-        .cancel {
-            text-decoration: underline;
-            cursor: pointer;
-        }
-    }
-
+.payload-btn {
+  height: 34px !important;
+  padding: 0 14px !important;
+  font-size: 12.5px !important;
 }
 
-#template {
-    min-width: 400px;
-
-    .content {
-        white-space: normal;
-        word-wrap: break-word;
-        overflow-wrap: break-word;
-        text-align: left;
-    }
+.log-payload {
+  margin: 0;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: rgba(15, 23, 42, 0.05);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12.5px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  word-break: break-word;
+  max-width: 600px;
 }

@@ -1,131 +1,94 @@
 @if (!isAuthenticated()) {
-{{this.goTo('usr/login')}}
+{{ this.goTo('usr/login') }}
 }
 
 @if (!adminView()) {
-{{this.goTo('menu')}}
+{{ this.goTo('menu') }}
 }
 
-<div id="countries">
-
-    <div class="title">
-        Countries
-        <hr>
+<div class="atelier-page">
+  <header class="page-header">
+    <div>
+      <div class="breadcrumb">
+        Management <span class="sep">/</span> <span class="current">Countries</span>
+      </div>
+      <h1 class="page-title">Countries</h1>
+      <p class="page-subtitle">Manage participating trade countries and their ISO codes.</p>
     </div>
+  </header>
 
-    <app-country-add></app-country-add>
+  <app-country-add></app-country-add>
 
-    <mat-card appearance="outlined" class="country-card">
+  <mat-card class="glass-card glass-table-card">
+    <div class="table-scroll">
+      <table mat-table [dataSource]="countries()" class="fixed-table">
+        <ng-container matColumnDef="code_iso">
+          <th mat-header-cell *matHeaderCellDef class="col-code">Code (ISO)</th>
+          <td mat-cell *matCellDef="let element" class="col-code">
+            @if ((element.id >= 1) && (element.id <= 21)) {
+              <span class="chip chip-blue">{{ element.codigo_iso }}</span>
+            } @else if (onEditMode && countryToEdit == element.id) {
+              <mat-form-field appearance="outline" subscriptSizing="dynamic" class="inline-table-field narrow">
+                <input matInput [(ngModel)]="iso_code" [placeholder]="element.codigo_iso">
+              </mat-form-field>
+            } @else {
+              <span class="chip chip-slate">{{ element.codigo_iso }}</span>
+            }
+          </td>
+        </ng-container>
 
-        <div class="table">
+        <ng-container matColumnDef="name">
+          <th mat-header-cell *matHeaderCellDef class="col-name">Country Name</th>
+          <td mat-cell *matCellDef="let element" class="col-name">
+            @if (onEditMode && countryToEdit == element.id) {
+            <mat-form-field appearance="outline" subscriptSizing="dynamic" class="inline-table-field">
+              <input matInput [(ngModel)]="country_name" [placeholder]="element.nombre_pais">
+            </mat-form-field>
+            } @else {
+            <strong>{{ element.nombre_pais }}</strong>
+            }
+          </td>
+        </ng-container>
 
-            <table mat-table [dataSource]="countries()">
+        <ng-container matColumnDef="edit">
+          <th mat-header-cell *matHeaderCellDef class="col-action">Edit</th>
+          <td mat-cell *matCellDef="let element" class="col-action">
+            @if (onEditMode && countryToEdit == element.id) {
+            <button mat-icon-button class="confirm-btn" (click)="updateCountry(element.id, country_name, iso_code, element.nombre_pais, element.codigo_iso)" aria-label="confirm">
+              <mat-icon>check_circle</mat-icon>
+            </button>
+            } @else {
+            <button mat-icon-button (click)="editModeOn(element.id)" aria-label="edit">
+              <mat-icon>edit</mat-icon>
+            </button>
+            }
+          </td>
+        </ng-container>
 
-                <!-- Code (ISO) Column -->
-                <ng-container matColumnDef="code_iso">
-                    <th mat-header-cell *matHeaderCellDef> Code (ISO) </th>
-                    <td mat-cell *matCellDef="let element">
+        <ng-container matColumnDef="delete">
+          <th mat-header-cell *matHeaderCellDef class="col-action">Delete</th>
+          <td mat-cell *matCellDef="let element" class="col-action">
+            @if (onEditMode && countryToEdit == element.id) {
+            <button mat-icon-button (click)="editModeOff()" aria-label="cancel">
+              <mat-icon>cancel</mat-icon>
+            </button>
+            } @else {
+              @if ((element.id >= 1) && (element.id <= 21)) {
+              <button mat-icon-button (click)="deleteCountry(element.id)" aria-label="delete" disabled>
+                <mat-icon>delete</mat-icon>
+              </button>
+              } @else {
+              <button mat-icon-button (click)="deleteCountry(element.id)" aria-label="delete">
+                <mat-icon>delete</mat-icon>
+              </button>
+              }
+            }
+          </td>
+        </ng-container>
 
-                        @if ((element.id >= 1) && (element.id <= 21)) { 
-                            {{element.codigo_iso}} 
-                        } 
-                        @else { 
-                            @if (onEditMode
-                            && countryToEdit==element.id) { 
-                                <mat-form-field appearance="outline" class="code-iso-field">
-                            <input matInput [(ngModel)]="iso_code" placeholder="{{element.codigo_iso}}">
-                            </mat-form-field>
-                            }
-
-                            @else { {{element.codigo_iso}} }
-
-                            }
-
-
-                    </td>
-                </ng-container>
-
-                <!-- Name Column -->
-                <ng-container matColumnDef="name">
-                    <th mat-header-cell *matHeaderCellDef> Name </th>
-                    <td mat-cell *matCellDef="let element">
-
-                        @if (onEditMode && countryToEdit == element.id) {
-                        <mat-form-field appearance="outline" class="name-field">
-                            <input matInput [(ngModel)]="country_name" placeholder="{{element.nombre_pais}}">
-                        </mat-form-field>
-                        }
-
-                        @else { {{element.nombre_pais}} }
-
-                    </td>
-                </ng-container>
-
-                <!-- Edit Column -->
-                <ng-container matColumnDef="edit">
-                    <th mat-header-cell *matHeaderCellDef> Edit </th>
-                    <td mat-cell *matCellDef="let element">
-
-                        @if (onEditMode && countryToEdit == element.id) {
-                        <button matIconButton
-                            (click)="updateCountry(element.id, country_name, iso_code, element.nombre_pais, element.codigo_iso)"
-                            aria-label="confirm">
-                            <mat-icon>check_circle</mat-icon>
-                        </button>
-                        }
-
-                        @else {
-                        <button matIconButton (click)="editModeOn(element.id)" aria-label="edit">
-                            <mat-icon>edit</mat-icon>
-                        </button>
-                        }
-
-                    </td>
-                </ng-container>
-
-                <!-- Delete Column -->
-                <ng-container matColumnDef="delete">
-                    <th mat-header-cell *matHeaderCellDef> Delete </th>
-                    <td mat-cell *matCellDef="let element">
-
-                        @if (onEditMode && countryToEdit == element.id) {
-                        <button matIconButton (click)="editModeOff()" aria-label="cancel">
-                            <mat-icon>cancel</mat-icon>
-                        </button>
-                        }
-
-                        @else {
-                        @if ((element.id >= 1) && (element.id <= 21)) { <button matIconButton
-                            (click)="deleteCountry(element.id)" aria-label="delete" disabled>
-                            <mat-icon>delete</mat-icon>
-                            </button>
-
-                            }
-                            @else {
-
-                            <button matIconButton (click)="deleteCountry(element.id)" aria-label="delete">
-                                <mat-icon>delete</mat-icon>
-                            </button>
-
-                            }
-
-                            }
-
-                    </td>
-                </ng-container>
-
-                <tr mat-header-row *matHeaderRowDef="displayedColumns; sticky: true"></tr>
-                <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
-            </table>
-
-        </div>
-
-    </mat-card>
-
-    <mat-card appearance="outlined" class="bottom-card">
-
-        <p class="cancel" (click)="goTo('menu')">Go Back</p>
-
-    </mat-card>
-
+        <tr mat-header-row *matHeaderRowDef="displayedColumns; sticky: true"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns;" [class.row-editing]="onEditMode && countryToEdit == row.id"></tr>
+      </table>
+    </div>
+  </mat-card>
 </div>
