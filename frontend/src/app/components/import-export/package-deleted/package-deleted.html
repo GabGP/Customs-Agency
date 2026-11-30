@@ -1,197 +1,99 @@
 @if (!isAuthenticated()) {
-{{this.goTo('usr/login')}}
+{{ this.goTo('usr/login') }}
 }
 
-<div id="deleted-packages">
-
-    <div class="title">
-        Deleted Packages
-        <hr>
+<div class="atelier-page">
+  <header class="page-header">
+    <div>
+      <div class="breadcrumb">
+        Services <span class="sep">/</span> <span class="current">Deleted Packages</span>
+      </div>
+      <h1 class="page-title">Deleted Packages</h1>
+      <p class="page-subtitle">Review removed cargo items, audit deletion reasons, or restore eligible packages.</p>
     </div>
 
-    @if (timeout()) {
-    <mat-card appearance="outlined" class="warning">
-
-        <h2>Warning!</h2>
-
-        <p class="information">
-            There has been a connection timeout while retrieving the information for either
-            mode of transport or categories.
-            <br><br>
-            Take this into consideration, as the information could be wrong and change!
-
-        </p>
-
-    </mat-card>
-    }
-
-    <mat-card appearance="outlined" class="deleted-packages-card">
-
-        <div class="package-information">
-
-            <mat-accordion class="package-accordion">
-
-                @for (package of deletedPackages(); track $index) {
-
-                <mat-expansion-panel>
-                    <mat-expansion-panel-header>
-                        <mat-panel-title> Package #{{package.id}} </mat-panel-title>
-                        <mat-panel-description> {{package.descripcion}} </mat-panel-description>
-                    </mat-expansion-panel-header>
-
-                    <div class="information">
-
-                        <span class="column">
-
-                            <b>Tracking Nr.</b>
-
-                            <p>
-
-                                {{package.tracking_number}}
-
-                            </p>
-
-                            <b>Document ID</b>
-
-                            <p>
-
-                                {{package.documento_id}}
-
-                            </p>
-
-                        </span>
-
-                        <span class="column">
-
-                            <b>Date of Registration</b>
-
-                            <p>
-
-                                {{package.fecha_carga_sistema}}
-
-                            </p>
-
-                            <b>Reason for deletion</b>
-
-                            <p>
-
-                                {{package.comentario}}
-
-                            </p>
-
-                        </span>
-
-                    </div>
-
-                    <hr>
-
-                    <div class="information">
-
-                        <span class="column">
-
-                            <b>Units</b>
-
-                            <p>
-
-                                {{package.unidades}}
-
-                            </p>
-
-                            <b>Weight (kg)</b>
-
-                            <p>
-
-                                {{package.peso_kg}}
-
-                            </p>
-
-                            <b>Volume (m³)</b>
-
-                            <p>
-
-                                {{package.volumen_m3}}
-
-                            </p>
-
-                        </span>
-
-                        <span class="column">
-
-                            <b>Category</b>
-
-                            <p>
-
-                                @for (currCategory of categoriesAPI(); track $index) {
-
-                                @if (package.categoria == currCategory.idCategoria) {
-                                {{currCategory.Nombre}} {{(currCategory.Impuesto * 100).toFixed(0)}}%
-                                }
-
-                                }
-
-                            </p>
-
-                            <b>Content Price ($)</b>
-
-                            <p>
-
-                                ${{package.precio_cont_usd}} USD
-
-                            </p>
-
-                        </span>
-
-                    </div>
-
-                    <mat-action-row>
-                        @if (package.status_id == -1) {
-
-                        <button matButton (click)="recoverPackage($index)">
-                            <mat-icon>restore_from_trash</mat-icon>
-                            Recover
-                        </button>
-
-                        <button matButton (click)="deletePackageForever(package.id, package.tracking_number)"
-                            class="delete-button">
-                            <mat-icon>delete_forever</mat-icon>
-                            Delete Forever
-                        </button>
-
-                        }
-
-                        @else {
-
-                        <button matButton disabled>
-                            <mat-icon>restore_from_trash</mat-icon>
-                            Recover
-                        </button>
-
-                        <button matButton (click)="deletePackageForever(package.id, package.tracking_number)"
-                            matTooltip="Only packages of a service on the first step can be recovered."
-                            class="delete-button">
-                            <mat-icon>delete_forever</mat-icon>
-                            Delete Forever
-                        </button>
-
-                        }
-
-
-                    </mat-action-row>
-
-                </mat-expansion-panel>
-
+    <div class="page-actions">
+      <button mat-stroked-button class="atelier-tonal-btn" (click)="goTo('services')">
+        <mat-icon>arrow_back</mat-icon>
+        Back to Services
+      </button>
+    </div>
+  </header>
+
+  @if (timeout()) {
+  <div class="glass-warning" role="alert">
+    <div class="warn-icon"><mat-icon class="icon-filled">wifi_off</mat-icon></div>
+    <div>
+      <h2 class="warn-title">Partner Service Timeout — Fallback Data Active</h2>
+      <p class="warn-body">A connection timeout occurred while retrieving transport modes or categories.</p>
+    </div>
+  </div>
+  }
+
+  <mat-card class="glass-card">
+    @if (deletedPackages().length === 0) {
+    <div class="empty-state">
+      <mat-icon>delete_outline</mat-icon>
+      <h3>Trash is empty</h3>
+      <p>Removed packages and their deletion notes appear here.</p>
+    </div>
+    } @else {
+    <mat-accordion>
+      @for (package of deletedPackages(); track $index) {
+      <mat-expansion-panel>
+        <mat-expansion-panel-header>
+          <mat-panel-title>
+            <span class="chip chip-red pkg-badge">Package #{{ package.id }}</span>
+            <span class="pkg-title">{{ package.descripcion }}</span>
+          </mat-panel-title>
+          <mat-panel-description>Tracking #{{ package.tracking_number }}</mat-panel-description>
+        </mat-expansion-panel-header>
+
+        <div class="deleted-grid">
+          <div class="meta-tile"><span>Tracking Nr.</span><strong>{{ package.tracking_number }}</strong></div>
+          <div class="meta-tile"><span>Document ID</span><strong>{{ package.documento_id }}</strong></div>
+          <div class="meta-tile"><span>Date Registered</span><strong>{{ package.fecha_carga_sistema }}</strong></div>
+          <div class="meta-tile reason-tile"><span>Reason for Deletion</span><strong>{{ package.comentario }}</strong></div>
+          <div class="meta-tile"><span>Units</span><strong>{{ package.unidades }}</strong></div>
+          <div class="meta-tile"><span>Weight (kg)</span><strong>{{ package.peso_kg }} kg</strong></div>
+          <div class="meta-tile"><span>Volume (m³)</span><strong>{{ package.volumen_m3 }} m³</strong></div>
+          <div class="meta-tile">
+            <span>Category</span>
+            <strong>
+              @for (currCategory of categoriesAPI(); track $index) {
+                @if (package.categoria == currCategory.idCategoria) {
+                  {{ currCategory.Nombre }} {{ (currCategory.Impuesto * 100).toFixed(0) }}%
                 }
-
-            </mat-accordion>
-
+              }
+            </strong>
+          </div>
+          <div class="meta-tile"><span>Content Price</span><strong>${{ package.precio_cont_usd }} USD</strong></div>
         </div>
 
-    </mat-card>
-
-    <mat-card appearance="outlined" class="bottom-card">
-
-        <p class="cancel" (click)="goTo('services')">Go Back</p>
-
-    </mat-card>
-
+        <mat-action-row>
+          @if (package.status_id == -1) {
+          <button mat-stroked-button class="atelier-tonal-btn" (click)="recoverPackage($index)">
+            <mat-icon>restore_from_trash</mat-icon>
+            Recover
+          </button>
+          <button mat-flat-button class="atelier-danger-btn" (click)="deletePackageForever(package.id, package.tracking_number)">
+            <mat-icon>delete_forever</mat-icon>
+            Delete Forever
+          </button>
+          } @else {
+          <button mat-stroked-button class="atelier-tonal-btn" disabled matTooltip="Only packages of a service on the first step can be recovered.">
+            <mat-icon>restore_from_trash</mat-icon>
+            Recover
+          </button>
+          <button mat-flat-button class="atelier-danger-btn" (click)="deletePackageForever(package.id, package.tracking_number)">
+            <mat-icon>delete_forever</mat-icon>
+            Delete Forever
+          </button>
+          }
+        </mat-action-row>
+      </mat-expansion-panel>
+      }
+    </mat-accordion>
+    }
+  </mat-card>
 </div>

@@ -1,72 +1,85 @@
-#import-export {
+.table-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+  padding: 16px 20px;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.07);
+}
+
+.inline-filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid rgba(15, 23, 42, 0.11);
+  width: 320px;
+  max-width: 100%;
+
+  mat-icon {
+    font-size: 18px;
+    width: 18px;
+    height: 18px;
+    color: #64748B;
+  }
+
+  input {
+    border: none;
+    outline: none;
+    background: transparent;
+    font-family: inherit;
+    font-size: 13px;
+    color: var(--atelier-ink);
     width: 100%;
 
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-
-    .title {
-        margin-top: 20px;
-        width: 800px;
-
-        font-size: x-large;
-        font-weight: bold;
-
-        text-align: left;
-
+    &::placeholder {
+      color: #64748B;
     }
+  }
 
-    .actions-bar {
-        margin-top: 20px;
-        width: 800px;
+  .clear-btn {
+    border: none;
+    background: transparent;
+    padding: 0;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    color: #64748B;
+  }
+}
 
-        display: flex;
-        justify-content: space-between;
+.filter-chips {
+  display: flex;
+  align-items: center;
+  gap: 8px;
 
-        .register-packages-button {
-            margin-right: 12px;
-            width: 100%;
-        }
+  button.chip {
+    border: none;
+    font-family: inherit;
+    cursor: pointer;
+    transition: transform 0.15s ease;
 
-        .refresh-button {
-            margin-right: 12px;
-        }
-
+    &:hover {
+      transform: translateY(-1px);
     }
+  }
+}
 
-    .import-export-card {
-        margin-top: 20px;
-        width: 800px;
+.bl-link {
+  font-weight: 600;
+  color: var(--atelier-primary) !important;
+  padding: 0 8px;
+  min-width: auto;
+  font-variant-numeric: tabular-nums;
+}
 
-        align-items: center;
+.clickable-row {
+  cursor: pointer;
+}
 
-        .table {
-            width: 780px;
-            height: 600px;
-            padding-right: 12px;
-            padding-left: 12px;
-            overflow: auto;
-
-            .column {
-                text-align: center;
-            }
-
-        }
-    }
-
-    .bottom-card {
-        margin-top: 20px;
-        width: 800px;
-
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-
-        .cancel {
-            text-decoration: underline;
-            cursor: pointer;
-        }
-    }
-
+.muted-cell {
+  color: #52637A !important;
 }

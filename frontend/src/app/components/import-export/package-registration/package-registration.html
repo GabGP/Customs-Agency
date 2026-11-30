@@ -1,233 +1,269 @@
 @if (!isAuthenticated()) {
-{{this.goTo('usr/login')}}
+{{ this.goTo('usr/login') }}
 }
 
-<div id="package-registration">
-
-    <div class="title">
-        Register Packages
-        <hr>
+<div class="atelier-page">
+  <header class="page-header">
+    <div>
+      <div class="breadcrumb">
+        Services <span class="sep">/</span> <span class="current">Register Packages</span>
+      </div>
+      <h1 class="page-title">Register Packages</h1>
+      <p class="page-subtitle">Declare shipment direction, transport mode, and cargo items for instant customs pricing.</p>
     </div>
 
-    @if (timeout()) {
-    <mat-card appearance="outlined" class="warning">
+    <div class="page-actions">
+      <button mat-stroked-button class="atelier-tonal-btn" (click)="goTo('services')">
+        <mat-icon>arrow_back</mat-icon>
+        Back to Services
+      </button>
+    </div>
+  </header>
 
-        <h2>Warning!</h2>
+  @if (timeout()) {
+  <div class="glass-warning" role="alert">
+    <div class="warn-icon">
+      <mat-icon class="icon-filled">wifi_off</mat-icon>
+    </div>
+    <div>
+      <h2 class="warn-title">Partner Service Timeout — Local Fallback Data Active</h2>
+      <p class="warn-body">
+        There has been a connection timeout while retrieving live transport modes or tax categories.
+        Take this into consideration, as the cached reference data could change once partner systems reconnect.
+      </p>
+    </div>
+  </div>
+  }
 
-        <p class="information">
-            There has been a connection timeout while retrieving the information for either
-            mode of transport or categories.
-            <br><br>
-            Take this into consideration, as the information could be wrong and change!
-
-        </p>
-
-    </mat-card>
-    }
-
-    <mat-card appearance="outlined" class="package-registration-card">
-
-        <form class="package-registration-form">
-            <h2>Service Information</h2>
-
-            <mat-radio-group [(ngModel)]="service_type" (change)="clearCountries()" name="service-type">
-                <mat-radio-button [value]="0">Export</mat-radio-button>
-                <mat-radio-button [value]="1">Import</mat-radio-button>
-            </mat-radio-group>
-
-            <mat-form-field class="input">
-                <mat-label>Mode of Transport</mat-label>
-                <mat-select matInput [(ngModel)]="transport" name="transport">
-                    @for (currTransport of transportAPI(); track $index) {
-                    <mat-option [value]="currTransport.idTransporte">{{currTransport.Nombre}}</mat-option>
-                    }
-                </mat-select>
-            </mat-form-field>
-
-            <mat-form-field class="input">
-                <mat-label>Origin</mat-label>
-                <mat-select matInput [(ngModel)]="country_origin" name="country_origin">
-
-                    @if (service_type == 0) {
-                    <mat-option [value]="'BE'">Bélgica</mat-option>
-                    <mat-option [value]="'FR'">Francia</mat-option>
-                    <mat-option [value]="'IT'">Italia</mat-option>
-
-                    }
-
-                    @else {
-                    @for (country of countries(); track $index) {
-                    <mat-option [value]="country.codigo_iso">{{country.nombre_pais}}</mat-option>
-                    }
-                    }
-                </mat-select>
-            </mat-form-field>
-
-            <mat-form-field class="input">
-                <mat-label>Destination</mat-label>
-                <mat-select matInput [(ngModel)]="country_destination" name="country_destination">
-
-                    @if (service_type == 1) {
-                    <mat-option [value]="'BE'">Bélgica</mat-option>
-                    <mat-option [value]="'FR'">Francia</mat-option>
-                    <mat-option [value]="'IT'">Italia</mat-option>
-
-                    }
-
-                    @else {
-                    @for (country of countries(); track $index) {
-                    <mat-option [value]="country.codigo_iso">{{country.nombre_pais}}</mat-option>
-                    }
-                    }
-                </mat-select>
-            </mat-form-field>
-
-        </form>
-
-    </mat-card>
-
-    <mat-card appearance="outlined" class="package-information-card">
-
-        <div class="package-information">
-
-            <h2>Packages Information</h2>
-
-            <mat-accordion class="package-accordion">
-
-                @for (package of packages; track $index) {
-
-                <mat-expansion-panel>
-                    <mat-expansion-panel-header>
-                        <mat-panel-title> Package #{{$index + 1}} </mat-panel-title>
-                        <mat-panel-description> {{package.descripcion}} </mat-panel-description>
-                    </mat-expansion-panel-header>
-
-                    <form class="package-registration-form">
-
-                        <mat-form-field hintLabel="Max 24 characters" class="input">
-                            <mat-label>Description</mat-label>
-                            <input type="text" matInput [(ngModel)]="package.descripcion" maxlength="24"
-                                name="description" />
-                            <mat-hint align="end">{{package.descripcion.length}}/24</mat-hint>
-                        </mat-form-field>
-
-                        <mat-form-field class="input">
-                            <mat-label>Category</mat-label>
-                            <mat-select matInput [(ngModel)]="package.categoria" name="category">
-                                @for (currCategory of categoriesAPI(); track $index) {
-                                <mat-option [value]="currCategory.idCategoria">{{currCategory.Nombre}}
-                                    {{(currCategory.Impuesto * 100).toFixed(0)}}%</mat-option>
-                                }
-                            </mat-select>
-                        </mat-form-field>
-
-                        <mat-form-field class="input">
-                            <mat-label>Units</mat-label>
-                            <input type="number" matInput [(ngModel)]="package.unidades" min="1" max="999999999"
-                                name="units" />
-                        </mat-form-field>
-
-                        <mat-form-field class="input">
-                            <mat-label>Weight (kg)</mat-label>
-                            <input type="number" matInput [(ngModel)]="package.peso_kg" min="1" max="999999999"
-                                name="weight" />
-                        </mat-form-field>
-
-                        <mat-form-field class="input">
-                            <mat-label>Volume (m³)</mat-label>
-                            <input type="number" matInput [(ngModel)]="package.volumen_m3" min="1" max="999999999"
-                                name="volume" />
-                        </mat-form-field>
-
-                        <mat-form-field class="input">
-                            <mat-label>Content Price ($)</mat-label>
-                            <input type="number" matInput [(ngModel)]="package.precio_cont_usd" min="1"
-                                max="9999999999.99" name="price" />
-                        </mat-form-field>
-
-                    </form>
-
-                    <mat-action-row>
-                        <button matButton (click)="removeThisPackage($index)">
-                            <mat-icon>delete</mat-icon>
-                            Remove
-                        </button>
-                    </mat-action-row>
-
-                </mat-expansion-panel>
-
-                }
-
-            </mat-accordion>
-
+  <div class="register-layout">
+    <div class="form-column">
+      <mat-card class="glass-card">
+        <div class="card-section-head">
+          <h2><mat-icon>route</mat-icon> Service Information</h2>
+          <span class="chip chip-blue">Step 1 of 2</span>
         </div>
 
-        <hr>
-
-        <mat-card-actions align="end">
-            <button matButton="" (click)="addPackage()">
-                <mat-icon>add</mat-icon>
-                Add Package
+        <form class="service-form">
+          <div class="m3-segmented" role="radiogroup" aria-label="Service Type">
+            <button
+              type="button"
+              class="seg-opt"
+              [class.active]="service_type === 0"
+              (click)="service_type = 0; clearCountries()">
+              <mat-icon>flight_takeoff</mat-icon>
+              Export
             </button>
-        </mat-card-actions>
+            <button
+              type="button"
+              class="seg-opt"
+              [class.active]="service_type === 1"
+              (click)="service_type = 1; clearCountries()">
+              <mat-icon>flight_land</mat-icon>
+              Import
+            </button>
+          </div>
 
-    </mat-card>
+          <div class="form-grid-2">
+            <mat-form-field appearance="outline" class="full">
+              <mat-label>Mode of Transport</mat-label>
+              <mat-select [(ngModel)]="transport" name="transport">
+                @for (currTransport of transportAPI(); track $index) {
+                <mat-option [value]="currTransport.idTransporte">{{ currTransport.Nombre }}</mat-option>
+                }
+              </mat-select>
+            </mat-form-field>
 
-    <mat-card appearance="outlined" class="total-card">
+            <mat-form-field appearance="outline">
+              <mat-label>Origin Country</mat-label>
+              <mat-select [(ngModel)]="country_origin" name="country_origin">
+                @if (service_type == 0) {
+                <mat-option [value]="'BE'">Bélgica</mat-option>
+                <mat-option [value]="'FR'">Francia</mat-option>
+                <mat-option [value]="'IT'">Italia</mat-option>
+                } @else {
+                @for (country of countries(); track $index) {
+                <mat-option [value]="country.codigo_iso">{{ country.nombre_pais }}</mat-option>
+                }
+                }
+              </mat-select>
+            </mat-form-field>
 
-        <h2>Estimated Price</h2>
+            <mat-form-field appearance="outline">
+              <mat-label>Destination Customs</mat-label>
+              <mat-select [(ngModel)]="country_destination" name="country_destination">
+                @if (service_type == 1) {
+                <mat-option [value]="'BE'">Bélgica</mat-option>
+                <mat-option [value]="'FR'">Francia</mat-option>
+                <mat-option [value]="'IT'">Italia</mat-option>
+                } @else {
+                @for (country of countries(); track $index) {
+                <mat-option [value]="country.codigo_iso">{{ country.nombre_pais }}</mat-option>
+                }
+                }
+              </mat-select>
+            </mat-form-field>
+          </div>
+        </form>
+      </mat-card>
 
-        <div class="information">
-
-            @for (package of packages; track $index) {
-
-            @for (currCategory of categoriesAPI(); track $index) {
-
-            @if (package.categoria == currCategory.idCategoria) {
-            <p>Package: {{package.descripcion}} - ${{(package.precio_cont_usd * currCategory.Impuesto).toFixed(2)}} USD
-            </p>
-            }
-
-            }
-
-            }
-
-            <hr>
-
-            <p>
-                Total - ${{getEstimatedTotal()}} USD
-            </p>
+      <mat-card class="glass-card">
+        <div class="card-section-head">
+          <h2><mat-icon>inventory_2</mat-icon> Declared Packages ({{ packages.length }})</h2>
+          <button mat-stroked-button class="atelier-tonal-btn" (click)="addPackage()">
+            <mat-icon>add</mat-icon>
+            Add Package
+          </button>
         </div>
 
-    </mat-card>
+        @if (packages.length === 0) {
+        <div class="empty-state compact-empty">
+          <mat-icon>add_box</mat-icon>
+          <h3>No packages declared yet</h3>
+          <p>Click "Add Package" to declare cargo items, weight, volume, and value.</p>
+        </div>
+        } @else {
+        <mat-accordion class="package-accordion">
+          @for (package of packages; track $index) {
+          <mat-expansion-panel [expanded]="$last">
+            <mat-expansion-panel-header>
+              <mat-panel-title>
+                <span class="chip chip-blue pkg-badge">Package #{{ $index + 1 }}</span>
+                <span class="pkg-title">{{ package.descripcion || 'Untitled package' }}</span>
+              </mat-panel-title>
+              <mat-panel-description>
+                @if (package.precio_cont_usd > 0) {
+                ${{ package.precio_cont_usd }} USD
+                }
+              </mat-panel-description>
+            </mat-expansion-panel-header>
 
-    <div class="processing-message">
+            <form class="form-grid-2 pkg-form">
+              <mat-form-field appearance="outline" subscriptSizing="dynamic" hintLabel="Max 24 characters">
+                <mat-label>Description</mat-label>
+                <input type="text" matInput [(ngModel)]="package.descripcion" maxlength="24" [name]="'description-' + $index" />
+                <mat-hint align="end">{{ package.descripcion.length }}/24</mat-hint>
+              </mat-form-field>
 
-        <button (click)="changeProcessingCountry()" matTooltip="You can decide who gets to process this step." mat-button
-            class="change-processing">
-            <mat-icon>
-                change_circle
-            </mat-icon>
-            Who is going to process this step?: {{(processingCountry() == 'FR')? 'France' : 'Belgium'}}
-        </button>
+              <mat-form-field appearance="outline" subscriptSizing="dynamic">
+                <mat-label>Category</mat-label>
+                <mat-select [(ngModel)]="package.categoria" [name]="'category-' + $index">
+                  @for (currCategory of categoriesAPI(); track $index) {
+                  <mat-option [value]="currCategory.idCategoria">
+                    {{ currCategory.Nombre }} ({{ (currCategory.Impuesto * 100).toFixed(0) }}%)
+                  </mat-option>
+                  }
+                </mat-select>
+              </mat-form-field>
 
+              <mat-form-field appearance="outline" subscriptSizing="dynamic">
+                <mat-label>Units</mat-label>
+                <input type="number" matInput [(ngModel)]="package.unidades" min="1" max="999999999" [name]="'units-' + $index" />
+              </mat-form-field>
+
+              <mat-form-field appearance="outline" subscriptSizing="dynamic">
+                <mat-label>Weight (kg)</mat-label>
+                <input type="number" matInput [(ngModel)]="package.peso_kg" min="1" max="999999999" [name]="'weight-' + $index" />
+              </mat-form-field>
+
+              <mat-form-field appearance="outline" subscriptSizing="dynamic">
+                <mat-label>Volume (m³)</mat-label>
+                <input type="number" matInput [(ngModel)]="package.volumen_m3" min="1" max="999999999" [name]="'volume-' + $index" />
+              </mat-form-field>
+
+              <mat-form-field appearance="outline" subscriptSizing="dynamic">
+                <mat-label>Content Price ($)</mat-label>
+                <input type="number" matInput [(ngModel)]="package.precio_cont_usd" min="1" max="9999999999.99" [name]="'price-' + $index" />
+              </mat-form-field>
+            </form>
+
+            <mat-action-row>
+              <button mat-button color="warn" (click)="removeThisPackage($index)">
+                <mat-icon>delete</mat-icon>
+                Remove Package
+              </button>
+            </mat-action-row>
+          </mat-expansion-panel>
+          }
+        </mat-accordion>
+        }
+      </mat-card>
     </div>
 
-    <mat-card appearance="outlined" class="bottom-card">
+    <aside class="summary-column">
+      <mat-card class="glass-card summary-card">
+        <div class="card-section-head">
+          <h2><mat-icon>payments</mat-icon> Estimated Price</h2>
+        </div>
 
-        @if (packages.length != 0) {
-        <button mat-flat-button (click)="submitRegistration()" class="submit-button">
-            Submit Registration
-        </button>
+        @if (isCategoriesLoading()) {
+        <div class="price-skeleton" aria-label="Loading estimated price">
+          <div class="sk-row">
+            <div class="glass-skeleton sk-line" style="width: 58%;"></div>
+            <div class="glass-skeleton sk-line" style="width: 64px;"></div>
+          </div>
+          <div class="sk-row">
+            <div class="glass-skeleton sk-line" style="width: 46%;"></div>
+            <div class="glass-skeleton sk-line" style="width: 56px;"></div>
+          </div>
+          <div class="sk-total-row">
+            <div class="glass-skeleton sk-line" style="width: 108px;"></div>
+            <div class="glass-skeleton sk-total-amount"></div>
+          </div>
+        </div>
+        } @else {
+        <div class="price-lines">
+          @for (package of packages; track $index) {
+            @for (currCategory of categoriesAPI(); track $index) {
+              @if (package.categoria == currCategory.idCategoria) {
+              <div class="line-item">
+                <span>{{ package.descripcion || ('Package #' + ($index + 1)) }} ({{ (currCategory.Impuesto * 100).toFixed(0) }}%)</span>
+                <strong>${{ (package.precio_cont_usd * currCategory.Impuesto).toFixed(2) }}</strong>
+              </div>
+              }
+            }
+          }
+          @if (packages.length === 0) {
+          <div class="line-item empty-line">
+            <span>Add packages to preview duty estimate</span>
+            <strong>$0.00</strong>
+          </div>
+          }
+        </div>
+
+        <div class="total-row">
+          <span class="total-label">Estimated Total</span>
+          <span class="total-amount">${{ getEstimatedTotal() }} <small>USD</small></span>
+        </div>
         }
-        @else {
-        <button mat-flat-button (click)="submitRegistration()" class="submit-button" disabled>
-            Submit Registration
+
+        <button
+          type="button"
+          class="processor-chip"
+          (click)="changeProcessingCountry()"
+          matTooltip="Choose which partner agency processes this step">
+          <span class="proc-left">
+            <mat-icon>change_circle</mat-icon>
+            Processing Hub: {{ processingCountry() == 'FR' ? 'France' : 'Belgium' }}
+          </span>
+          <span class="proc-switch">Switch</span>
         </button>
-        }
 
-        <p class="cancel" (click)="goTo('services')">Cancel</p>
+        <button
+          mat-flat-button
+          class="atelier-primary-btn full-btn"
+          (click)="submitRegistration()"
+          [disabled]="packages.length == 0">
+          <mat-icon>send</mat-icon>
+          Submit Registration
+        </button>
 
-    </mat-card>
-
+        <button
+          mat-stroked-button
+          class="atelier-tonal-btn full-btn cancel-btn"
+          (click)="goTo('services')">
+          Cancel
+        </button>
+      </mat-card>
+    </aside>
+  </div>
 </div>

@@ -37,13 +37,45 @@ export class ImportExportComponent {
   private router = inject(Router);
   private local = inject(LocalService);
 
-  // Signal
   services = computed(() => this.status.status().services);
   adminView = computed(() => this.status.status().adminView);
 
   deletedPackagesCount = signal(0);
+  searchQuery = signal('');
+  statusFilter = signal<'all' | 'pending' | 'completed'>('all');
 
-  // Table Attributes
+  filteredServices = computed(() => {
+    const q = this.searchQuery().trim().toLowerCase();
+    const filter = this.statusFilter();
+
+    return this.services().filter(item => {
+      const statusText = String(item.status ?? '').toLowerCase();
+      const isCompleted = statusText.includes('complet');
+
+      if (filter === 'pending' && isCompleted) return false;
+      if (filter === 'completed' && !isCompleted) return false;
+
+      if (!q) return true;
+      const haystack = [
+        item.blanding,
+        item.pais_origen,
+        item.pais_destino,
+        item.status,
+        item.service_type == 0 ? 'export' : 'import'
+      ]
+        .join(' ')
+        .toLowerCase();
+      return haystack.includes(q);
+    });
+  });
+
+  pendingCount = computed(
+    () => this.services().filter(i => !String(i.status ?? '').toLowerCase().includes('complet')).length
+  );
+  completedCount = computed(
+    () => this.services().filter(i => String(i.status ?? '').toLowerCase().includes('complet')).length
+  );
+
   displayedColumns = ['blanding', 'packages', 'type', 'origin', 'destination', 'status', 'time'];
 
   goTo(route: string) {
@@ -58,122 +90,23 @@ export class ImportExportComponent {
     const data = this.local.getCurrentUser();
     const jsonString = data != null ? data : '{}';
     const json = JSON.parse(jsonString);
-
     return json.user_id != undefined ? json.user_id.valueOf() : 0;
   }
 
   constructor() {
-
     effect(() => {
-
-      if (this.adminView()) {
-
-        this.backend.getServicesSummaryAdmin().subscribe(x => {
-          // console.log(`Services: ${JSON.stringify(x)}`);
-
-          switch (x.status) {
-            case 1:
-              console.log("ERROR! Services couldn't be retrieved");
-              this.status.clearServicesTable();
-              //console.log(x);
-              break;
-
-            case 2:
-              //console.log(x); // No services
-              this.status.clearServicesTable();
-              break;
-
-            default:
-              //console.log(x); // Success
-
-              if (x.data != null) {
-                this.status.updateServicesTable(x.data);
-              }
-              break;
-          }
-
-        });
-
-        this.backend.getDeletedPackagesCountAdmin().subscribe(x => {
-          if (x.data != null) {
-            this.deletedPackagesCount.set(x.data);
-          }
-        });
-
-      } else {
-
-        this.backend.getUserInformation(this.getUserID()).subscribe(x => {
-
-          if (x.data != null) {
-            let documentID = x.data[0].documento_id;
-
-            this.backend.getServicesSummary(documentID).subscribe(x => {
-              // console.log(`States: ${JSON.stringify(x)}`);
-
-              switch (x.status) {
-                case 1:
-                  console.log("ERROR! Services couldn't be retrieved");
-                  this.status.clearServicesTable();
-                  //console.log(x);
-                  break;
-
-                case 2:
-                  //console.log(x); // No services
-                  this.status.clearServicesTable();
-                  break;
-
-                default:
-                  //console.log(x); // Success
-
-                  if (x.data != null) {
-                    this.status.updateServicesTable(x.data);
-                  }
-                  break;
-              }
-
-            });
-
-            this.backend.getDeletedPackagesCount(documentID).subscribe(x => {
-              if (x.data != null) {
-                this.deletedPackagesCount.set(x.data);
-              }
-            });
-          }
-
-
-        });
-
-      }
-
+      this.loadServices(this.adminView());
     });
   }
 
-  refreshTable(): void {
-
-    if (this.adminView()) {
-
+  private loadServices(isAdmin: boolean) {
+    if (isAdmin) {
       this.backend.getServicesSummaryAdmin().subscribe(x => {
-        //console.log(`States: ${JSON.stringify(x)}`);
-
-        switch (x.status) {
-          case 1:
-            console.log("ERROR! Services couldn't be retrieved");
-            //console.log(x);
-            break;
-
-          case 2:
-            //console.log(x); // No services
-            break;
-
-          default:
-            //console.log(x); // Success
-
-            if (x.data != null) {
-              this.status.updateServicesTable(x.data);
-            }
-            break;
+        if (x.status === 1 || x.status === 2) {
+          this.status.clearServicesTable();
+        } else if (x.data != null) {
+          this.status.updateServicesTable(x.data);
         }
-
       });
 
       this.backend.getDeletedPackagesCountAdmin().subscribe(x => {
@@ -181,65 +114,46 @@ export class ImportExportComponent {
           this.deletedPackagesCount.set(x.data);
         }
       });
-
     } else {
-
       this.backend.getUserInformation(this.getUserID()).subscribe(x => {
-
         if (x.data != null) {
-          let documentID = x.data[0].documento_id;
+          const documentID = x.data[0].documento_id;
 
-          this.backend.getServicesSummary(documentID).subscribe(x => {
-            //console.log(`States: ${JSON.stringify(x)}`);
-
-            switch (x.status) {
-              case 1:
-                console.log("ERROR! Services couldn't be retrieved");
-                //console.log(x);
-                break;
-
-              case 2:
-                //console.log(x); // No services
-                break;
-
-              default:
-                //console.log(x); // Success
-
-                if (x.data != null) {
-                  this.status.updateServicesTable(x.data);
-                }
-                break;
+          this.backend.getServicesSummary(documentID).subscribe(res => {
+            if (res.status === 1 || res.status === 2) {
+              this.status.clearServicesTable();
+            } else if (res.data != null) {
+              this.status.updateServicesTable(res.data);
             }
-
           });
 
-          this.backend.getDeletedPackagesCount(documentID).subscribe(x => {
-            if (x.data != null) {
-              this.deletedPackagesCount.set(x.data);
+          this.backend.getDeletedPackagesCount(documentID).subscribe(res => {
+            if (res.data != null) {
+              this.deletedPackagesCount.set(res.data);
             }
           });
         }
-
-
       });
-
     }
-
   }
 
-  // Enter Package View
+  refreshTable(): void {
+    this.loadServices(this.adminView());
+  }
 
   enterPackageView(tracking_number: string) {
     this.goTo(`services/view?tn=${tracking_number}`);
   }
 
-  formatTime(time: string) {
-    let date = new DatePipe('en-US').transform(
-      time,
-      'dd.MM.yyyy HH:mm:ss'
-    );
-
-    return date;
+  getStatusChipClass(statusLabel: string): string {
+    const s = String(statusLabel ?? '').toLowerCase();
+    if (s.includes('complet')) return 'chip-green';
+    if (s.includes('duca')) return 'chip-blue';
+    if (s.includes('verif') || s.includes('pay')) return 'chip-amber';
+    return 'chip-slate';
   }
 
+  formatTime(time: string) {
+    return new DatePipe('en-US').transform(time, 'dd.MM.yyyy HH:mm');
+  }
 }

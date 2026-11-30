@@ -13,8 +13,8 @@ import { StateService } from '../../../services/state';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { LocalService } from '../../../services/local';
 import { MatCardModule } from '@angular/material/card';
-import { MatExpansionModule } from '@angular/material/expansion'
-import { MatTooltip } from "@angular/material/tooltip";
+import { MatExpansionModule } from '@angular/material/expansion';
+import { MatTooltip } from '@angular/material/tooltip';
 
 @Component({
   selector: 'app-package-registration',
@@ -55,6 +55,7 @@ export class PackageRegistrationComponent {
   }
 
   timeout = signal(false);
+  isCategoriesLoading = signal(true);
 
   ngOnInit(): void {
 
@@ -153,11 +154,12 @@ export class PackageRegistrationComponent {
         //console.log(`Categories: ${JSON.stringify(x)}`);
 
         if (x != null) {
-          //console.log(x);
           this.status.updateCategoriesAPI(x);
+          this.isCategoriesLoading.set(false);
           this.backend.updateCategoriesFallback(x).subscribe();
 
         } else {
+          this.isCategoriesLoading.set(false);
           console.log("ERROR! Categories couldn't be retrieved");
         }
 
@@ -209,11 +211,15 @@ export class PackageRegistrationComponent {
                       this.status.updateCategoriesAPI(body);
                     }
                     this.timeout.set(true);
+                    this.isCategoriesLoading.set(false);
 
                     console.log(err.message + " while requesting categories API");
 
                   },
-                  error: err => err
+                  error: err => {
+                    this.isCategoriesLoading.set(false);
+                    return err;
+                  }
                 });
 
               }

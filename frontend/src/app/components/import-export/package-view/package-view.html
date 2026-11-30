@@ -1,740 +1,411 @@
 @if (!isAuthenticated()) {
-{{this.goTo('usr/login')}}
+{{ this.goTo('usr/login') }}
 }
 
-<div id="package-view">
-
-    <div class="title">
-        Service #{{currTrackingNumber}}
-
-        <p class="status">Status: {{currService().status}}</p>
-
-        @switch (currService().status_id) {
-
-        @case (-1) {
-        <mat-progress-bar mode="determinate" value="20"></mat-progress-bar>
-        }
-
-        @case (0) {
-        <mat-progress-bar mode="determinate" value="40"></mat-progress-bar>
-        }
-
-        @case (1) {
-        <mat-progress-bar mode="determinate" value="60"></mat-progress-bar>
-        }
-
-        @case (2) {
-        <mat-progress-bar mode="determinate" value="80"></mat-progress-bar>
-        }
-
-        @case (3) {
-        <mat-progress-bar mode="determinate" value="100"></mat-progress-bar>
-        }
-        }
+<div class="atelier-page">
+  <header class="page-header">
+    <div>
+      <div class="breadcrumb">
+        Services <span class="sep">/</span> <span class="current">Service #{{ currTrackingNumber }}</span>
+      </div>
+      <h1 class="page-title">Service #{{ currTrackingNumber }}</h1>
+      <p class="page-subtitle">Status: <strong>{{ currService().status }}</strong></p>
     </div>
 
-    <!-- -1 = Registration Received -->
-    <!-- currService().status_id == -1 -->
+    <div class="page-actions">
+      @if (currService().status_id == -1) {
+      <button
+        mat-stroked-button
+        class="atelier-tonal-btn edit-toggle-btn"
+        [class.edit-active]="editMode"
+        (click)="changeEditState()">
+        <mat-icon>{{ editMode ? 'close' : 'edit' }}</mat-icon>
+        {{ editMode ? 'Exit Edit Mode' : 'Edit Packages' }}
+      </button>
+      }
+      <button mat-stroked-button class="atelier-tonal-btn" (click)="goTo('services')">
+        <mat-icon>arrow_back</mat-icon>
+        Back to Services
+      </button>
+    </div>
+  </header>
+
+  <mat-card class="glass-card progress-card">
+    <div class="progress-head">
+      <span class="progress-label">Customs Clearance Progress</span>
+      <span class="chip" [class.chip-green]="currService().status_id == 3" [class.chip-blue]="currService().status_id != 3">
+        {{ currService().status }}
+      </span>
+    </div>
+    @switch (currService().status_id) {
+      @case (-1) { <mat-progress-bar mode="determinate" value="20"></mat-progress-bar> }
+      @case (0)  { <mat-progress-bar mode="determinate" value="40"></mat-progress-bar> }
+      @case (1)  { <mat-progress-bar mode="determinate" value="60"></mat-progress-bar> }
+      @case (2)  { <mat-progress-bar mode="determinate" value="80"></mat-progress-bar> }
+      @case (3)  { <mat-progress-bar mode="determinate" value="100"></mat-progress-bar> }
+    }
     @if (currService().status_id == -1) {
+    <p class="edit-hint">
+      <mat-icon>info</mat-icon>
+      This registration has not been submitted for verification yet, so packages can still be edited.
+    </p>
+    }
+  </mat-card>
 
-    <div class="edit-message">
-        <!--check if role == admin or customer-->
+  @if (timeout()) {
+  <div class="glass-warning" role="alert">
+    <div class="warn-icon">
+      <mat-icon class="icon-filled">wifi_off</mat-icon>
+    </div>
+    <div>
+      <h2 class="warn-title">Partner Service Timeout — Local Fallback Data Active</h2>
+      <p class="warn-body">
+        There has been a connection timeout while retrieving transport modes or categories.
+        Values shown may update once partner systems reconnect.
+      </p>
+    </div>
+  </div>
+  }
 
-        The registration has not been submitted yet. So it can still be edited.
+  <div class="detail-layout">
+    <div class="detail-main">
+      <mat-card class="glass-card">
+        <div class="card-section-head">
+          <h2><mat-icon>route</mat-icon> Service Information</h2>
+          <span class="chip" [class.chip-slate]="currService().service_type == 0" [class.chip-blue]="currService().service_type != 0">
+            {{ currService().service_type == 0 ? 'Export' : 'Import' }}
+          </span>
+        </div>
 
-        <button (click)="changeEditState()" mat-button>
-            <mat-icon>
-                edit
-            </mat-icon>
-            Edit Mode: {{(editMode)? 'ON' : 'OFF'}}
-        </button>
+        <div class="meta-group-label">Identifiers</div>
+        <div class="meta-grid">
+          <div class="meta-tile">
+            <div class="tile-label"><mat-icon>badge</mat-icon><span>Document ID</span></div>
+            <strong>{{ currService().document_id }}</strong>
+          </div>
+          <div class="meta-tile">
+            <div class="tile-label"><mat-icon>description</mat-icon><span>DUCA ID</span></div>
+            <strong>{{ duca_id() == 0 ? 'N/A' : duca_id() }}</strong>
+          </div>
+          <div class="meta-tile">
+            <div class="tile-label"><mat-icon>receipt_long</mat-icon><span>B-Landing</span></div>
+            <strong>{{ currService().blanding }}</strong>
+          </div>
+        </div>
 
+        <div class="meta-group-label route-label">Route &amp; Transport</div>
+        <div class="meta-grid">
+          <div class="meta-tile">
+            <div class="tile-label"><mat-icon>flight_takeoff</mat-icon><span>Origin</span></div>
+            <strong>{{ currService().country_name_origin }}</strong>
+          </div>
+          <div class="meta-tile">
+            <div class="tile-label"><mat-icon>flight_land</mat-icon><span>Destination</span></div>
+            <strong>{{ currService().country_name_destination }}</strong>
+          </div>
+          <div class="meta-tile">
+            <div class="tile-label"><mat-icon>local_shipping</mat-icon><span>Mode of Transport</span></div>
+            <strong>
+              @for (currTransport of transportAPI(); track $index) {
+                @if (currService().transport == currTransport.idTransporte) {
+                  {{ currTransport.Nombre }}
+                }
+              }
+            </strong>
+          </div>
+        </div>
+      </mat-card>
+
+      <mat-card class="glass-card">
+        <div class="card-section-head stable-head">
+          <h2><mat-icon>inventory_2</mat-icon> Packages Information ({{ currPackages().length }})</h2>
+          <div class="head-action-slot">
+            @if (editMode) {
+            <button mat-stroked-button class="atelier-tonal-btn" (click)="addPackage()">
+              <mat-icon>add</mat-icon>
+              Add Package
+            </button>
+            } @else {
+            <span class="chip chip-slate">Read-only</span>
+            }
+          </div>
+        </div>
+
+        <mat-accordion>
+          @for (package of currPackages(); track $index) {
+          <mat-expansion-panel>
+            <mat-expansion-panel-header>
+              <mat-panel-title>
+                <span class="chip chip-blue pkg-badge">Package #{{ $index + 1 }}</span>
+                <span class="pkg-title">{{ package.descripcion }}</span>
+              </mat-panel-title>
+              <mat-panel-description>${{ package.precio_cont_usd }} USD</mat-panel-description>
+            </mat-expansion-panel-header>
+
+            @if (editMode) {
+            <form class="form-grid-2 pkg-form">
+              <mat-form-field appearance="outline" subscriptSizing="dynamic" hintLabel="Max 24 characters">
+                <mat-label>Description</mat-label>
+                <input type="text" matInput [(ngModel)]="package.descripcion" maxlength="24" [name]="'description-' + $index" />
+                <mat-hint align="end">{{ package.descripcion.length }}/24</mat-hint>
+              </mat-form-field>
+
+              <mat-form-field appearance="outline" subscriptSizing="dynamic">
+                <mat-label>Category</mat-label>
+                <mat-select [(ngModel)]="package.categoria" [name]="'category-' + $index">
+                  @for (currCategory of categoriesAPI(); track $index) {
+                  <mat-option [value]="currCategory.idCategoria">
+                    {{ currCategory.Nombre }} ({{ (currCategory.Impuesto * 100).toFixed(0) }}%)
+                  </mat-option>
+                  }
+                </mat-select>
+              </mat-form-field>
+
+              <mat-form-field appearance="outline" subscriptSizing="dynamic">
+                <mat-label>Units</mat-label>
+                <input type="number" matInput [(ngModel)]="package.unidades" min="1" max="999999999" [name]="'units-' + $index" />
+              </mat-form-field>
+
+              <mat-form-field appearance="outline" subscriptSizing="dynamic">
+                <mat-label>Weight (kg)</mat-label>
+                <input type="number" matInput [(ngModel)]="package.peso_kg" min="1" max="999999999" [name]="'weight-' + $index" />
+              </mat-form-field>
+
+              <mat-form-field appearance="outline" subscriptSizing="dynamic">
+                <mat-label>Volume (m³)</mat-label>
+                <input type="number" matInput [(ngModel)]="package.volumen_m3" min="1" max="999999999" [name]="'volume-' + $index" />
+              </mat-form-field>
+
+              <mat-form-field appearance="outline" subscriptSizing="dynamic">
+                <mat-label>Content Price ($)</mat-label>
+                <input type="number" matInput [(ngModel)]="package.precio_cont_usd" min="1" max="9999999999.99" [name]="'price-' + $index" />
+              </mat-form-field>
+            </form>
+            } @else {
+            <div class="pkg-readonly-grid">
+              <div class="meta-tile"><span>Units</span><strong>{{ package.unidades }}</strong></div>
+              <div class="meta-tile"><span>Weight (kg)</span><strong>{{ package.peso_kg }} kg</strong></div>
+              <div class="meta-tile"><span>Volume (m³)</span><strong>{{ package.volumen_m3 }} m³</strong></div>
+              <div class="meta-tile">
+                <span>Category</span>
+                <strong>
+                  @for (currCategory of categoriesAPI(); track $index) {
+                    @if (package.categoria == currCategory.idCategoria) {
+                      {{ currCategory.Nombre }} ({{ (currCategory.Impuesto * 100).toFixed(0) }}%)
+                    }
+                  }
+                </strong>
+              </div>
+              <div class="meta-tile"><span>Content Price</span><strong>${{ package.precio_cont_usd }} USD</strong></div>
+            </div>
+            }
+
+            @if (editMode) {
+            <mat-action-row>
+              <button mat-button color="warn" (click)="removeThisPackage($index, package.paquete_id, packageRemoval)">
+                <mat-icon>delete</mat-icon>
+                Remove
+              </button>
+            </mat-action-row>
+            }
+          </mat-expansion-panel>
+          }
+        </mat-accordion>
+      </mat-card>
     </div>
 
-    }
-
-    @if (timeout()) {
-    <mat-card appearance="outlined" class="warning">
-
-        <h2>Warning!</h2>
-
-        <p class="information">
-            There has been a connection timeout while retrieving the information for either
-            mode of transport or categories.
-            <br><br>
-            Take this into consideration, as the information could be wrong and change!
-
-        </p>
-
-    </mat-card>
-    }
-
-    @if (editMode) {
-
-    <mat-card appearance="outlined" class="package-shipping-card">
-
-        <h2>Service Information</h2>
-
-        <div class="information">
-
-            <div class="column">
-
-                <b>Document ID</b>
-
-                <p>
-
-                    {{currService().document_id}}
-
-                </p>
-
-                <b>DUCA ID</b>
-
-                <p>
-
-                    @if (duca_id() == 0) {
-                    N/A
-                    }
-
-                    @else {
-                    {{duca_id()}}
-                    }
-
-                </p>
-
-                <b>B-Landing</b>
-
-                <p>
-
-                    {{currService().blanding}}
-
-                </p>
-
-
-
-            </div>
-
-            <div class="column">
-
-                <b>Service Type</b>
-
-                <p>
-
-                    @if (currService().service_type == 0) {
-                    Export
-                    }
-
-                    @else {
-                    Import
-                    }
-
-                </p>
-
-                <b>Origin</b>
-
-                <p>
-
-                    {{currService().country_name_origin}}
-
-                </p>
-
-                <b>Destination</b>
-
-                <p>
-
-                    {{currService().country_name_destination}}
-
-                </p>
-
-            </div>
-
-            <div class="column">
-
-                <b>Mode of Transport</b>
-
-                <p>
-
-                    @for (currTransport of transportAPI(); track $index) {
-
-                    @if (currService().transport == currTransport.idTransporte) {
-                    {{currTransport.Nombre}}
-                    }
-
-                    }
-
-                </p>
-
-            </div>
-
+    <aside class="detail-aside">
+      @if (editMode || currService().status_id < 3) {
+      <mat-card class="glass-card sticky-card">
+        <div class="card-section-head">
+          <h2>
+            <mat-icon>payments</mat-icon>
+            {{ !editMode && currService().status_id == 2 ? 'Pending Payment' : 'Estimated Price' }}
+          </h2>
         </div>
-
-    </mat-card>
-
-    <mat-card appearance="outlined" class="package-information-card">
-
-        <div class="package-information">
-
-            <h2>Packages Information</h2>
-
-            <mat-accordion class="package-accordion">
-
-                @for (package of currPackages(); track $index) {
-
-                <mat-expansion-panel>
-                    <mat-expansion-panel-header>
-                        <mat-panel-title> Package #{{$index + 1}} </mat-panel-title>
-                        <mat-panel-description> {{package.descripcion}} </mat-panel-description>
-                    </mat-expansion-panel-header>
-
-                    <form class="package-view-form">
-
-                        <mat-form-field hintLabel="Max 24 characters" class="input">
-                            <mat-label>Description</mat-label>
-                            <input type="text" matInput [(ngModel)]="package.descripcion" maxlength="24"
-                                name="description" />
-                            <mat-hint align="end">{{package.descripcion.length}}/24</mat-hint>
-                        </mat-form-field>
-
-                        <mat-form-field class="input">
-                            <mat-label>Category</mat-label>
-                            <mat-select matInput [(ngModel)]="package.categoria" name="category">
-                                @for (currCategory of categoriesAPI(); track $index) {
-                                <mat-option [value]="currCategory.idCategoria">
-                                    {{currCategory.Nombre}} {{(currCategory.Impuesto * 100).toFixed(0)}}%
-                                </mat-option>
-                                }
-                            </mat-select>
-                        </mat-form-field>
-
-                        <mat-form-field class="input">
-                            <mat-label>Units</mat-label>
-                            <input type="number" matInput [(ngModel)]="package.unidades" min="1" max="999999999"
-                                name="units" />
-                        </mat-form-field>
-
-                        <mat-form-field class="input">
-                            <mat-label>Weight (kg)</mat-label>
-                            <input type="number" matInput [(ngModel)]="package.peso_kg" min="1" max="999999999"
-                                name="weight" />
-                        </mat-form-field>
-
-                        <mat-form-field class="input">
-                            <mat-label>Volume (m³)</mat-label>
-                            <input type="number" matInput [(ngModel)]="package.volumen_m3" min="1" max="999999999"
-                                name="volume" />
-                        </mat-form-field>
-
-                        <mat-form-field class="input">
-                            <mat-label>Content Price ($)</mat-label>
-                            <input type="number" matInput [(ngModel)]="package.precio_cont_usd" min="1"
-                                max="9999999999.99" name="price" />
-                        </mat-form-field>
-
-                    </form>
-
-                    <mat-action-row>
-                        <button matButton (click)="removeThisPackage($index, package.paquete_id, packageRemoval)">
-                            <mat-icon>delete</mat-icon>
-                            Remove
-                        </button>
-                    </mat-action-row>
-
-                </mat-expansion-panel>
-
-                }
-
-            </mat-accordion>
-
-        </div>
-
-        <hr>
-
-        <mat-card-actions align="end">
-            <button matButton="" (click)="addPackage()">
-                <mat-icon>add</mat-icon>
-                Add Package
-            </button>
-        </mat-card-actions>
-
-    </mat-card>
-
-    <mat-card appearance="outlined" class="total-card">
-
-        <h2>Estimated Price</h2>
 
         @if (isCategoriesLoading()) {
-
-        <mat-spinner diameter="50"></mat-spinner>
-
-        }
-
-        @else {
-
-        <div class="information">
-
+        <div class="price-skeleton" aria-label="Loading price estimate">
+          <div class="sk-row">
+            <div class="glass-skeleton sk-line" style="width: 56%;"></div>
+            <div class="glass-skeleton sk-line" style="width: 68px;"></div>
+          </div>
+          <div class="sk-row">
+            <div class="glass-skeleton sk-line" style="width: 48%;"></div>
+            <div class="glass-skeleton sk-line" style="width: 60px;"></div>
+          </div>
+          <div class="sk-total-row">
+            <div class="glass-skeleton sk-line" style="width: 112px;"></div>
+            <div class="glass-skeleton sk-total-amount"></div>
+          </div>
+        </div>
+        } @else {
+          @if (!editMode && currService().status_id > 1) {
+          <div class="total-row">
+            <span class="total-label">Total to Pay</span>
+            <span class="total-amount">
+              @if (toPay() > -1) { ${{ toPay() }} <small>USD</small> } @else { N/A }
+            </span>
+          </div>
+          } @else {
+          <div class="price-lines">
             @for (package of currPackages(); track $index) {
-
-            @for (currCategory of categoriesAPI(); track $index) {
-
-            @if (package.categoria == currCategory.idCategoria) {
-            <p>Package: {{package.descripcion}} - ${{(package.precio_cont_usd * currCategory.Impuesto).toFixed(2)}} USD
-            </p>
-            }
-
-            }
-
-            }
-
-            <hr>
-
-            <p>
-                Total - ${{getEstimatedTotal()}} USD
-            </p>
-
-        </div>
-
-        }
-
-    </mat-card>
-
-    <mat-card appearance="outlined" class="bottom-card">
-
-        @if (packages.length != 0) {
-        <button mat-flat-button (click)="updateRegistration()" class="submit-button">
-            Update Registration
-        </button>
-        }
-        @else {
-        <button mat-flat-button class="submit-button" disabled>
-            Update Registration
-        </button>
-        }
-
-        <p class="cancel" (click)="changeEditState()">Cancel</p>
-
-    </mat-card>
-
-    }
-
-    @else {
-
-    <mat-card appearance="outlined" class="package-shipping-card">
-
-        <h2>Service Information</h2>
-
-        <div class="information">
-
-            <div class="column">
-
-                <b>Document ID</b>
-
-                <p>
-
-                    {{currService().document_id}}
-
-                </p>
-
-                <b>DUCA ID</b>
-
-                <p>
-
-                    @if (duca_id() == 0) {
-                    N/A
-                    }
-
-                    @else {
-                    {{duca_id()}}
-                    }
-
-                </p>
-
-                <b>B-Landing</b>
-
-                <p>
-
-                    {{currService().blanding}}
-
-                </p>
-
-
-
-            </div>
-
-            <div class="column">
-
-                <b>Service Type</b>
-
-                <p>
-
-                    @if (currService().service_type == 0) {
-                    Export
-                    }
-
-                    @else {
-                    Import
-                    }
-
-                </p>
-
-                <b>Origin</b>
-
-                <p>
-
-                    {{currService().country_name_origin}}
-
-                </p>
-
-                <b>Destination</b>
-
-                <p>
-
-                    {{currService().country_name_destination}}
-
-                </p>
-
-            </div>
-
-            <div class="column">
-
-                <b>Mode of Transport</b>
-
-                <p>
-
-                    @for (currTransport of transportAPI(); track $index) {
-
-                    @if (currService().transport == currTransport.idTransporte) {
-                    {{currTransport.Nombre}}
-                    }
-
-                    }
-
-                </p>
-
-            </div>
-
-        </div>
-
-    </mat-card>
-
-    <mat-card appearance="outlined" class="package-information-card">
-
-        <div class="package-information">
-
-            <h2>Packages Information</h2>
-
-            <mat-accordion class="package-accordion-no-edit">
-
-                @for (package of currPackages(); track $index) {
-
-                <mat-expansion-panel>
-                    <mat-expansion-panel-header>
-                        <mat-panel-title> Package #{{$index + 1}} </mat-panel-title>
-                        <mat-panel-description> {{package.descripcion}} </mat-panel-description>
-                    </mat-expansion-panel-header>
-
-                    <div class="information">
-
-                        <span class="column">
-
-                            <b>Units</b>
-
-                            <p>
-
-                                {{package.unidades}}
-
-                            </p>
-
-                            <b>Weight (kg)</b>
-
-                            <p>
-
-                                {{package.peso_kg}}
-
-                            </p>
-
-                            <b>Volume (m³)</b>
-
-                            <p>
-
-                                {{package.volumen_m3}}
-
-                            </p>
-
-                        </span>
-
-                        <span class="column">
-
-                            <b>Category</b>
-
-                            <p>
-
-                                @for (currCategory of categoriesAPI(); track $index) {
-
-                                @if (package.categoria == currCategory.idCategoria) {
-                                {{currCategory.Nombre}} {{(currCategory.Impuesto * 100).toFixed(0)}}%
-                                }
-
-                                }
-
-                            </p>
-
-                            <b>Content Price ($)</b>
-
-                            <p>
-
-                                ${{package.precio_cont_usd}} USD
-
-                            </p>
-
-                        </span>
-
-                    </div>
-
-                </mat-expansion-panel>
-
+              @for (currCategory of categoriesAPI(); track $index) {
+                @if (package.categoria == currCategory.idCategoria) {
+                <div class="line-item">
+                  <span>{{ package.descripcion }}</span>
+                  <strong>${{ (package.precio_cont_usd * currCategory.Impuesto).toFixed(2) }}</strong>
+                </div>
                 }
-
-            </mat-accordion>
-
-        </div>
-
-    </mat-card>
-
-    @if (currService().status_id < 3) { <mat-card appearance="outlined" class="total-card">
-
-        @switch (currService().status_id) {
-
-        @case (2) {
-        <h2>Pending Payment</h2>
-        }
-
-        @default {
-        <h2>Estimated Price</h2>
-        }
-        }
-
-        @if (isCategoriesLoading()) {
-
-        <mat-spinner diameter="50"></mat-spinner>
-
-        }
-
-        @else {
-
-        <div class="information">
-
-            @if ((currService().status_id > 1)) {
-
-            @if (toPay() > -1) {
-
-            <p>
-                TOTAL to Pay: ${{toPay()}} USD
-            </p>
-
+              }
             }
-
-            @else {
-            <p>
-                TOTAL to Pay: N/A
-            </p>
-            }
-
-            }
-
-            @else {
-
-            @for (package of currPackages(); track $index) {
-
-            @for (currCategory of categoriesAPI(); track $index) {
-
-            @if (package.categoria == currCategory.idCategoria) {
-
-            <p>
-                Package: {{package.descripcion}} - ${{(package.precio_cont_usd * currCategory.Impuesto).toFixed(2)}} USD
-            </p>
-
-            }
-
-            }
-
-            }
-
-            <hr>
-
-            <p>
-                Total - ${{getEstimatedTotal()}} USD
-            </p>
-            }
-
-        </div>
-
+          </div>
+          <div class="total-row">
+            <span class="total-label">Estimated Total</span>
+            <span class="total-amount">${{ getEstimatedTotal() }} <small>USD</small></span>
+          </div>
+          }
         }
 
-        </mat-card>
+        @if (editMode) {
+        <button mat-flat-button class="atelier-primary-btn full-btn" (click)="updateRegistration()" [disabled]="packages.length == 0">
+          <mat-icon>save</mat-icon>
+          Update Registration
+        </button>
+        <button mat-stroked-button class="atelier-tonal-btn full-btn mt-10" (click)="changeEditState()">
+          Cancel
+        </button>
+        } @else {
+          @if (adminView() && (currService().status_id == -1 || currService().status_id == 1 || currService().status_id == 2)) {
+          <button
+            type="button"
+            class="processor-chip"
+            (click)="changeProcessingCountry()"
+            [disabled]="currService().status_id == 2"
+            matTooltip="Choose which partner agency processes this step">
+            <span class="proc-left">
+              <mat-icon>change_circle</mat-icon>
+              Processing Hub: {{ processingCountry() == 'FR' ? 'France' : 'Belgium' }}
+            </span>
+            <span class="proc-switch">Switch</span>
+          </button>
+          }
 
-        }
-
-        @if (adminView()) {
-
-        @switch (currService().status_id) {
-
-        @case (-1) {
-
-        <div class="processing-message">
-
-            <button (click)="changeProcessingCountry()" matTooltip="You can decide who gets to process this step."
-                mat-button class="change-processing">
-                <mat-icon>
-                    change_circle
-                </mat-icon>
-                Who is going to process this step?: {{(processingCountry() == 'FR')? 'France' : 'Belgium'}}
-            </button>
-
-        </div>
-
-        }
-
-        @case (1) {
-
-        <div class="processing-message">
-
-            <button (click)="changeProcessingCountry()" matTooltip="You can decide who gets to process this step."
-                mat-button class="change-processing">
-                <mat-icon>
-                    change_circle
-                </mat-icon>
-                Who is going to process this step?: {{(processingCountry() == 'FR')? 'France' : 'Belgium'}}
-            </button>
-
-        </div>
-
-        }
-
-        @case (2) {
-
-        <div class="processing-message">
-
-            <button (click)="changeProcessingCountry()" matTooltip="You can decide who gets to process this step."
-                mat-button class="change-processing" disabled>
-                <mat-icon>
-                    change_circle
-                </mat-icon>
-                Who is going to process this step?: {{(processingCountry() == 'FR')? 'France' : 'Belgium'}}
-            </button>
-
-        </div>
-
-        }
-        }
-
-        }
-
-        <mat-card appearance="outlined" class="bottom-card">
-
-            @if (adminView()) {
-
+          @if (adminView()) {
             @switch (currService().status_id) {
-
-            @case (-1) {
-            <button mat-flat-button (click)="submitPackagesForVerification()" class="submit-button">
+              @case (-1) {
+              <button mat-flat-button class="atelier-primary-btn full-btn" (click)="submitPackagesForVerification()">
                 <mat-icon>check</mat-icon>
-                Submit Packages for Verification
-            </button>
-            }
-
-            @case (0) {
-
-            <button mat-flat-button (click)="requestUpdatesAndVerification()" class="submit-button">
-                <mat-icon>check</mat-icon>
-                Request Updates and Verification
-            </button>
-
-            }
-
-            @case (1) {
-            <button mat-flat-button (click)="approveRegistration()" class="submit-button">
-                <mat-icon>check</mat-icon>
+                Submit for Verification
+              </button>
+              }
+              @case (0) {
+              <button mat-flat-button class="atelier-primary-btn full-btn" (click)="requestUpdatesAndVerification()">
+                <mat-icon>sync</mat-icon>
+                Request Updates &amp; Verification
+              </button>
+              }
+              @case (1) {
+              <button mat-flat-button class="atelier-primary-btn full-btn" (click)="approveRegistration()">
+                <mat-icon>description</mat-icon>
                 Submit DUCA
-            </button>
+              </button>
+              }
             }
+          }
 
-            }
-
-            }
-
-            @if (currService().status_id == 2) {
-
+          @if (currService().status_id == 2) {
             @if (toPay() > 0) {
-            <p>
-                Please enter the receipt of your payment.
-            </p>
-
-            <form class="receipt-form">
-
-                <mat-form-field appearance="outline" class="input-field">
-                    <mat-label>Receipt Nr.</mat-label>
-                    <input type="number" matInput [(ngModel)]="receiptNumber" min="0" max="99999999" name="status-id">
-                </mat-form-field>
-
-                <mat-form-field appearance="outline" class="input-field">
-                    <mat-label>Amount ($)</mat-label>
-                    <input type="number" matInput [(ngModel)]="amount" min="0" max="99999999" name="description">
-                </mat-form-field>
-
+            <p class="payment-note">Enter your SAT payment receipt to complete clearance.</p>
+            <form class="receipt-stack">
+              <mat-form-field appearance="outline" subscriptSizing="dynamic">
+                <mat-label>Receipt Nr.</mat-label>
+                <input type="number" matInput [(ngModel)]="receiptNumber" min="0" max="99999999" name="status-id">
+              </mat-form-field>
+              <mat-form-field appearance="outline" subscriptSizing="dynamic">
+                <mat-label>Amount ($)</mat-label>
+                <input type="number" matInput [(ngModel)]="amount" min="0" max="99999999" name="description">
+              </mat-form-field>
             </form>
-
-            <button mat-flat-button (click)="sendPaymentConfirmation()" class="submit-button">
-                <mat-icon>check</mat-icon>
-                Send Payment Confirmation
+            <button mat-flat-button class="atelier-primary-btn full-btn" (click)="sendPaymentConfirmation()">
+              <mat-icon>check</mat-icon>
+              Send Payment Confirmation
             </button>
-
-            }
-
-            @else if ((toPay() == undefined) || (toPay() == null) || (toPay() == -1)) {
-                
-                <p>There was an error while getting the amount to pay.</p>
-                <p>Please try again later or get in contact with an admin.</p>
-            }
-
-            @else {
-
-            <p>
-                The payment has been completed!
-            </p>
-
-            <button mat-flat-button (click)="completeTheProcess()" class="submit-button">
-                <mat-icon>check</mat-icon>
-                Continue
+            } @else if (toPay() == undefined || toPay() == null || toPay() == -1) {
+            <p class="payment-note error-note">Could not retrieve the amount to pay. Please try again later or contact an admin.</p>
+            } @else {
+            <p class="payment-note success-note">The payment has been completed!</p>
+            <button mat-flat-button class="atelier-primary-btn full-btn" (click)="completeTheProcess()">
+              <mat-icon>check_circle</mat-icon>
+              Continue
             </button>
-
             }
-
-            }
-
-            <p class="cancel" (click)="goTo('services')">Go Back</p>
-
-        </mat-card>
-
+          }
         }
+      </mat-card>
+      } @else {
+      <!-- Completed State Right-Side Clearance Certificate Card -->
+      <mat-card class="glass-card sticky-card completed-card">
+        <div class="completed-hero">
+          <div class="completed-emblem">
+            <mat-icon class="icon-filled">verified</mat-icon>
+          </div>
+          <div>
+            <h2 class="completed-title">Clearance Complete</h2>
+            <p class="completed-sub">All customs stages verified and settled.</p>
+          </div>
+        </div>
 
+        <ul class="milestone-list">
+          <li><mat-icon class="icon-filled">check_circle</mat-icon><span>Registration Received</span></li>
+          <li><mat-icon class="icon-filled">check_circle</mat-icon><span>Customs Verification Approved</span></li>
+          <li><mat-icon class="icon-filled">check_circle</mat-icon><span>DUCA Declaration Filed</span></li>
+          <li><mat-icon class="icon-filled">check_circle</mat-icon><span>SAT Payment Confirmed</span></li>
+          <li><mat-icon class="icon-filled">check_circle</mat-icon><span>Shipment Cleared &amp; Released</span></li>
+        </ul>
+
+        <div class="completed-summary">
+          <div class="line-item">
+            <span>DUCA Reference</span>
+            <strong>{{ duca_id() == 0 ? 'N/A' : '#' + duca_id() }}</strong>
+          </div>
+          <div class="line-item">
+            <span>Packages Cleared</span>
+            <strong>{{ currPackages().length }} {{ currPackages().length === 1 ? 'package' : 'packages' }}</strong>
+          </div>
+          <div class="line-item last-line">
+            <span>Estimated Duty Settled</span>
+            <strong>
+              @if (isCategoriesLoading()) {
+                <span class="glass-skeleton inline-sk"></span>
+              } @else {
+                ${{ getEstimatedTotal() }} USD
+              }
+            </strong>
+          </div>
+        </div>
+
+        <button mat-stroked-button class="atelier-tonal-btn full-btn" (click)="goTo('services')">
+          <mat-icon>inventory_2</mat-icon>
+          Back to All Shipments
+        </button>
+      </mat-card>
+      }
+    </aside>
+  </div>
 </div>
 
-
-
-
 <ng-template #packageRemoval>
-    <h2 mat-dialog-title>Package Removal</h2>
-    <mat-dialog-content>
-
-        <mat-form-field hintLabel="Max 128 characters" class="input">
-            <mat-label>Reason for removal:</mat-label>
-            <input type="text" matInput [(ngModel)]="comment" maxlength="128" name="comment" />
-            <mat-hint align="end">{{comment.length}}/128</mat-hint>
-        </mat-form-field>
-
-    </mat-dialog-content>
-    <mat-dialog-actions>
-        <button mat-button mat-dialog-close (click)="confirmRemoval()">Remove Package</button>
-        <button mat-button mat-dialog-close cdkFocusInitial>Cancel</button>
-    </mat-dialog-actions>
-
+  <h2 mat-dialog-title>Package Removal</h2>
+  <mat-dialog-content>
+    <mat-form-field appearance="outline" hintLabel="Max 128 characters" class="dialog-field">
+      <mat-label>Reason for removal</mat-label>
+      <input type="text" matInput [(ngModel)]="comment" maxlength="128" name="comment" />
+      <mat-hint align="end">{{ comment.length }}/128</mat-hint>
+    </mat-form-field>
+  </mat-dialog-content>
+  <mat-dialog-actions align="end">
+    <button mat-button mat-dialog-close cdkFocusInitial class="atelier-tonal-btn">Cancel</button>
+    <button mat-flat-button mat-dialog-close class="atelier-danger-btn" (click)="confirmRemoval()">Remove Package</button>
+  </mat-dialog-actions>
 </ng-template>

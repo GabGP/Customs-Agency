@@ -17,7 +17,6 @@ import { MatExpansionModule } from '@angular/material/expansion';
 import { DatePipe } from '@angular/common';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
-import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 
 @Component({
   selector: 'app-package-registration',
@@ -33,8 +32,7 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
     MatCardModule,
     MatExpansionModule,
     MatProgressBarModule,
-    MatDialogModule,
-    MatProgressSpinnerModule
+    MatDialogModule
   ],
   templateUrl: './package-view.html',
   styleUrl: './package-view.scss'
