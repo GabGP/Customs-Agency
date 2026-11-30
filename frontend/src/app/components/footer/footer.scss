@@ -1,27 +1,14 @@
-#footer {
-    width: 100%;
-    height: 40px;
-    background-color: lightblue;
+.atelier-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 16px 0 4px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--atelier-ink-subtle);
 
-    border-top: 2px;
-    border-left: 0px;
-    border-right: 0px;
-    border-bottom: 0px;
-    border-style: solid;
-    border-color: gray;
-
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    justify-content: center;
-
-    .center {
-        margin-left: 20px;
-
-        button {
-            color: black;
-        }
-
-    }
-
+  .dot {
+    opacity: 0.5;
+  }
 }

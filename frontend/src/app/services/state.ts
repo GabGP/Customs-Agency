@@ -13,7 +13,7 @@ export interface State {
   userRole: number;
   transportAPI: any[];
   categoriesAPI: any[];
-
+  pendingServicesCount: number;
 }
 
 @Injectable({
@@ -33,7 +33,8 @@ export class StateService {
     adminView: this.settings.admin_view,
     userRole: this.settings.user_role,
     transportAPI: [],
-    categoriesAPI: []
+    categoriesAPI: [],
+    pendingServicesCount: 0
   }); // Default values
   status = computed(() => this._status());
 
@@ -132,6 +133,10 @@ export class StateService {
   updateCategoriesAPI(updatedCategoriesAPI: any[]) {
     this.clearCategoriesAPI();
     this._status.set({ ...this.status(), categoriesAPI: updatedCategoriesAPI });
+  }
+
+  updatePendingServicesCount(count: number) {
+    this._status.set({ ...this.status(), pendingServicesCount: count });
   }
 
 }

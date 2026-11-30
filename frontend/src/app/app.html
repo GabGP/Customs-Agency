@@ -1,25 +1,22 @@
 @if (isAuthenticated()) {
-<div class="header">
+<div class="app-shell" [class.collapsed]="railCollapsed()">
+  <app-toolbar
+    [collapsed]="railCollapsed()"
+    (toggleCollapse)="toggleRail()">
+  </app-toolbar>
 
-    <app-toolbar></app-toolbar>
-
-</div>
-
-<div class="main-content">
-    <router-outlet></router-outlet>
-</div>
-}
-
-@else {
-
-<div class="logout-content">
-    <router-outlet></router-outlet>
-</div>
-
-}
-
-
-
-<div class="footer">
+  <main class="workspace">
+    <div class="workspace-body">
+      <router-outlet></router-outlet>
+    </div>
     <app-footer></app-footer>
+  </main>
 </div>
+} @else {
+<div class="auth-shell">
+  <div class="auth-body">
+    <router-outlet></router-outlet>
+  </div>
+  <app-footer></app-footer>
+</div>
+}

@@ -1,37 +1,232 @@
-<div id="toolbar">
-
-    <div class="left">
-        <button mat-button (click)="goTo('menu')">
-            <mat-icon>home</mat-icon>
-            Customs Agency | Import - Export 🇫🇷
-        </button>
-
-        @if (userRole() == 1) {
-        <button (click)="changeView()" matButton>
-            {{(adminView()? "Admin View" : "Customer View")}}
-        </button>
-        }
-
-    </div>
-
-    <div class="right" [mat-menu-trigger-for]="menu">
-
-        <div>
-            <button matButton>Welcome, <span class="email">{{getEmail()}}</span>!</button>
-
+<aside class="glass-rail liquid-glass" [class.is-collapsed]="collapsed()" aria-label="Main Navigation">
+  <div class="rail-top">
+    <div class="rail-header">
+      <div class="rail-brand" (click)="goTo('menu')" tabindex="0" (keydown.enter)="goTo('menu')">
+        <div class="rail-logo">
+          <mat-icon class="icon-filled">local_shipping</mat-icon>
         </div>
+        @if (!collapsed()) {
+        <div class="rail-brand-text">
+          <div class="rail-brand-title">Customs Agency</div>
+          <div class="rail-brand-sub">France · Import &amp; Export</div>
+        </div>
+        }
+      </div>
 
-        <mat-menu #menu="matMenu">
-            <button mat-menu-item (click)="goTo('usr/account')">
-                <mat-icon>account_circle</mat-icon>
-                My Account
-            </button>
-
-            <button mat-menu-item (click)="logout()">
-                <mat-icon>logout</mat-icon>
-                Log Out
-            </button>
-        </mat-menu>
+      <button
+        type="button"
+        class="collapse-btn"
+        (click)="toggleCollapse.emit()"
+        [matTooltip]="collapsed() ? 'Expand navigation' : 'Collapse navigation'"
+        matTooltipPosition="right"
+        aria-label="Toggle compact navigation rail">
+        <mat-icon>{{ collapsed() ? 'left_panel_open' : 'left_panel_close' }}</mat-icon>
+      </button>
     </div>
 
-</div>
+    <button
+      type="button"
+      class="rail-fab"
+      (click)="goTo('services/register')"
+      [matTooltip]="collapsed() ? 'Register Shipment' : ''"
+      matTooltipPosition="right">
+      <mat-icon>add</mat-icon>
+      @if (!collapsed()) {
+      <span>Register Shipment</span>
+      }
+    </button>
+
+    <nav class="rail-nav">
+      @if (!collapsed()) {
+      <div class="rail-group-label">Operations</div>
+      }
+
+      <button
+        type="button"
+        class="rail-item"
+        [class.active]="isActive('menu', true)"
+        [attr.aria-current]="isActive('menu', true) ? 'page' : null"
+        [matTooltip]="collapsed() ? 'Overview' : ''"
+        matTooltipPosition="right"
+        (click)="goTo('menu')">
+        <span class="rail-item-left">
+          <mat-icon>dashboard</mat-icon>
+          @if (!collapsed()) { <span class="rail-item-label">Overview</span> }
+        </span>
+      </button>
+
+      <button
+        type="button"
+        class="rail-item"
+        [class.active]="isActive('services', true) || isActive('services/view') || isActive('services/packages-deleted')"
+        [attr.aria-current]="isActive('services', true) ? 'page' : null"
+        [matTooltip]="collapsed() ? 'Services' : ''"
+        matTooltipPosition="right"
+        (click)="goTo('services')">
+        <span class="rail-item-left">
+          <mat-icon>inventory_2</mat-icon>
+          @if (!collapsed()) { <span class="rail-item-label">Services</span> }
+        </span>
+        @if (!collapsed() && pendingServices() > 0) {
+        <span class="rail-badge">{{ pendingServices() }}</span>
+        }
+      </button>
+
+      <button
+        type="button"
+        class="rail-item"
+        [class.active]="isActive('services/register', true)"
+        [attr.aria-current]="isActive('services/register', true) ? 'page' : null"
+        [matTooltip]="collapsed() ? 'Register Packages' : ''"
+        matTooltipPosition="right"
+        (click)="goTo('services/register')">
+        <span class="rail-item-left">
+          <mat-icon>app_registration</mat-icon>
+          @if (!collapsed()) { <span class="rail-item-label">Register Packages</span> }
+        </span>
+      </button>
+
+      <button
+        type="button"
+        class="rail-item"
+        [class.active]="isActive('service-information', true)"
+        [attr.aria-current]="isActive('service-information', true) ? 'page' : null"
+        [matTooltip]="collapsed() ? 'Service Guide' : ''"
+        matTooltipPosition="right"
+        (click)="goTo('service-information')">
+        <span class="rail-item-left">
+          <mat-icon>menu_book</mat-icon>
+          @if (!collapsed()) { <span class="rail-item-label">Service Guide</span> }
+        </span>
+      </button>
+
+      <button
+        type="button"
+        class="rail-item"
+        [class.active]="isActive('taxes', true)"
+        [attr.aria-current]="isActive('taxes', true) ? 'page' : null"
+        [matTooltip]="collapsed() ? 'Taxes per Category' : ''"
+        matTooltipPosition="right"
+        (click)="goTo('taxes')">
+        <span class="rail-item-left">
+          <mat-icon>receipt_long</mat-icon>
+          @if (!collapsed()) { <span class="rail-item-label">Taxes per Category</span> }
+        </span>
+      </button>
+
+      <button
+        type="button"
+        class="rail-item"
+        [class.active]="isActive('pricing', true)"
+        [attr.aria-current]="isActive('pricing', true) ? 'page' : null"
+        [matTooltip]="collapsed() ? 'Service Pricing' : ''"
+        matTooltipPosition="right"
+        (click)="goTo('pricing')">
+        <span class="rail-item-left">
+          <mat-icon>payments</mat-icon>
+          @if (!collapsed()) { <span class="rail-item-label">Service Pricing</span> }
+        </span>
+      </button>
+
+      @if (adminView()) {
+      @if (!collapsed()) {
+      <div class="rail-group-label">Management</div>
+      }
+
+      <button
+        type="button"
+        class="rail-item"
+        [class.active]="isActive('countries')"
+        [attr.aria-current]="isActive('countries') ? 'page' : null"
+        [matTooltip]="collapsed() ? 'Countries' : ''"
+        matTooltipPosition="right"
+        (click)="goTo('countries')">
+        <span class="rail-item-left">
+          <mat-icon>public</mat-icon>
+          @if (!collapsed()) { <span class="rail-item-label">Countries</span> }
+        </span>
+      </button>
+
+      <button
+        type="button"
+        class="rail-item"
+        [class.active]="isActive('logs')"
+        [attr.aria-current]="isActive('logs') ? 'page' : null"
+        [matTooltip]="collapsed() ? 'Audit Logs' : ''"
+        matTooltipPosition="right"
+        (click)="goTo('logs')">
+        <span class="rail-item-left">
+          <mat-icon>history</mat-icon>
+          @if (!collapsed()) { <span class="rail-item-label">Audit Logs</span> }
+        </span>
+      </button>
+
+      <button
+        type="button"
+        class="rail-item"
+        [class.active]="isActive('status')"
+        [attr.aria-current]="isActive('status') ? 'page' : null"
+        [matTooltip]="collapsed() ? 'Workflow States' : ''"
+        matTooltipPosition="right"
+        (click)="goTo('status')">
+        <span class="rail-item-left">
+          <mat-icon>tune</mat-icon>
+          @if (!collapsed()) { <span class="rail-item-label">Workflow States</span> }
+        </span>
+      </button>
+      }
+    </nav>
+  </div>
+
+  <div class="rail-footer">
+    @if (userRole() == 1) {
+    <button
+      type="button"
+      class="role-pill"
+      (click)="changeView()"
+      [matTooltip]="collapsed() ? (adminView() ? 'Admin View (click to switch)' : 'Customer View (click to switch)') : 'Switch between Admin and Customer view'"
+      matTooltipPosition="right">
+      <span class="role-pill-left">
+        <mat-icon>{{ adminView() ? 'admin_panel_settings' : 'person' }}</mat-icon>
+        @if (!collapsed()) {
+        <span>{{ adminView() ? 'Admin View' : 'Customer View' }}</span>
+        }
+      </span>
+      @if (!collapsed()) {
+      <mat-icon class="swap-icon">swap_horiz</mat-icon>
+      }
+    </button>
+    }
+
+    <button
+      type="button"
+      class="user-card"
+      [matMenuTriggerFor]="accountMenu"
+      [matTooltip]="collapsed() ? getEmail() : ''"
+      matTooltipPosition="right">
+      <div class="user-left">
+        <div class="avatar">{{ getInitials() }}</div>
+        @if (!collapsed()) {
+        <div class="user-meta">
+          <div class="user-email">{{ getEmail() }}</div>
+          <div class="user-sub">My Account · Log Out</div>
+        </div>
+        }
+      </div>
+      @if (!collapsed()) {
+      <mat-icon class="user-chevron">unfold_more</mat-icon>
+      }
+    </button>
+
+    <mat-menu #accountMenu="matMenu" yPosition="above">
+      <button mat-menu-item (click)="goTo('usr/account')">
+        <mat-icon>account_circle</mat-icon>
+        <span>My Account</span>
+      </button>
+      <button mat-menu-item (click)="logout()">
+        <mat-icon>logout</mat-icon>
+        <span>Log Out</span>
+      </button>
+    </mat-menu>
+  </div>
+</aside>
