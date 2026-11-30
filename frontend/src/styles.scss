@@ -1,39 +1,795 @@
-
-// Include theming for Angular Material with `mat.theme()`.
-// This Sass mixin will define CSS variables that are used for styling Angular Material
-// components according to the Material 3 design spec.
-// Learn more about theming and how to use it for your application's
-// custom components at https://material.angular.dev/guide/theming
 @use '@angular/material' as mat;
 
+// ---------------------------------------------------------------------------
+// Material Design 3 Azure Theme + Atelier Liquid Glass Design System
+// ---------------------------------------------------------------------------
 html {
   @include mat.theme((
     color: (
       primary: mat.$azure-palette,
       tertiary: mat.$blue-palette,
     ),
-    typography: Roboto,
+    typography: Inter,
     density: 0,
   ));
 }
 
-body {
-  // Default the application to a light color theme. This can be changed to
-  // `dark` to enable the dark color theme, or to `light dark` to defer to the
-  // user's system settings.
-  color-scheme: light;
+:root {
+  --atelier-primary: #0061A4;
+  --atelier-primary-bright: #0A84FF;
+  --atelier-primary-dark: #004578;
+  --atelier-primary-container: rgba(209, 232, 255, 0.82);
+  --atelier-on-primary-container: #003258;
+  --atelier-ink: #0F172A;
+  --atelier-ink-muted: #475569;
+  --atelier-ink-subtle: #64748B;
+  --atelier-divider: rgba(15, 23, 42, 0.08);
 
-  // Set a default background, font and text colors for the application using
-  // Angular Material's system-level CSS variables. Learn more about these
-  // variables at https://material.angular.dev/guide/system-variables
-  background-color: var(--mat-sys-surface);
-  color: var(--mat-sys-on-surface);
-  font: var(--mat-sys-body-medium);
+  // Layered Optical Liquid Glass Surfaces
+  --glass-surface: rgba(255, 255, 255, 0.6);
+  --glass-surface-strong: rgba(255, 255, 255, 0.78);
+  --glass-surface-overlay: rgba(255, 255, 255, 0.86);
+  --glass-rail: rgba(255, 255, 255, 0.54);
+  --glass-rim-top: rgba(255, 255, 255, 0.96);
+  --glass-rim-side: rgba(255, 255, 255, 0.72);
+  --glass-rim-bottom: rgba(255, 255, 255, 0.28);
 
-  // Reset the user agent margin.
+  --glass-shadow:
+    0 14px 36px rgba(15, 42, 84, 0.08),
+    0 2px 6px rgba(15, 42, 84, 0.04),
+    inset 0 1.5px 0 var(--glass-rim-top),
+    inset 0 -1px 0 var(--glass-rim-bottom);
+
+  --glass-shadow-hover:
+    0 20px 46px rgba(0, 97, 164, 0.14),
+    0 4px 12px rgba(15, 42, 84, 0.06),
+    inset 0 1.5px 0 #FFFFFF,
+    inset 0 -1px 0 rgba(255, 255, 255, 0.45);
+
+  --radius-rail: 28px;
+  --radius-card: 26px;
+  --radius-md: 16px;
+  --radius-sm: 12px;
+  --radius-pill: 999px;
+  --spring: cubic-bezier(0.2, 0.9, 0.3, 1);
+
+  // Override M3 system surface tokens for translucent harmony
+  --mat-sys-surface: transparent;
+  --mat-sys-surface-container-low: rgba(255, 255, 255, 0.62);
+  --mat-sys-surface-container: rgba(255, 255, 255, 0.72);
+  --mat-sys-surface-container-high: rgba(255, 255, 255, 0.86);
+  --mat-sys-corner-medium: 16px;
+  --mat-sys-corner-large: 24px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  :root {
+    --glass-surface: rgba(255, 255, 255, 0.94);
+    --glass-surface-strong: rgba(255, 255, 255, 0.98);
+    --glass-rail: rgba(255, 255, 255, 0.96);
+  }
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
   margin: 0;
 }
-/* You can add global styles to this file, and also import other style files */
 
-html, body { height: 100%; }
-body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
+body {
+  color-scheme: light;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  color: var(--atelier-ink);
+  background-color: #EBF2FB;
+  background-image:
+    radial-gradient(at 8% 10%, rgba(116, 192, 255, 0.52) 0px, transparent 46%),
+    radial-gradient(at 92% 8%, rgba(164, 184, 255, 0.42) 0px, transparent 44%),
+    radial-gradient(at 80% 88%, rgba(110, 224, 232, 0.36) 0px, transparent 48%),
+    radial-gradient(at 14% 88%, rgba(188, 214, 255, 0.48) 0px, transparent 50%);
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+:focus-visible {
+  outline: 2.5px solid var(--atelier-primary-bright);
+  outline-offset: 2px;
+}
+
+// Upgrade all Angular Material <mat-icon> elements to Material Symbols Rounded
+mat-icon.mat-icon,
+.material-icons {
+  font-family: 'Material Symbols Rounded', 'Material Icons' !important;
+  font-variation-settings: 'FILL' 0, 'wght' 440, 'GRAD' 0, 'opsz' 24;
+  font-feature-settings: 'liga';
+  -webkit-font-smoothing: antialiased;
+}
+
+mat-icon.icon-filled,
+.active mat-icon.mat-icon {
+  font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+}
+
+// ---------------------------------------------------------------------------
+// Optical Liquid Glass Surface Mixin & Utility Class
+// ---------------------------------------------------------------------------
+.liquid-glass {
+  position: relative;
+  background: var(--glass-surface) !important;
+  backdrop-filter: blur(28px) saturate(195%);
+  -webkit-backdrop-filter: blur(28px) saturate(195%);
+  border-top: 1px solid var(--glass-rim-top) !important;
+  border-left: 1px solid var(--glass-rim-side) !important;
+  border-right: 1px solid var(--glass-rim-side) !important;
+  border-bottom: 1px solid var(--glass-rim-bottom) !important;
+  box-shadow: var(--glass-shadow) !important;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.42) 0%, rgba(255, 255, 255, 0.04) 36%, transparent 65%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  > * {
+    position: relative;
+    z-index: 1;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Global Angular Material 20 Component Liquid Glass Refinements
+// ---------------------------------------------------------------------------
+.mat-mdc-card.glass-card,
+mat-card.glass-card {
+  position: relative;
+  border-radius: var(--radius-card) !important;
+  background: var(--glass-surface) !important;
+  backdrop-filter: blur(28px) saturate(195%);
+  -webkit-backdrop-filter: blur(28px) saturate(195%);
+  border-top: 1px solid var(--glass-rim-top) !important;
+  border-left: 1px solid var(--glass-rim-side) !important;
+  border-right: 1px solid var(--glass-rim-side) !important;
+  border-bottom: 1px solid var(--glass-rim-bottom) !important;
+  box-shadow: var(--glass-shadow) !important;
+  padding: 28px;
+  transition: transform 0.25s var(--spring), box-shadow 0.25s ease, background 0.25s ease;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.4) 0%, rgba(255, 255, 255, 0.03) 34%, transparent 65%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  > * {
+    position: relative;
+    z-index: 1;
+  }
+}
+
+.mat-mdc-card.glass-card.interactive,
+mat-card.glass-card.interactive {
+  cursor: pointer;
+
+  &:hover {
+    transform: translateY(-4px);
+    background: var(--glass-surface-strong) !important;
+    box-shadow: var(--glass-shadow-hover) !important;
+  }
+}
+
+// Form Fields — Frosted Translucent Glass Inputs
+.mat-mdc-form-field {
+  --mdc-filled-text-field-container-color: rgba(255, 255, 255, 0.76);
+  --mdc-filled-text-field-focus-active-indicator-color: var(--atelier-primary);
+  --mdc-filled-text-field-active-indicator-color: rgba(15, 23, 42, 0.16);
+  --mdc-outlined-text-field-outline-color: rgba(15, 23, 42, 0.16);
+  --mdc-outlined-text-field-hover-outline-color: rgba(0, 97, 164, 0.42);
+  --mdc-outlined-text-field-focus-outline-color: var(--atelier-primary);
+  --mdc-outlined-text-field-container-shape: 14px;
+  --mat-form-field-outlined-outline-color: rgba(15, 23, 42, 0.16);
+  --mat-form-field-outlined-hover-outline-color: rgba(0, 97, 164, 0.42);
+  --mat-form-field-outlined-focus-outline-color: var(--atelier-primary);
+  --mat-form-field-outlined-container-shape: 14px;
+
+  .mdc-text-field--filled {
+    border-radius: 14px !important;
+    border: 1px solid rgba(15, 23, 42, 0.12);
+    background-color: rgba(255, 255, 255, 0.76) !important;
+    transition: background-color 0.18s ease, border-color 0.18s ease;
+
+    &:hover {
+      background-color: rgba(255, 255, 255, 0.92) !important;
+      border-color: rgba(0, 97, 164, 0.35);
+    }
+  }
+
+  .mdc-text-field--outlined {
+    background-color: rgba(255, 255, 255, 0.76);
+    border-radius: 14px;
+    height: 56px;
+
+    .mdc-notched-outline__leading {
+      border-radius: 14px 0 0 14px !important;
+      width: 14px !important;
+    }
+
+    .mdc-notched-outline__trailing {
+      border-radius: 0 14px 14px 0 !important;
+    }
+  }
+
+  .mdc-line-ripple {
+    display: none;
+  }
+}
+
+// Material Buttons — Pill Geometry & Specular Gloss
+.mat-mdc-unelevated-button.atelier-primary-btn,
+button.atelier-primary-btn {
+  border-radius: var(--radius-pill) !important;
+  background: linear-gradient(180deg, #0E80F0 0%, #0061A4 100%) !important;
+  color: #FFFFFF !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.01em;
+  padding: 0 22px !important;
+  height: 42px;
+  box-shadow: 0 8px 20px rgba(0, 97, 164, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.38) !important;
+  transition: transform 0.18s var(--spring), box-shadow 0.18s ease !important;
+
+  &:not(:disabled):hover {
+    transform: translateY(-1px);
+    box-shadow: 0 12px 26px rgba(0, 97, 164, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.45) !important;
+  }
+
+  &:disabled {
+    background: rgba(15, 23, 42, 0.1) !important;
+    color: rgba(15, 23, 42, 0.38) !important;
+    box-shadow: none !important;
+  }
+}
+
+.mat-mdc-outlined-button.atelier-tonal-btn,
+.mat-mdc-button.atelier-tonal-btn,
+button.atelier-tonal-btn {
+  border-radius: var(--radius-pill) !important;
+  border: 1px solid rgba(255, 255, 255, 0.9) !important;
+  background: rgba(255, 255, 255, 0.66) !important;
+  backdrop-filter: blur(14px);
+  color: var(--atelier-ink) !important;
+  font-weight: 600 !important;
+  padding: 0 18px !important;
+  height: 40px;
+  box-shadow: 0 4px 12px rgba(15, 42, 84, 0.05), inset 0 1px 0 #FFFFFF !important;
+  transition: background 0.18s ease, transform 0.18s var(--spring) !important;
+
+  &:not(:disabled):hover {
+    background: rgba(255, 255, 255, 0.92) !important;
+  }
+
+  &:disabled {
+    opacity: 0.5;
+  }
+}
+
+.mat-mdc-unelevated-button.atelier-danger-btn,
+.mat-mdc-button.atelier-danger-btn,
+button.atelier-danger-btn {
+  border-radius: var(--radius-pill) !important;
+  background: linear-gradient(180deg, #E53935 0%, #B91C1C 100%) !important;
+  color: #FFFFFF !important;
+  font-weight: 600 !important;
+  height: 42px;
+  padding: 0 20px !important;
+  box-shadow: 0 8px 18px rgba(185, 28, 28, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.3) !important;
+
+  &:disabled {
+    background: rgba(15, 23, 42, 0.1) !important;
+    color: rgba(15, 23, 42, 0.38) !important;
+    box-shadow: none !important;
+  }
+}
+
+// Tables — Translucent M3 Glass Tables with Tabular Numerals
+table.mat-mdc-table {
+  width: 100%;
+  background: transparent !important;
+
+  .mat-mdc-header-row {
+    background: rgba(255, 255, 255, 0.52) !important;
+    backdrop-filter: blur(14px);
+    height: 48px;
+  }
+
+  .mat-mdc-header-cell {
+    font-size: 11.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.055em;
+    color: #52637A;
+    border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+    padding: 0 18px;
+  }
+
+  .mat-mdc-row {
+    height: 58px;
+    transition: background-color 0.15s ease;
+
+    &:hover {
+      background-color: rgba(255, 255, 255, 0.55) !important;
+    }
+  }
+
+  .mat-mdc-cell {
+    font-size: 13.5px;
+    color: #1E293B;
+    border-bottom: 1px solid rgba(15, 23, 42, 0.05);
+    padding: 10px 18px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .mat-mdc-row:last-child .mat-mdc-cell {
+    border-bottom: none;
+  }
+}
+
+// Expansion Panels — Frosted Accordion Cards
+.mat-expansion-panel {
+  border-radius: 18px !important;
+  background: rgba(255, 255, 255, 0.68) !important;
+  border: 1px solid rgba(255, 255, 255, 0.92) !important;
+  box-shadow: 0 4px 14px rgba(15, 42, 84, 0.05) !important;
+  margin-bottom: 12px !important;
+  overflow: hidden;
+
+  &::before {
+    display: none !important;
+  }
+
+  .mat-expansion-panel-header {
+    font-weight: 600;
+    min-height: 56px;
+  }
+}
+
+// Overlays: Menus, Selects, Dialogs, Snackbars
+.mat-mdc-menu-panel,
+.mat-mdc-select-panel {
+  border-radius: 18px !important;
+  background: var(--glass-surface-overlay) !important;
+  backdrop-filter: blur(26px) saturate(190%) !important;
+  -webkit-backdrop-filter: blur(26px) saturate(190%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.92) !important;
+  box-shadow: 0 18px 42px rgba(15, 42, 84, 0.14), inset 0 1px 0 #FFFFFF !important;
+}
+
+.mat-mdc-dialog-surface {
+  border-radius: 26px !important;
+  background: rgba(255, 255, 255, 0.88) !important;
+  backdrop-filter: blur(30px) saturate(190%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.95) !important;
+  box-shadow: 0 24px 56px rgba(15, 42, 84, 0.18), inset 0 1.5px 0 #FFFFFF !important;
+  padding: 8px;
+}
+
+.mat-mdc-snack-bar-container .mdc-snackbar__surface {
+  border-radius: 16px !important;
+  background: rgba(15, 23, 42, 0.88) !important;
+  backdrop-filter: blur(18px);
+}
+
+mat-progress-bar {
+  height: 8px !important;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+// ---------------------------------------------------------------------------
+// Shared Atelier Page Layout Primitives
+// ---------------------------------------------------------------------------
+.atelier-page {
+  width: 100%;
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 14px 12px 48px;
+  animation: atelierFadeIn 0.24s var(--spring);
+}
+
+@keyframes atelierFadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.page-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-bottom: 28px;
+  padding: 0 4px;
+}
+
+.breadcrumb {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--atelier-primary);
+  margin-bottom: 7px;
+
+  .sep { color: #94A3B8; font-weight: 400; }
+  .current { color: var(--atelier-ink-muted); }
+}
+
+.page-title {
+  margin: 0;
+  font-size: 34px;
+  font-weight: 700;
+  letter-spacing: -0.032em;
+  color: var(--atelier-ink);
+  line-height: 1.15;
+}
+
+.page-subtitle {
+  margin: 6px 0 0;
+  font-size: 14.5px;
+  color: var(--atelier-ink-muted);
+}
+
+.page-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 12.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--atelier-ink-muted);
+  margin: 32px 4px 16px;
+
+  &::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, rgba(15, 23, 42, 0.12), transparent);
+  }
+}
+
+// Icon Badges
+.icon-badge {
+  width: 46px;
+  height: 46px;
+  border-radius: 15px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.88), 0 4px 12px rgba(15, 42, 84, 0.07);
+
+  mat-icon { font-size: 23px; width: 23px; height: 23px; }
+}
+
+.badge-blue   { background: linear-gradient(135deg, #D5EAFF, #B2D8FF); color: #004578; }
+.badge-teal   { background: linear-gradient(135deg, #CCFBF1, #9BF2E1); color: #0E564F; }
+.badge-indigo { background: linear-gradient(135deg, #E2E8FF, #C6D1FF); color: #312B94; }
+.badge-amber  { background: linear-gradient(135deg, #FEF3C7, #FDE28A); color: #853A0A; }
+.badge-slate  { background: linear-gradient(135deg, #E2E8F0, #CBD5E1); color: #1E293B; }
+.badge-violet { background: linear-gradient(135deg, #F3E8FF, #E3CCFF); color: #5E1C94; }
+.badge-red    { background: linear-gradient(135deg, #FEE2E2, #FECACA); color: #991B1B; }
+
+// Status Chips & Pills
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 11px;
+  border-radius: var(--radius-pill);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.chip-blue   { background: rgba(10, 132, 255, 0.12); color: #004F99; }
+.chip-amber  { background: rgba(245, 158, 11, 0.16); color: #853A0A; }
+.chip-green  { background: rgba(16, 185, 129, 0.15); color: #065F46; }
+.chip-slate  { background: rgba(71, 85, 105, 0.11); color: #334155; }
+.chip-red    { background: rgba(220, 38, 38, 0.12); color: #991B1B; }
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 11px;
+  border-radius: var(--radius-pill);
+  font-size: 12px;
+  font-weight: 600;
+  background: rgba(0, 97, 164, 0.11);
+  color: #004E85;
+  border: 1px solid rgba(0, 97, 164, 0.16);
+  white-space: nowrap;
+
+  .status-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #0A84FF;
+    box-shadow: 0 0 0 3px rgba(10, 132, 255, 0.22);
+  }
+}
+
+.hub-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.66);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 4px 14px rgba(15, 42, 84, 0.05), inset 0 1px 0 #FFFFFF;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--atelier-ink);
+
+  .hub-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #10B981;
+    box-shadow: 0 0 0 3.5px rgba(16, 185, 129, 0.22);
+  }
+}
+
+// Frosted Coral Partner Timeout Warning Banner
+.glass-warning {
+  border-radius: 20px !important;
+  background: linear-gradient(135deg, rgba(255, 240, 232, 0.86), rgba(255, 226, 222, 0.74)) !important;
+  backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid rgba(220, 38, 38, 0.26) !important;
+  box-shadow: 0 8px 24px rgba(185, 28, 28, 0.07), inset 0 1.5px 0 rgba(255, 255, 255, 0.9) !important;
+  padding: 16px 20px !important;
+  margin-bottom: 22px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+
+  .warn-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 13px;
+    background: rgba(220, 38, 38, 0.12);
+    color: #B91C1C;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+  }
+
+  .warn-title {
+    margin: 0 0 3px;
+    font-size: 14px;
+    font-weight: 700;
+    color: #7F1D1D;
+  }
+
+  .warn-body {
+    margin: 0;
+    font-size: 13px;
+    color: #991B1B;
+    line-height: 1.45;
+  }
+}
+
+// Glass Table Wrapper
+.glass-table-card {
+  padding: 0 !important;
+  overflow: hidden;
+
+  .table-scroll {
+    width: 100%;
+    overflow-x: auto;
+    max-height: 64vh;
+    overflow-y: auto;
+  }
+}
+
+// Bento Grid (3-column responsive)
+.bento-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.form-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  align-items: start;
+
+  mat-form-field {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .full {
+    grid-column: 1 / -1;
+  }
+}
+
+// Compact Inline Table Form Field (prevents row height jumps during inline edit)
+.mat-mdc-form-field.inline-table-field {
+  --mat-form-field-container-height: 38px;
+  --mat-form-field-container-vertical-padding: 7px;
+  width: 100%;
+  max-width: 240px;
+  margin: 0 !important;
+  display: block;
+
+  .mat-mdc-form-field-subscript-wrapper {
+    display: none !important;
+  }
+
+  .mat-mdc-text-field-wrapper {
+    height: 38px !important;
+    padding: 0 12px !important;
+  }
+
+  .mat-mdc-form-field-infix {
+    min-height: 38px !important;
+    padding: 7px 0 !important;
+    font-size: 13.5px;
+  }
+
+  &.narrow {
+    max-width: 110px;
+  }
+}
+
+// Frosted Liquid Glass Skeleton Loader (replaces spinners to prevent CLS)
+.glass-skeleton {
+  position: relative;
+  overflow: hidden;
+  border-radius: 10px;
+  background: linear-gradient(
+    90deg,
+    rgba(15, 42, 84, 0.06) 0%,
+    rgba(255, 255, 255, 0.72) 50%,
+    rgba(15, 42, 84, 0.06) 100%
+  );
+  background-size: 200% 100%;
+  animation: glassShimmer 1.5s ease-in-out infinite;
+}
+
+@keyframes glassShimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+.sk-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.06);
+}
+
+.sk-line {
+  height: 14px;
+  border-radius: 7px;
+}
+
+.sk-total-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 0;
+}
+
+.sk-total-amount {
+  width: 118px;
+  height: 30px;
+  border-radius: 10px;
+}
+
+.card-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+
+  h2 {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--atelier-ink);
+
+    mat-icon {
+      color: var(--atelier-primary);
+      font-size: 21px;
+      width: 21px;
+      height: 21px;
+    }
+  }
+}
+
+.empty-state {
+  text-align: center;
+  padding: 56px 24px;
+  color: var(--atelier-ink-muted);
+
+  mat-icon {
+    font-size: 40px;
+    width: 40px;
+    height: 40px;
+    color: #94A3B8;
+    margin-bottom: 10px;
+  }
+
+  h3 {
+    margin: 0 0 4px;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--atelier-ink);
+  }
+
+  p {
+    margin: 0;
+    font-size: 13.5px;
+  }
+}
+
+// Responsive Breakpoints
+@media (max-width: 1180px) {
+  .bento-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .kpi-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .bento-grid,
+  .kpi-strip,
+  .form-grid-2 {
+    grid-template-columns: 1fr;
+  }
+  .page-title {
+    font-size: 26px;
+  }
+}
