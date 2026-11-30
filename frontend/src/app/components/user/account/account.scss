@@ -1,98 +1,156 @@
-#account-management {
-    height: 100vh;
-    width: 100%;
+.profile-hero {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding: 22px 28px !important;
+  margin-bottom: 24px;
+}
 
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: space-evenly;
+.profile-identity {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
 
-    .title {
-        margin-top: 20px;
-        width: 800px;
+.profile-avatar {
+  width: 58px;
+  height: 58px;
+  border-radius: 18px;
+  background: linear-gradient(145deg, #0A84FF 0%, #00589C 100%);
+  color: #FFFFFF;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  box-shadow: 0 10px 22px rgba(0, 97, 164, 0.28), inset 0 1px 1px rgba(255, 255, 255, 0.45);
+}
 
-        font-size: x-large;
-        font-weight: bold;
+.profile-text {
+  h2 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    color: var(--atelier-ink);
+  }
 
-        text-align: left;
-    }
+  p {
+    margin: 3px 0 0;
+    font-size: 13.5px;
+    color: var(--atelier-ink-muted);
+  }
+}
 
-    #account-box {
-        width: 800px;
+.profile-badges {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
 
-        margin-top: 20px;
-        margin-bottom: 20px;
-        padding-top: 20px;
-        padding-bottom: 20px;
+.badge-icon {
+  font-size: 16px !important;
+  width: 16px !important;
+  height: 16px !important;
+}
 
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
+.account-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  align-items: stretch;
+  margin-bottom: 24px;
+}
 
-        .login-form {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
+.settings-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
 
-            .input {
-                width: 400px;
-                padding-bottom: 12px;
-            }
+.security-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
 
-        }
+.security-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 13px 15px;
+  border-radius: 14px;
+  background: rgba(0, 97, 164, 0.07);
+  border: 1px solid rgba(0, 97, 164, 0.13);
+  color: #0F3A60;
+  font-size: 13px;
+  line-height: 1.48;
+  margin-top: 6px;
 
-        .input {
-            width: 400px;
-            padding-bottom: 12px;
-        }
+  mat-icon {
+    font-size: 19px;
+    width: 19px;
+    height: 19px;
+    color: var(--atelier-primary);
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+}
 
-        .note {
-            width: 80%;
-            padding-bottom: 10px;
-            text-align: center;
-        }
+.card-action-row {
+  margin-top: 24px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(15, 23, 42, 0.06);
+  display: flex;
+  justify-content: flex-end;
+}
 
-        .button {
-            width: 400px;
-        }
+.danger-card {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding: 22px 28px !important;
+  border-color: rgba(220, 38, 38, 0.24) !important;
+  background: linear-gradient(135deg, rgba(255, 245, 244, 0.8), rgba(255, 235, 233, 0.68)) !important;
+}
 
-    }
+.danger-left {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  flex: 1 1 420px;
+}
 
-    #deletion-box {
-        width: 800px;
+.danger-copy {
+  h3 {
+    margin: 0 0 4px;
+    font-size: 16px;
+    font-weight: 700;
+    color: #991B1B;
+  }
 
-        margin-top: 20px;
-        margin-bottom: 20px;
-        padding-top: 20px;
-        padding-bottom: 20px;
+  p {
+    margin: 0 0 8px;
+    font-size: 13.5px;
+    color: #7F1D1D;
+    line-height: 1.45;
+  }
+}
 
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
+.danger-action {
+  flex-shrink: 0;
+}
 
-        .information {
-            padding-bottom: 20px;
-            text-align: center;
-        }
-
-        .buttons {
-            width: 100%;
-
-            display: flex;
-            flex-direction: row;
-            align-items: center;
-            justify-content: space-evenly;
-
-            .delete-button {
-                background-color: salmon;
-                color: black;
-            }
-        }
-
-
-
-    }
+@media (max-width: 1020px) {
+  .account-grid {
+    grid-template-columns: 1fr;
+  }
 }

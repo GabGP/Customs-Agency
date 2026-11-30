@@ -1,138 +1,189 @@
 @if (!isAuthenticated()) {
-{{this.goTo('usr/login')}}
+{{ this.goTo('usr/login') }}
 }
 
-<div id="account-management">
+<div class="atelier-page">
+  <header class="page-header">
+    <div>
+      <div class="breadcrumb">
+        Profile <span class="sep">/</span> <span class="current">My Account</span>
+      </div>
+      <h1 class="page-title">My Account</h1>
+      <p class="page-subtitle">Manage your identity details, sign-in credentials, and account preferences.</p>
+    </div>
+  </header>
 
-    <div class="title">
-        My Account
-        <hr>
+  <!-- Profile Identity Banner -->
+  <mat-card class="glass-card profile-hero">
+    <div class="profile-identity">
+      <div class="profile-avatar">{{ getInitials() }}</div>
+      <div class="profile-text">
+        <h2>{{ name_ || 'Customs User' }} {{ last_name }}</h2>
+        <p>{{ email }}</p>
+      </div>
     </div>
 
-    <mat-card appearance="outlined" id="account-box">
+    <div class="profile-badges">
+      <span class="chip" [class.chip-blue]="role() == 1" [class.chip-slate]="role() != 1">
+        <mat-icon class="badge-icon">{{ role() == 1 ? 'admin_panel_settings' : 'person' }}</mat-icon>
+        {{ role() == 1 ? 'Administrator' : 'Client Account' }}
+      </span>
+      @if (personal_id) {
+      <span class="chip chip-slate">
+        <mat-icon class="badge-icon">badge</mat-icon>
+        DUI · {{ personal_id }}
+      </span>
+      }
+    </div>
+  </mat-card>
 
-        <h2>Personal Information</h2>
+  <!-- Balanced 2-Column Settings Row -->
+  <div class="account-grid">
+    <mat-card class="glass-card settings-card">
+      <div>
+        <div class="card-section-head">
+          <h2><mat-icon>person</mat-icon> Personal Information</h2>
+        </div>
 
-        <mat-form-field class="input">
+        <div class="form-grid-2">
+          <mat-form-field appearance="outline">
             <mat-label>First Name</mat-label>
             <input type="text" matInput [(ngModel)]="name_" maxlength="32" name="name_" />
-        </mat-form-field>
+          </mat-form-field>
 
-        <mat-form-field class="input">
+          <mat-form-field appearance="outline">
             <mat-label>Last Name</mat-label>
             <input type="text" matInput [(ngModel)]="last_name" maxlength="32" name="last_name" />
-        </mat-form-field>
+          </mat-form-field>
 
-        <mat-form-field class="input">
+          <mat-form-field appearance="outline">
             <mat-label>Country</mat-label>
-            <mat-select matInput [(ngModel)]="country_id" name="country">
-                @for (country of countries(); track $index) {
-                <mat-option [value]="country.id">{{country.nombre_pais}}</mat-option>
-                }
+            <mat-select [(ngModel)]="country_id" name="country">
+              @for (country of countries(); track $index) {
+              <mat-option [value]="country.id">{{ country.nombre_pais }}</mat-option>
+              }
             </mat-select>
-        </mat-form-field>
+          </mat-form-field>
 
-        <mat-form-field class="input">
-            <mat-label>Official ID</mat-label>
-            <input type="number" matInput [(ngModel)]="personal_id" min="0" name="personal_id" disabled />
-            <mat-hint>Contact an admin to change your official ID.</mat-hint>
-
-        </mat-form-field>
-
-        <mat-form-field class="input">
+          <mat-form-field appearance="outline">
             <mat-label>Phone Number</mat-label>
             <input type="number" matInput [(ngModel)]="phone" min="0" name="phone" />
-        </mat-form-field>
+            <mat-icon matSuffix>call</mat-icon>
+          </mat-form-field>
 
-        <button mat-flat-button class="button" (click)="openDialog(0, templateDialog)">Update Information</button>
+          <mat-form-field appearance="outline" class="full">
+            <mat-label>Official ID (DUI)</mat-label>
+            <input type="number" matInput [(ngModel)]="personal_id" min="0" name="personal_id" disabled />
+            <mat-icon matSuffix>lock</mat-icon>
+            <mat-hint>Managed by agency staff — contact an administrator to update your official ID.</mat-hint>
+          </mat-form-field>
+        </div>
+      </div>
 
+      <div class="card-action-row">
+        <button mat-flat-button class="atelier-primary-btn" (click)="openDialog(0, templateDialog)">
+          <mat-icon>save</mat-icon>
+          Save Personal Info
+        </button>
+      </div>
     </mat-card>
 
-    <mat-card appearance="outlined" id="account-box">
+    <mat-card class="glass-card settings-card">
+      <div>
+        <div class="card-section-head">
+          <h2><mat-icon>shield</mat-icon> Sign-In &amp; Security</h2>
+        </div>
 
-        <h2>Login Information</h2>
+        <form class="security-form">
+          <mat-form-field appearance="outline">
+            <mat-label>Email Address</mat-label>
+            <input type="email" autocomplete="email" matInput [(ngModel)]="email" minlength="5" maxlength="32" name="email" />
+            <mat-icon matSuffix>mail</mat-icon>
+          </mat-form-field>
 
-        <form class="login-form">
-
-            <mat-form-field class="input">
-                <mat-label>Email</mat-label>
-                <input type="email" autocomplete="email" matInput [(ngModel)]="email" minlength="5" maxlength="32" name="email" />
-            </mat-form-field>
-
-            <mat-form-field class="input">
-                <mat-label>Password</mat-label>
-                <input type="password" autocomplete="new-password" matInput [(ngModel)]="password_" maxlength="32"
-                    name="password_" />
-            </mat-form-field>
-
+          <mat-form-field appearance="outline">
+            <mat-label>New Password</mat-label>
+            <input
+              [type]="passwordFieldStatus() ? 'text' : 'password'"
+              autocomplete="new-password"
+              matInput
+              [(ngModel)]="password_"
+              maxlength="32"
+              name="password_" />
+            <button
+              type="button"
+              mat-icon-button
+              matSuffix
+              (click)="togglePasswordVisibility()"
+              [attr.aria-label]="passwordFieldStatus() ? 'Hide password' : 'Show password'">
+              <mat-icon>{{ passwordFieldStatus() ? 'visibility' : 'visibility_off' }}</mat-icon>
+            </button>
+          </mat-form-field>
         </form>
 
-        <p class="note"><b>Note:</b> Leaving the password field empty will not change the password.</p>
-
-        <button mat-flat-button class="button" (click)="openDialog(1, templateDialog)">Update Login Information</button>
-
-    </mat-card>
-
-    <mat-card appearance="outlined" id="deletion-box">
-
-        <h2>Account Deletion</h2>
-
-        <div class="information">
-
-            <mat-checkbox (change)="changeDeleteButton()">
-                I want to delete my account and all my data.
-            </mat-checkbox>
-
+        <div class="security-note">
+          <mat-icon>info</mat-icon>
+          <span>Leave the password blank to keep your current password. Updating sign-in details will ask you to log back in.</span>
         </div>
+      </div>
 
-        <div class="buttons">
-
-            @if (accountDeletion() && (role() != 1)) {
-
-            <button mat-flat-button class="delete-button" (click)="openDialog(2, templateDialog)">
-                Delete My Account
-            </button>
-
-            }
-
-            @else {
-
-            <button mat-flat-button class="delete-disabled-button" (click)="openDialog(2, templateDialog)" disabled>
-                Delete My Account
-            </button>
-
-            }
-
-        </div>
-
+      <div class="card-action-row">
+        <button mat-flat-button class="atelier-primary-btn" (click)="openDialog(1, templateDialog)">
+          <mat-icon>key</mat-icon>
+          Update Credentials
+        </button>
+      </div>
     </mat-card>
+  </div>
 
+  <!-- Full-Width Compact Danger Zone -->
+  <mat-card class="glass-card danger-card">
+    <div class="danger-left">
+      <div class="icon-badge badge-red"><mat-icon>warning</mat-icon></div>
+      <div class="danger-copy">
+        <h3>Delete Account</h3>
+        @if (role() == 1) {
+        <p>Administrator accounts cannot be self-deleted from this screen to preserve audit integrity.</p>
+        } @else {
+        <p>Permanently remove your profile along with all associated shipment registrations and packages.</p>
+        <mat-checkbox (change)="changeDeleteButton()">
+          I understand this action cannot be undone and want to delete my account.
+        </mat-checkbox>
+        }
+      </div>
+    </div>
+
+    <div class="danger-action">
+      @if (accountDeletion() && (role() != 1)) {
+      <button mat-flat-button class="atelier-danger-btn" (click)="openDialog(2, templateDialog)">
+        <mat-icon>delete_forever</mat-icon>
+        Delete My Account
+      </button>
+      } @else {
+      <button mat-flat-button class="atelier-danger-btn" disabled>
+        <mat-icon>delete_forever</mat-icon>
+        Delete My Account
+      </button>
+      }
+    </div>
+  </mat-card>
 </div>
 
-
-
-
 <ng-template #templateDialog>
-    <h2 mat-dialog-title>{{dialogData.title}}</h2>
-    <mat-dialog-content>{{dialogData.message}}</mat-dialog-content>
-    <mat-dialog-actions>
-
-        @switch (dialogData.function) {
-        @case (0) {
-        <button mat-button mat-dialog-close (click)="updateInformation()">Yes</button>
-
-        }
-        @case (1) {
-        <button mat-button mat-dialog-close (click)="updateLoginInformation()">Yes</button>
-
-        }
-        @case (2) {
-        <button mat-button mat-dialog-close (click)="deleteAccount()">Yes</button>
-
-        }
-        }
-
-        <button mat-button mat-dialog-close cdkFocusInitial>No</button>
-    </mat-dialog-actions>
-
+  <h2 mat-dialog-title>{{ dialogData.title }}</h2>
+  <mat-dialog-content>{{ dialogData.message }}</mat-dialog-content>
+  <mat-dialog-actions align="end">
+    <button mat-button mat-dialog-close cdkFocusInitial class="atelier-tonal-btn">Cancel</button>
+    @switch (dialogData.function) {
+    @case (0) {
+    <button mat-flat-button mat-dialog-close class="atelier-primary-btn" (click)="updateInformation()">Confirm</button>
+    }
+    @case (1) {
+    <button mat-flat-button mat-dialog-close class="atelier-primary-btn" (click)="updateLoginInformation()">Confirm</button>
+    }
+    @case (2) {
+    <button mat-flat-button mat-dialog-close class="atelier-danger-btn" (click)="deleteAccount()">Delete</button>
+    }
+    }
+  </mat-dialog-actions>
 </ng-template>

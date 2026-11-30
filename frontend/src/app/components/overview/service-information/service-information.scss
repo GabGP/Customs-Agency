@@ -1,62 +1,133 @@
-#service-information {
-    width: 100%;
+.agency-id-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 15px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  box-shadow: 0 4px 12px rgba(15, 42, 84, 0.05), inset 0 1px 0 #FFFFFF;
+  font-size: 12.5px;
+  color: var(--atelier-ink-muted);
 
-    display: flex;
-    flex-direction: column;
-    align-items: center;
+  mat-icon {
+    font-size: 17px;
+    width: 17px;
+    height: 17px;
+    color: var(--atelier-primary);
+  }
 
-    .title {
-        margin-top: 20px;
-        width: 800px;
+  strong {
+    color: var(--atelier-ink);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.01em;
+  }
+}
 
-        font-size: x-large;
-        font-weight: bold;
+.timeline-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
 
-        text-align: left;
+.step-card {
+  padding: 24px 28px !important;
 
-    }
+  &.step-final {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.68), rgba(236, 253, 245, 0.62)) !important;
+    border-color: rgba(16, 185, 129, 0.24) !important;
+  }
+}
 
-    .information-viewport {
-        margin-top: 20px;
-        width: 800px;
+.step-grid {
+  display: grid;
+  grid-template-columns: 340px minmax(0, 1fr);
+  gap: 32px;
+  align-items: center;
+}
 
-        align-items: center;
+.step-meta {
+  display: flex;
+  align-items: center;
+  gap: 16px;
 
-        mat-card {
-            margin: 20px;
-            width: 90%;
-            border-width: 4px;
+  h3 {
+    margin: 3px 0 0;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.35;
+    color: var(--atelier-ink);
+  }
+}
 
-            mat-card-title {
-                font-weight: bold;
-            }
+.step-num {
+  width: 44px;
+  height: 44px;
+  border-radius: 15px;
+  display: grid;
+  place-items: center;
+  font-size: 16px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75), 0 4px 12px rgba(0, 97, 164, 0.12);
+}
 
-            mat-card-subtitle {
-                width: 150px;
-                color: black;
-            }
+.step-tone-1 { background: linear-gradient(145deg, #E3F2FF, #C8E4FF); color: #004A80; }
+.step-tone-2 { background: linear-gradient(145deg, #CBE6FF, #A2D0FF); color: #003F70; }
+.step-tone-3 { background: linear-gradient(145deg, #9FD0FF, #6AB2F8); color: #002F56; }
+.step-tone-4 { background: linear-gradient(145deg, #2589EB, #0061A4); color: #FFFFFF; }
+.step-tone-done {
+  background: linear-gradient(145deg, #10B981, #059669);
+  color: #FFFFFF;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 6px 16px rgba(5, 150, 105, 0.28);
 
-            mat-card-footer {
-                margin: 5px;
-                text-align: end;
-                font-style: italic;
-            }
-        }
-    }
+  mat-icon { font-size: 21px; width: 21px; height: 21px; }
+}
 
-    .bottom-card {
-        margin-top: 20px;
-        width: 800px;
+.step-phase {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--atelier-primary);
 
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
+  &.phase-done {
+    color: #059669;
+  }
+}
 
-        .cancel {
-            text-decoration: underline;
-            cursor: pointer;
-        }
-    }
+.step-list {
+  margin: 0;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: var(--atelier-ink-muted);
+  font-size: 14px;
+  line-height: 1.56;
 
+  strong {
+    color: var(--atelier-ink);
+  }
+}
+
+.id-code {
+  display: inline-block;
+  padding: 1px 8px;
+  border-radius: 8px;
+  background: rgba(0, 97, 164, 0.09);
+  color: #004375;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+@media (max-width: 900px) {
+  .step-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
 }

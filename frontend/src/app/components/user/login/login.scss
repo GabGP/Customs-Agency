@@ -1,76 +1,75 @@
-#login-screen {
-    height: 100%;
-    background-color: lightblue;
+.auth-card {
+  width: 440px;
+  max-width: 100%;
+  border-radius: 30px;
+  padding: 38px 36px 32px;
+  text-align: center;
+}
 
-    .screen-limit {
-        height: 70%;
+.auth-emblem {
+  width: 58px;
+  height: 58px;
+  border-radius: 20px;
+  background: linear-gradient(145deg, #0A84FF 0%, #00589C 100%);
+  color: #FFFFFF;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 18px;
+  box-shadow: 0 12px 26px rgba(0, 97, 164, 0.32), inset 0 1.5px 1px rgba(255, 255, 255, 0.5);
 
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: space-evenly;
+  mat-icon {
+    font-size: 30px;
+    width: 30px;
+    height: 30px;
+  }
+}
 
-        .title {
-            padding-top: 20px;
-            padding-bottom: 20px;
+.auth-title {
+  margin: 0 0 5px;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--atelier-ink);
+}
 
-            font-weight: bold;
-            font-size: xx-large;
-            color: black;
+.auth-subtitle {
+  margin: 0 0 26px;
+  font-size: 13.5px;
+  color: var(--atelier-ink-muted);
+}
 
-            display: flex;
-            align-items: center;
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  text-align: left;
+}
 
-            .login-title {
-                font-weight: bold;
-                font-size: large;
-                color: darkcyan;
-            }
-        }
+.full-field {
+  width: 100%;
+}
 
-        #login-box {
-            width: 500px;
-            height: 400px;
-            background-color: whitesmoke;
+.submit-btn {
+  width: 100%;
+  height: 46px !important;
+  margin-top: 6px;
+}
 
-            padding-top: 20px;
-            padding-bottom: 20px;
+.auth-footer {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(15, 23, 42, 0.08);
+  font-size: 13px;
+  color: var(--atelier-ink-muted);
 
-            border-style: solid;
-            border-width: 1px;
-            border-radius: 5px;
-            border-color: #889392;
+  a {
+    color: var(--atelier-primary);
+    font-weight: 600;
+    cursor: pointer;
+    margin-left: 4px;
 
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-
-            .login-form {
-                width: 100%;
-
-                display: flex;
-                flex-direction: column;
-                align-items: center;
-                justify-content: center;
-
-                .input {
-                    width: 400px;
-                    margin-bottom: 20px;
-                }
-            }
-
-            .button {
-                width: 400px;
-            }
-
-            .signup {
-                text-decoration: underline;
-                cursor: pointer;
-            }
-        }
-
+    &:hover {
+      text-decoration: underline;
     }
-
-
+  }
 }

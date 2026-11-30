@@ -1,4 +1,4 @@
-import { Component, computed, inject, signal } from '@angular/core';
+import { ChangeDetectorRef, Component, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
 import { MatFormFieldModule } from '@angular/material/form-field';
@@ -41,6 +41,7 @@ export class AccountComponent {
   private dialog = inject(MatDialog);
   private snackbar = inject(MatSnackBar);
   private status = inject(StateService);
+  private cdr = inject(ChangeDetectorRef);
 
   // SIGNAl
   countries = computed(() => this.status.status().countries);
@@ -112,10 +113,11 @@ export class AccountComponent {
 
             this.name_ = x.data[0].nombre;
             this.last_name = x.data[0].apellido;
-            this.country_id = x.data[0].pais
-            this.personal_id = x.data[0].documento_id
-            this.phone = x.data[0].telefono
-            this.email = x.data[0].correo
+            this.country_id = x.data[0].pais;
+            this.personal_id = x.data[0].documento_id;
+            this.phone = x.data[0].telefono;
+            this.email = x.data[0].correo;
+            this.cdr.markForCheck();
 
           }
           break;
@@ -159,9 +161,18 @@ export class AccountComponent {
   }
 
   changeDeleteButton() {
-
     this.accountDeletion.set(!this.accountDeletion());
+  }
 
+  togglePasswordVisibility() {
+    this.passwordFieldStatus.set(!this.passwordFieldStatus());
+  }
+
+  getInitials(): string {
+    const first = (this.name_ || '').trim()[0] || '';
+    const last = (this.last_name || '').trim()[0] || '';
+    if (first || last) return (first + last).toUpperCase();
+    return (this.email || 'CA').slice(0, 2).toUpperCase();
   }
 
   checkNotEmptyUser() {

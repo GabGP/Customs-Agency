@@ -1,46 +1,65 @@
 @if (isAuthenticated()) {
-{{this.goTo('menu')}}
+{{ this.goTo('menu') }}
 }
 
-<div id="login-screen">
+<div class="auth-card liquid-glass">
+  <div class="auth-emblem">
+    <mat-icon class="icon-filled">local_shipping</mat-icon>
+  </div>
+  <h1 class="auth-title">Customs Agency · France</h1>
+  <p class="auth-subtitle">Sign in to manage import &amp; export declarations</p>
 
-    <div class="screen-limit">
+  <form #f="ngForm" class="auth-form" (ngSubmit)="authUser()">
+    <mat-form-field appearance="outline" class="full-field">
+      <mat-label>Email Address</mat-label>
+      <input
+        type="email"
+        autocomplete="email"
+        matInput
+        [(ngModel)]="email"
+        [pattern]="emailRegex"
+        maxlength="32"
+        #emailModel="ngModel"
+        name="email"
+        required />
+      <mat-icon matSuffix>mail</mat-icon>
+      @if (emailModel.invalid && emailModel.touched) {
+      <mat-error>Invalid email format</mat-error>
+      }
+    </mat-form-field>
 
-        <div class="title">
-            Customs Agency | &nbsp; <span class="login-title">Login</span>
-        </div>
+    <mat-form-field appearance="outline" class="full-field">
+      <mat-label>Password</mat-label>
+      <input
+        [type]="passwordFieldStatus() ? 'text' : 'password'"
+        autocomplete="current-password"
+        matInput
+        [(ngModel)]="password_"
+        maxlength="32"
+        name="password_"
+        required />
+      <button
+        type="button"
+        mat-icon-button
+        matSuffix
+        (click)="changePasswordFieldStatus()"
+        [attr.aria-label]="passwordFieldStatus() ? 'Hide password' : 'Show password'">
+        <mat-icon>{{ passwordFieldStatus() ? 'visibility' : 'visibility_off' }}</mat-icon>
+      </button>
+    </mat-form-field>
 
-        <div id="login-box">
-            <h2>Welcome!</h2>
+    <button
+      type="submit"
+      mat-flat-button
+      class="atelier-primary-btn submit-btn"
+      [disabled]="f.invalid">
+      <mat-icon>login</mat-icon>
+      Sign In
+    </button>
+  </form>
 
-            <form #f="ngForm" class="login-form">
-                <mat-form-field class="input">
-                    <mat-label>Email</mat-label>
-                    <input type="email" autocomplete="email" matInput [(ngModel)]="email" [pattern]="emailRegex"
-                        maxlength="32" #emailModel="ngModel" name="email">
-
-                    @if (emailModel.invalid && emailModel.touched) {
-                    <mat-error>
-                        Invalid email format
-                    </mat-error>
-                    }
-
-                </mat-form-field>
-
-                <mat-form-field class="input">
-                    <mat-label>Password</mat-label>
-                    <input type="password" autocomplete="current-password" matInput [(ngModel)]="password_"
-                        maxlength="32" name="password_">
-                </mat-form-field>
-
-                <button mat-flat-button class="button" (click)="authUser()" [disabled]="f.invalid">Enter</button>
-
-            </form>
-
-            <p class="signup" (click)="goTo('usr/signup')">Create User</p>
-
-        </div>
-
-    </div>
-
+  <div class="auth-footer">
+    Don't have an account yet?
+    <a (click)="goTo('usr/signup')" tabindex="0" (keydown.enter)="goTo('usr/signup')">Create Account</a>
+  </div>
 </div>

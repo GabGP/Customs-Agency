@@ -1,115 +1,166 @@
 @if (!isAuthenticated()) {
-{{this.goTo('usr/login')}}
+{{ this.goTo('usr/login') }}
 }
 
-<div id="overview">
+<div class="atelier-page">
+  <header class="page-header">
+    <div>
+      <div class="breadcrumb">
+        Customs Operations Desk <span class="sep">/</span> <span class="current">Overview</span>
+      </div>
+      <h1 class="page-title">Overview &amp; Control</h1>
+      <p class="page-subtitle">Manage declarations, tariff categories, partner audit trails, and clearance states.</p>
+    </div>
 
-  <div class="title">
-    Menu
-    <hr>
-  </div>
+    <div class="page-actions">
+      <div class="hub-status-pill">
+        <span class="hub-dot"></span>
+        France Hub · Active
+      </div>
+      <button mat-stroked-button class="atelier-tonal-btn" (click)="goTo('services')">
+        <mat-icon>table_rows</mat-icon>
+        All Shipments
+      </button>
+    </div>
+  </header>
 
-  <mat-card appearance="outlined" class="overview-viewport">
+  <section class="kpi-strip">
+    <div class="kpi-pill liquid-glass">
+      <div class="icon-badge badge-blue">
+        <mat-icon>pending_actions</mat-icon>
+      </div>
+      <div>
+        <div class="kpi-value">{{ pendingServices() }}</div>
+        <div class="kpi-label">Pending Services</div>
+      </div>
+    </div>
 
-    <mat-card appearance="outlined" (click)="goTo('service-information')" class="overview-card">
+    <div class="kpi-pill liquid-glass">
+      <div class="icon-badge badge-teal">
+        <mat-icon>verified_user</mat-icon>
+      </div>
+      <div>
+        <div class="kpi-value">{{ adminView() ? 'Admin' : 'Client' }}</div>
+        <div class="kpi-label">Active Workspace</div>
+      </div>
+    </div>
 
-      <mat-card-header>
-        <mat-card-title>Service Information</mat-card-title>
-        <mat-card-subtitle>
-          Read this before making a registration.
-        </mat-card-subtitle>
-      </mat-card-header>
+    <div class="kpi-pill liquid-glass">
+      <div class="icon-badge badge-indigo">
+        <mat-icon>badge</mat-icon>
+      </div>
+      <div>
+        <div class="kpi-value kpi-code">2147483647</div>
+        <div class="kpi-label">Customs Agency ID</div>
+      </div>
+    </div>
 
-      <mat-card-footer>
+    <div class="kpi-pill liquid-glass">
+      <div class="icon-badge badge-amber">
+        <mat-icon>hub</mat-icon>
+      </div>
+      <div>
+        <div class="kpi-value">France</div>
+        <div class="kpi-label">Processing Hub</div>
+      </div>
+    </div>
+  </section>
 
-      </mat-card-footer>
-
+  <div class="section-heading">Client &amp; Shipment Services</div>
+  <section class="bento-grid">
+    <mat-card class="glass-card interactive bento-card" (click)="goTo('service-information')">
+      <div>
+        <div class="card-top">
+          <div class="icon-badge badge-blue"><mat-icon>menu_book</mat-icon></div>
+          <span class="chip chip-slate">Steps 0–4</span>
+        </div>
+        <h3 class="card-title">Service Information</h3>
+        <p class="card-desc">Read SAT registration requirements, Agency ID details, and the 5-step customs clearance guide.</p>
+      </div>
+      <div class="card-footer">
+        <span>View Process Guide</span>
+        <mat-icon>arrow_forward</mat-icon>
+      </div>
     </mat-card>
 
-    <mat-card appearance="outlined" (click)="goTo('services')" class="overview-card">
-      <mat-card-header>
-        <mat-card-title>Services</mat-card-title>
-        <mat-card-subtitle>
-          Register and edit packages.
-        </mat-card-subtitle>
-      </mat-card-header>
-
-      <mat-card-footer>
-        Pending Services: {{pendingServices()}}
-      </mat-card-footer>
-
+    <mat-card class="glass-card interactive bento-card" (click)="goTo('services')">
+      <div>
+        <div class="card-top">
+          <div class="icon-badge badge-teal"><mat-icon>inventory_2</mat-icon></div>
+          <span class="status-pill"><span class="status-dot"></span>{{ pendingServices() }} Pending</span>
+        </div>
+        <h3 class="card-title">Services</h3>
+        <p class="card-desc">Register new import/export shipments, inspect declared packages, and advance DUCA status.</p>
+      </div>
+      <div class="card-footer">
+        <span>Open Shipments</span>
+        <mat-icon>arrow_forward</mat-icon>
+      </div>
     </mat-card>
 
-    <mat-card appearance="outlined" (click)="goTo('taxes')" class="overview-card">
-
-      <mat-card-header>
-        <mat-card-title>Taxes per Category</mat-card-title>
-        <mat-card-subtitle>
-          View the taxes per category here.
-        </mat-card-subtitle>
-      </mat-card-header>
-
-      <mat-card-footer>
-
-      </mat-card-footer>
-
+    <mat-card class="glass-card interactive bento-card" (click)="goTo('taxes')">
+      <div>
+        <div class="card-top">
+          <div class="icon-badge badge-indigo"><mat-icon>receipt_long</mat-icon></div>
+          <span class="chip chip-blue">Live Tariffs</span>
+        </div>
+        <h3 class="card-title">Taxes per Category</h3>
+        <p class="card-desc">Inspect applicable customs duty percentages by merchandise category and fallback tables.</p>
+      </div>
+      <div class="card-footer">
+        <span>Browse Rates</span>
+        <mat-icon>arrow_forward</mat-icon>
+      </div>
     </mat-card>
-
-  </mat-card>
+  </section>
 
   @if (adminView()) {
-
-  <div class="title">
-    Management
-    <hr>
-  </div>
-
-  <mat-card appearance="outlined" class="overview-viewport">
-
-    <mat-card appearance="outlined" (click)="goTo('countries')" class="overview-card">
-      <mat-card-header>
-        <mat-card-title>Countries</mat-card-title>
-        <mat-card-subtitle>
-          Countries of the services can be managed here.
-        </mat-card-subtitle>
-      </mat-card-header>
-
-      <mat-card-footer>
-
-      </mat-card-footer>
-
+  <div class="section-heading">Administration &amp; Management</div>
+  <section class="bento-grid">
+    <mat-card class="glass-card interactive bento-card" (click)="goTo('countries')">
+      <div>
+        <div class="card-top">
+          <div class="icon-badge badge-amber"><mat-icon>public</mat-icon></div>
+          <span class="chip chip-slate">ISO Codes</span>
+        </div>
+        <h3 class="card-title">Countries</h3>
+        <p class="card-desc">Manage origin and destination country catalogues, ISO codes, and linked customs offices.</p>
+      </div>
+      <div class="card-footer">
+        <span>Manage Catalogue</span>
+        <mat-icon>arrow_forward</mat-icon>
+      </div>
     </mat-card>
 
-    <mat-card appearance="outlined" (click)="goTo('logs')" class="overview-card">
-      <mat-card-header>
-        <mat-card-title>Logs</mat-card-title>
-        <mat-card-subtitle>
-          Logs for every communication can be seen here.
-        </mat-card-subtitle>
-      </mat-card-header>
-
-      <mat-card-footer>
-
-      </mat-card-footer>
-
+    <mat-card class="glass-card interactive bento-card" (click)="goTo('logs')">
+      <div>
+        <div class="card-top">
+          <div class="icon-badge badge-slate"><mat-icon>history</mat-icon></div>
+          <span class="chip chip-green">Audit Ready</span>
+        </div>
+        <h3 class="card-title">Logs</h3>
+        <p class="card-desc">Review communication trails for registration, customs verification, DUCA submission, and payment.</p>
+      </div>
+      <div class="card-footer">
+        <span>Inspect Audit Logs</span>
+        <mat-icon>arrow_forward</mat-icon>
+      </div>
     </mat-card>
 
-    <mat-card appearance="outlined" (click)="goTo('status')" class="overview-card">
-      <mat-card-header>
-        <mat-card-title>States</mat-card-title>
-        <mat-card-subtitle>
-          Different states of the services can be managed here.
-        </mat-card-subtitle>
-      </mat-card-header>
-
-      <mat-card-footer>
-
-      </mat-card-footer>
-
+    <mat-card class="glass-card interactive bento-card" (click)="goTo('status')">
+      <div>
+        <div class="card-top">
+          <div class="icon-badge badge-violet"><mat-icon>tune</mat-icon></div>
+          <span class="chip chip-slate">Codes −1 to 3</span>
+        </div>
+        <h3 class="card-title">States</h3>
+        <p class="card-desc">Configure workflow states across the shipment lifecycle from initial receipt to clearance.</p>
+      </div>
+      <div class="card-footer">
+        <span>Edit Workflow States</span>
+        <mat-icon>arrow_forward</mat-icon>
+      </div>
     </mat-card>
-
-  </mat-card>
-
+  </section>
   }
-
 </div>
