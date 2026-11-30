@@ -1,43 +1,104 @@
 import { Routes } from '@angular/router';
-import { ImportExportComponent } from './components/import-export/import-export';
-import { OverviewComponent } from './components/overview/overview';
-import { LoginComponent } from './components/user/login/login';
-import { SignupComponent } from './components/user/signup/signup';
-import { AccountComponent } from './components/user/account/account';
-import { CountriesComponent } from './components/countries/countries';
-import { StatusComponent } from './components/status/status';
-import { PackageRegistrationComponent } from './components/import-export/package-registration/package-registration';
-import { PackageViewComponent } from './components/import-export/package-view/package-view';
-import { PackageDeletedComponent } from './components/import-export/package-deleted/package-deleted';
-import { TaxesComponent } from './components/taxes/taxes';
-import { PricingComponent } from './components/pricing/pricing';
-import { LogsComponent } from './components/logs/logs';
-import { LogsInformationComponent } from './components/logs/logs-information/logs-information';
-import { LogsRegistrationComponent } from './components/logs/logs-registration/logs-registration';
-import { LogsVerificationComponent } from './components/logs/logs-verification/logs-verification';
-import { LogsDucaSubmitionComponent } from './components/logs/logs-duca-submition/logs-duca-submition';
-import { LogsPaymentsComponent } from './components/logs/logs-payments/logs-payments';
-import { ServiceInformationComponent } from './components/overview/service-information/service-information';
 
 export const routes: Routes = [
-    { path: '', pathMatch: 'full', redirectTo: 'usr/login' }, // Add the landing page later
-    { path: 'usr/login', component: LoginComponent },
-    { path: 'usr/signup', component: SignupComponent },
-    { path: 'usr/account', component: AccountComponent },
-    { path: 'menu', component: OverviewComponent },
-    { path: 'countries', component: CountriesComponent },
-    { path: 'taxes', component: TaxesComponent },
-    { path: 'pricing', component: PricingComponent },
-    { path: 'services', component: ImportExportComponent },
-    { path: 'services/register', component: PackageRegistrationComponent },
-    { path: 'services/view', component: PackageViewComponent },
-    { path: 'services/packages-deleted', component: PackageDeletedComponent },
-    { path: 'status', component: StatusComponent },
-    { path: 'logs', component: LogsComponent },
-    { path: 'logs/logs-information', component: LogsInformationComponent },
-    { path: 'logs/logs-registration', component: LogsRegistrationComponent },
-    { path: 'logs/logs-verification', component: LogsVerificationComponent },
-    { path: 'logs/logs-duca-submition', component: LogsDucaSubmitionComponent },
-    { path: 'logs/logs-payment', component: LogsPaymentsComponent },
-    { path: 'service-information', component: ServiceInformationComponent }
+  { path: '', pathMatch: 'full', redirectTo: 'usr/login' },
+  {
+    path: 'usr/login',
+    loadComponent: () => import('./components/user/login/login').then(m => m.LoginComponent)
+  },
+  {
+    path: 'usr/signup',
+    loadComponent: () => import('./components/user/signup/signup').then(m => m.SignupComponent)
+  },
+  {
+    path: 'usr/account',
+    loadComponent: () => import('./components/user/account/account').then(m => m.AccountComponent)
+  },
+  {
+    path: 'menu',
+    loadComponent: () => import('./components/overview/overview').then(m => m.OverviewComponent)
+  },
+  {
+    path: 'countries',
+    loadComponent: () => import('./components/countries/countries').then(m => m.CountriesComponent)
+  },
+  {
+    path: 'taxes',
+    loadComponent: () => import('./components/taxes/taxes').then(m => m.TaxesComponent)
+  },
+  {
+    path: 'pricing',
+    loadComponent: () => import('./components/pricing/pricing').then(m => m.PricingComponent)
+  },
+  {
+    path: 'services',
+    loadComponent: () => import('./components/import-export/import-export').then(m => m.ImportExportComponent)
+  },
+  {
+    path: 'services/register',
+    loadComponent: () =>
+      import('./components/import-export/package-registration/package-registration').then(
+        m => m.PackageRegistrationComponent
+      )
+  },
+  {
+    path: 'services/view',
+    loadComponent: () =>
+      import('./components/import-export/package-view/package-view').then(m => m.PackageViewComponent)
+  },
+  {
+    path: 'services/packages-deleted',
+    loadComponent: () =>
+      import('./components/import-export/package-deleted/package-deleted').then(
+        m => m.PackageDeletedComponent
+      )
+  },
+  {
+    path: 'status',
+    loadComponent: () => import('./components/status/status').then(m => m.StatusComponent)
+  },
+  {
+    path: 'logs',
+    loadComponent: () => import('./components/logs/logs').then(m => m.LogsComponent)
+  },
+  {
+    path: 'logs/logs-information',
+    loadComponent: () =>
+      import('./components/logs/logs-information/logs-information').then(
+        m => m.LogsInformationComponent
+      )
+  },
+  {
+    path: 'logs/logs-registration',
+    loadComponent: () =>
+      import('./components/logs/logs-registration/logs-registration').then(
+        m => m.LogsRegistrationComponent
+      )
+  },
+  {
+    path: 'logs/logs-verification',
+    loadComponent: () =>
+      import('./components/logs/logs-verification/logs-verification').then(
+        m => m.LogsVerificationComponent
+      )
+  },
+  {
+    path: 'logs/logs-duca-submition',
+    loadComponent: () =>
+      import('./components/logs/logs-duca-submition/logs-duca-submition').then(
+        m => m.LogsDucaSubmitionComponent
+      )
+  },
+  {
+    path: 'logs/logs-payment',
+    loadComponent: () =>
+      import('./components/logs/logs-payments/logs-payments').then(m => m.LogsPaymentsComponent)
+  },
+  {
+    path: 'service-information',
+    loadComponent: () =>
+      import('./components/overview/service-information/service-information').then(
+        m => m.ServiceInformationComponent
+      )
+  }
 ];

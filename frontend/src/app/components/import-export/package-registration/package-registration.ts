@@ -14,7 +14,6 @@ import { MatSnackBar } from '@angular/material/snack-bar';
 import { LocalService } from '../../../services/local';
 import { MatCardModule } from '@angular/material/card';
 import { MatExpansionModule } from '@angular/material/expansion'
-import Randomstring from 'randomstring';
 import { MatTooltip } from "@angular/material/tooltip";
 
 @Component({
